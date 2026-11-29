@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T20:11:55.452Z",
+ "updated": "2026-11-29T22:07:51.105Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -1473,10 +1473,10 @@
    "t": "19:30",
    "h": "Dortmund",
    "a": "Leverkusen",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "nhl-401892823",
@@ -1485,10 +1485,10 @@
    "t": "20:00",
    "h": "Blackhawks",
    "a": "Wild",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "ligue1-401876389",
@@ -1497,10 +1497,10 @@
    "t": "20:45",
    "h": "Lyon",
    "a": "Monaco",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "seriea-401874994",
@@ -1509,10 +1509,10 @@
    "t": "20:45",
    "h": "Como",
    "a": "Juventus",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "laliga2-401883106",
@@ -1521,10 +1521,10 @@
    "t": "21:00",
    "h": "Almería",
    "a": "Gijón",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "laliga-401882788",
@@ -1533,10 +1533,10 @@
    "t": "21:00",
    "h": "Real Sociedad",
    "a": "Sevilla",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "nba-401910054",
@@ -1545,7 +1545,7 @@
    "t": "21:30",
    "h": "Cavaliers",
    "a": "Heat",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -1557,7 +1557,7 @@
    "t": "22:00",
    "h": "Grizzlies",
    "a": "Lakers",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -1569,7 +1569,7 @@
    "t": "22:00",
    "h": "Spurs",
    "a": "Celtics",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -1593,7 +1593,7 @@
    "t": "23:00",
    "h": "Bruins",
    "a": "Canucks",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
