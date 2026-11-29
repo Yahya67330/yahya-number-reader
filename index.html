@@ -109,22 +109,34 @@ Lyon v Monaco</textarea>
   </section>
 
   <section id="p-r" class="hide">
-    <label for="rvsel">Rivalry</label>
-    <select id="rvsel"></select>
+    <label for="rvtoday">Pick one of the date’s matches</label>
+    <select id="rvtoday"></select>
+    <label for="rvta">Or type two teams</label>
+    <input id="rvta" list="teams" placeholder="Team A (home)" autocomplete="off">
+    <input id="rvtb" list="teams" placeholder="Team B (away)" autocomplete="off" style="margin-top:6px">
+    <datalist id="teams"></datalist>
+    <button class="go" id="rvgo">Show rivalry</button>
+    <div class="why" id="rvmsg" role="status"></div>
     <label for="rvhome">Who plays at home</label>
     <select id="rvhome"></select>
     <div id="rvout"></div>
-    <label for="rva">Add your own rivalry</label>
-    <input id="rva" placeholder="Team A">
-    <input id="rvb" placeholder="Team B" style="margin-top:6px">
-    <input id="rvt" inputmode="numeric" placeholder="Total meetings (optional)" style="margin-top:6px">
-    <input id="rvaw" inputmode="numeric" placeholder="Team A wins" style="margin-top:6px">
-    <input id="rvd" inputmode="numeric" placeholder="Draws" style="margin-top:6px">
-    <input id="rvbw" inputmode="numeric" placeholder="Team B wins" style="margin-top:6px">
-    <label for="rvl">Last meeting (optional)</label>
-    <input type="date" id="rvl">
-    <button class="go" id="rvadd">Add rivalry</button>
-    <p class="note">Figures for Arsenal v Manchester City come from Wikipedia, as of 16 August 2026. Copy other rivalries’ totals from their Wikipedia pages into the form above.</p>
+    <details style="margin-top:16px">
+      <summary>Saved and manual rivalries</summary>
+      <label for="rvsel">Saved rivalry</label>
+      <select id="rvsel"></select>
+      <label for="rva">Add your own rivalry</label>
+      <input id="rva" placeholder="Team A">
+      <input id="rvb" placeholder="Team B" style="margin-top:6px">
+      <input id="rvt" inputmode="numeric" placeholder="Total meetings (optional)" style="margin-top:6px">
+      <input id="rvaw" inputmode="numeric" placeholder="Team A wins" style="margin-top:6px">
+      <input id="rvd" inputmode="numeric" placeholder="Draws" style="margin-top:6px">
+      <input id="rvbw" inputmode="numeric" placeholder="Team B wins" style="margin-top:6px">
+      <label for="rvl">Last meeting (optional)</label>
+      <input type="date" id="rvl">
+      <button class="go" id="rvadd">Add rivalry</button>
+      <p class="note">Arsenal v Manchester City figures come from Wikipedia, as of 16 August 2026.</p>
+    </details>
+    <p class="note">Records come from the results stored in this app’s history (the “Build history” workflow), so they cover only the seasons fetched, not all-time totals.</p>
   </section>
 
   <section id="p-l" class="hide">
@@ -369,6 +381,7 @@ function luck(){
 }
 const RIV0=[{a:"Arsenal",b:"Manchester City",total:217,aw:101,d:49,bw:67,last:"2026-08-16",facts:[["Largest victory","Arsenal 5–0 Manchester City","2000-10-27"],["Largest victory","Manchester City 5–0 Arsenal","2021-08-28"],["Largest goal scoring","Arsenal 7–3 Manchester City","1956-10-06"],["First meeting","Woolwich Arsenal 1–0 Ardwick","1893-11-11"],["Latest meeting","Arsenal 3–0 Manchester City, Community Shield","2026-08-16"]],comps:[["Premier League",58,25,13,20],["First Division",124,60,32,32],["Second Division",14,4,2,8],["FA Cup",6,4,0,2],["EFL Cup",11,5,1,5],["Community Shield",4,3,1,0]]}];
 let RIVC=[];try{RIVC=JSON.parse(localStorage.getItem("nreader-riv")||"[]")}catch(e){RIVC=[]}
+let CUR=null,useSaved=false;
 const riv=()=>RIV0.concat(RIVC);
 const nk=n=>{const r=red(n);return n+" → "+r+(keys().set.has(r)?" ✓":"")};
 const fmt=s=>new Date(s+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
@@ -378,16 +391,17 @@ function fillRiv(sel){
   $("rvsel").value=String(sel||0);renderRiv();
 }
 function renderRiv(){
-  const L=riv(),i=Math.min(+$("rvsel").value||0,L.length-1),r=L[i],k=keys(),c=$("cipher").value;
+  const L=riv(),i=Math.min(+$("rvsel").value||0,L.length-1),r=CUR||(useSaved?L[i]:null),k=keys(),c=$("cipher").value;
+  if(!r){$("rvout").innerHTML='<p class="note">Pick a match or type two teams above.</p>';$("rvhome").innerHTML="";return}
   const st=(l,v)=>'<div class="stat"><span>'+l+'</span><b>'+v+'</b></div>';
   let h='<div class="card top"><div class="ticket">'+esc(r.a)+' v '+esc(r.b)+'</div><div class="why">A ✓ marks a match with today’s date keys ('+[...k.set].join(", ")+').</div></div>';
-  h+=calcRiv(r,k,c)+'<div class="card">'+st("Total meetings",nk(r.total))+st(esc(r.a)+" wins",nk(r.aw))+st("Drawn",nk(r.d))+st(esc(r.b)+" wins",nk(r.bw))+'</div>';
+  h+=(r.note?'<div class="why">'+esc(r.note)+'</div>':"")+calcRiv(r,k,c)+'<div class="card">'+st("Total meetings",nk(r.total))+st(esc(r.a)+" wins",nk(r.aw))+st("Drawn",nk(r.d))+st(esc(r.b)+" wins",nk(r.bw))+'</div>';
   if(r.last){const n=Math.round((new Date(k.d+"T00:00:00")-new Date(r.last+"T00:00:00"))/864e5);h+='<div class="card">'+st("Last meeting",fmt(r.last))+st("Days since, at the match date",n<0?"n/a":nk(n))+'</div>'}
   if(r.facts)h+=r.facts.map(f=>{const x=red(dsum(f[2].replace(/-/g,"")));return '<div class="card"><div class="vals">'+f[0]+'</div><div class="teams">'+esc(f[1])+'</div><div class="why">'+fmt(f[2])+' · date digits → '+x+(k.set.has(x)?' ✓':'')+'</div></div>'}).join("");
   const av=val(r.a,c),bv=val(r.b,c);
   h+='<div class="card">'+st(esc(r.a),nk(av))+st(esc(r.b),nk(bv))+st("Combined",nk(av+bv))+'</div>';
   if(r.comps)h+='<div class="card"><div class="vals">By competition: played, then wins–draws–wins</div>'+r.comps.map(x=>st(x[0],x[1]+", "+x[2]+"–"+x[3]+"–"+x[4])).join("")+'</div>';
-  if(i>=RIV0.length)h+='<button class="ghost" id="rvdel">Remove this rivalry</button>';
+  if(!CUR&&useSaved&&i>=RIV0.length)h+='<button class="ghost" id="rvdel">Remove this rivalry</button>';
   $("rvout").innerHTML=h;
   const x=$("rvdel");if(x)x.onclick=()=>{RIVC.splice(i-RIV0.length,1);saveRiv();fillRiv(0)};
 }
@@ -400,12 +414,12 @@ function calcRiv(r,k,c){
   const hp=side(H),ap=side(A);
   const dp=[[3*kk(val(r.a,c)+val(r.b,c)),"combined names"],[2*kk(r.d),"draws total"],[kk(r.total),"meetings total"]];
   if(r.last){const n=Math.round((new Date(k.d+"T00:00:00")-new Date(r.last+"T00:00:00"))/864e5);if(n>=0)dp.push([kk(n),"days since last meeting"])}
-  const sum=x=>x.reduce((t,y)=>t+y[0],0),hh=sum(hp)+1,aa=sum(ap)+1,dd=sum(dp)+1,tt=hh+aa+dd;
-  const ph=Math.round(100*hh/tt),pa=Math.round(100*aa/tt),pd=100-ph-pa;
+  const sum=x=>x.reduce((t,y)=>t+y[0],0),hh=sum(hp)+1,aa=sum(ap)+1,dd=sum(dp)+1,nd=!!r.nd,tt=nd?hh+aa:hh+aa+dd;
+  const ph=Math.round(100*hh/tt),pa=nd?100-ph:Math.round(100*aa/tt),pd=nd?0:100-ph-pa;
   const row=(l,p,x)=>'<div style="margin-top:10px"><div class="stat"><span>'+l+'</span><b>'+p+'%</b></div><div style="height:6px;border-radius:4px;background:var(--line)"><div style="height:6px;border-radius:4px;background:var(--accent);width:'+p+'%"></div></div><div class="why">'+(x.filter(y=>y[0]>0).map(y=>y[1]+" +"+y[0]).join(", ")||"No matches")+'</div></div>';
-  const s=[ph,pd,pa].sort((x,y)=>y-x),best=s[0];
+  const s=(nd?[ph,pa]:[ph,pd,pa]).sort((x,y)=>y-x),best=s[0];
   const lean=s[0]-s[1]<4?"No clear lean":ph===best?esc(H.n)+" win":pa===best?esc(A.n)+" win":"Draw";
-  return '<div class="card top"><div class="vals">Numerology match, not a real probability</div><div class="ticket">'+lean+'</div>'+row(esc(H.n)+" win",ph,hp)+row("Draw",pd,dp)+row(esc(A.n)+" win",pa,ap)+'<div class="why" style="margin-top:10px">Each outcome earns points for matches with the date keys. Every outcome starts with 1 point, then the points become percentages.</div></div>';
+  return '<div class="card top"><div class="vals">Numerology match, not a real probability</div><div class="ticket">'+lean+'</div>'+row(esc(H.n)+" win",ph,hp)+(nd?"":row("Draw",pd,dp))+row(esc(A.n)+" win",pa,ap)+'<div class="why" style="margin-top:10px">Each outcome earns points for matches with the date keys. Every outcome starts with 1 point, then the points become percentages.</div></div>';
 }
 function addRiv(){
   const g=id=>$(id).value.trim(),a=g("rva"),b=g("rvb"),aw=+g("rvaw")||0,dr=+g("rvd")||0,bw=+g("rvbw")||0;
@@ -413,12 +427,12 @@ function addRiv(){
   RIVC.push({a,b,aw,d:dr,bw,total:+g("rvt")||aw+dr+bw,last:g("rvl")});
   saveRiv();
   ["rva","rvb","rvt","rvaw","rvd","rvbw","rvl"].forEach(id=>$(id).value="");
-  fillRiv(riv().length-1);
+  CUR=null;useSaved=true;fillRiv(riv().length-1);
 }
 $("t-t").onclick=()=>tab("t");
-$("t-r").onclick=()=>{tab("r");renderRiv()};
-$("rvsel").onchange=renderRiv;$("rvhome").onchange=renderRiv;$("rvadd").onclick=addRiv;
-$("cipher").addEventListener("change",renderRiv);$("date").addEventListener("change",renderRiv);
+$("t-r").onclick=()=>{tab("r");renderRiv();initRiv()};
+$("rvsel").onchange=()=>{CUR=null;useSaved=true;renderRiv()};$("rvhome").onchange=renderRiv;$("rvadd").onclick=addRiv;
+$("cipher").addEventListener("change",renderRiv);$("date").addEventListener("change",()=>{renderRiv();fillToday()});
 fillRiv(0);
 $("cc").onclick=cipherCompare;$("co").onclick=coincidences;$("dm").onclick=dateMatch;$("lk").onclick=luck;
 $("runf").onclick=runFootball;$("runh").onclick=runHorses;
@@ -545,6 +559,72 @@ async function autoResults(){
   return n;
 }
 autoResults();
+/* ---------- Rivalry from stored match history ---------- */
+let HIST=null;
+async function getHist(){
+  if(HIST)return HIST;
+  try{const r=await fetch("history.json?"+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.m))throw 0;HIST=j}
+  catch(e){HIST={m:[],err:1}}
+  return HIST;
+}
+function teamNames(H){const m=new Map();H.m.forEach(x=>[x[2],x[3]].forEach(n=>{const k=letters(n);if(k&&!m.has(k))m.set(k,n)}));return m}
+function pickTeam(q,names){
+  const k=letters(q);if(!k)return null;
+  if(names.has(k))return names.get(k);
+  const c=[...names.keys()].filter(n=>n.includes(k));
+  return c.length===1?names.get(c[0]):null;
+}
+function histRiv(H,A,B){
+  const ka=letters(A),kb=letters(B);
+  const ms=H.m.filter(x=>{const h=letters(x[2]),a=letters(x[3]);return (h===ka&&a===kb)||(h===kb&&a===ka)}).sort((p,q)=>p[0].localeCompare(q[0]));
+  if(!ms.length)return null;
+  let aw=0,d=0,bw=0,bestA=null,bestB=null;const by={};
+  ms.forEach(x=>{
+    const aHome=letters(x[2])===ka,sa=aHome?x[4]:x[5],sb=aHome?x[5]:x[4];
+    const c=by[x[1]]||(by[x[1]]=[0,0,0,0]);c[0]++;
+    if(sa>sb){aw++;c[1]++;if(!bestA||sa-sb>bestA.m)bestA={m:sa-sb,x}}
+    else if(sb>sa){bw++;c[3]++;if(!bestB||sb-sa>bestB.m)bestB={m:sb-sa,x}}
+    else{d++;c[2]++}
+  });
+  const line=x=>x[2]+" "+x[4]+"–"+x[5]+" "+x[3];
+  const last=ms[ms.length-1],first=ms[0],facts=[];
+  if(bestA)facts.push(["Largest "+A+" win",line(bestA.x),bestA.x[0]]);
+  if(bestB)facts.push(["Largest "+B+" win",line(bestB.x),bestB.x[0]]);
+  facts.push(["Latest meeting",line(last)+" ("+(LGN[last[1]]||last[1])+")",last[0]]);
+  if(first!==last)facts.push(["Earliest meeting stored",line(first),first[0]]);
+  return {a:A,b:B,total:ms.length,aw,d,bw,last:last[0],facts,comps:Object.keys(by).map(lg=>[LGN[lg]||lg,...by[lg]]),
+    nd:["nba","nhl","mlb"].includes(last[1]),
+    note:ms.length+" meeting"+(ms.length>1?"s":"")+" in the stored history, from "+fmt(first[0])+"."};
+}
+async function showTeams(a0,b0){
+  const msg=$("rvmsg");msg.textContent="Loading…";
+  const H=await getHist();
+  if(H.err||!H.m.length){msg.textContent="The match history is not built yet. Run the “Build history” workflow on GitHub first.";return}
+  const names=teamNames(H),A=pickTeam(a0,names),B=pickTeam(b0,names);
+  if(!A||!B){msg.textContent="Could not find "+(!A?"“"+a0+"”":"“"+b0+"”")+" in the history. Pick a name from the suggestions.";return}
+  if(letters(A)===letters(B)){msg.textContent="Choose two different teams.";return}
+  const r=histRiv(H,A,B);
+  if(!r){CUR=null;renderRiv();msg.textContent=A+" and "+B+" have not met in the stored history.";return}
+  CUR=r;useSaved=false;$("rvhome").innerHTML="";
+  $("rvta").value=A;$("rvtb").value=B;
+  msg.textContent="";renderRiv();
+}
+async function fillToday(){
+  const f=await getFix(),d=$("date").value||today(),sel=$("rvtoday");
+  const ms=(f.matches||[]).filter(m=>m.date===d&&m.st!=="off");
+  sel._ms=ms;
+  sel.innerHTML='<option value="">'+(ms.length?"Choose a match":"No matches in the list for this date")+'</option>'+
+    ms.map((m,i)=>'<option value="'+i+'">'+esc(m.h)+' v '+esc(m.a)+' · '+esc(LGN[m.lg]||"")+' '+m.t+'</option>').join("");
+}
+async function initRiv(){
+  await fillToday();
+  const H=await getHist();
+  if(H.err||!H.m.length){$("rvmsg").textContent="The match history is not built yet. Run the “Build history” workflow on GitHub to enable records.";return}
+  $("teams").innerHTML=[...teamNames(H).values()].sort().map(n=>'<option value="'+esc(n)+'">').join("");
+  if(!$("rvmsg").textContent)$("rvmsg").textContent=H.m.length.toLocaleString()+" past matches stored.";
+}
+$("rvtoday").onchange=ev=>{const m=(ev.target._ms||[])[+ev.target.value];if(m)showTeams(m.h,m.a)};
+$("rvgo").onclick=()=>showTeams($("rvta").value,$("rvtb").value);
 showKeys();
 </script>
 </body>

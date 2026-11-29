@@ -1,7 +1,9 @@
-// Fetches match schedules and final scores from ESPN's public scoreboard feed
-// and writes them to fixtures.json (read by the Number reader page).
-// Run by .github/workflows/fixtures.yml every few hours. No API key needed.
+// Fetches match schedules and final scores from ESPN's public scoreboard feed.
+//   node fetch-fixtures.mjs              -> updates fixtures.json (+ adds finished matches to history.json)
+//   node fetch-fixtures.mjs --history 3  -> one-off backfill of the last 3 years into history.json
+// Run by the GitHub workflows. No API key needed.
 import fs from "node:fs";
+import path from "node:path";
 
 const FEEDS = [
   { lg: "ligue1",     p: "soccer/fra.1" },
@@ -15,22 +17,29 @@ const FEEDS = [
   { lg: "mlb",        p: "baseball/mlb",   us: true },
 ];
 const TZ = "Europe/Paris";
-const OUT = process.argv[2] || "fixtures.json";
+const args = process.argv.slice(2);
+const HIST_MODE = args[0] === "--history";
+const YEARS = Math.max(1, Math.min(6, parseInt(args[1], 10) || 3));
+const DIR = process.env.NR_DIR || ".";
+const OUT = path.join(DIR, "fixtures.json");
+const HIST_OUT = path.join(DIR, "history.json");
 const KEEP_DAYS = 14;
 const DAY = 86400000;
+const now = Date.now();
 
 const pad = n => String(n).padStart(2, "0");
 const ymd = d => d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate());
 const dateFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
 const timeFmt = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function get(url) {
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetch(url, { headers: { "User-Agent": "number-reader-fixtures" }, signal: AbortSignal.timeout(15000) });
+      const r = await fetch(url, { headers: { "User-Agent": "number-reader-fixtures" }, signal: AbortSignal.timeout(30000) });
       if (r.ok) return await r.json();
     } catch (e) { /* retry */ }
-    await new Promise(r => setTimeout(r, 1000 * (i + 1)));
+    await sleep(1000 * (i + 1));
   }
   return null;
 }
@@ -66,11 +75,55 @@ function parse(feed, ev) {
   return m;
 }
 
+/* ---- history.json: compact list of finished matches [date, league, home, away, homeScore, awayScore] ---- */
+function loadHist() {
+  try { const j = JSON.parse(fs.readFileSync(HIST_OUT, "utf8")); return Array.isArray(j.m) ? j.m : []; }
+  catch (e) { return []; }
+}
+function addHist(ms) {
+  const rows = loadHist();
+  const seen = new Set(rows.map(r => r[1] + "|" + r[0] + "|" + r[2] + "|" + r[3]));
+  let n = 0;
+  for (const m of ms) {
+    if (m.st !== "post" || m.hs === null || m.as === null) continue;
+    const k = m.lg + "|" + m.date + "|" + m.h + "|" + m.a;
+    if (seen.has(k)) continue;
+    seen.add(k); rows.push([m.date, m.lg, m.h, m.a, m.hs, m.as]); n++;
+  }
+  if (n) {
+    rows.sort((a, b) => (a[0] + a[1] + a[2]).localeCompare(b[0] + b[1] + b[2]));
+    fs.writeFileSync(HIST_OUT, '{"updated":"' + new Date().toISOString() + '","m":[\n' + rows.map(r => JSON.stringify(r)).join(",\n") + "\n]}\n");
+  }
+  return n;
+}
+
+if (HIST_MODE) {
+  let total = 0, okReq = 0;
+  const start = now - YEARS * 365 * DAY;
+  for (const feed of FEEDS) {
+    let n = 0;
+    for (let s = start; s < now; s += 30 * DAY) {
+      const e = Math.min(s + 29 * DAY, now);
+      const j = await get(`https://site.api.espn.com/apis/site/v2/sports/${feed.p}/scoreboard?dates=${ymd(new Date(s))}-${ymd(new Date(e))}&limit=1000`);
+      if (j && Array.isArray(j.events)) {
+        okReq++;
+        n += addHist(j.events.map(ev => parse(feed, ev)).filter(Boolean));
+      }
+      await sleep(150);
+    }
+    console.log(feed.lg, "added", n);
+    total += n;
+  }
+  console.log("History: added", total, "matches over", YEARS, "year(s).");
+  if (!okReq) { console.error("No data received."); process.exit(1); }
+  process.exit(0);
+}
+
+/* ---- normal mode: fixtures.json ---- */
 let old = { matches: [] };
 try { old = JSON.parse(fs.readFileSync(OUT, "utf8")); } catch (e) { /* first run */ }
 const byId = new Map((old.matches || []).map(m => [m.id, m]));
 
-const now = Date.now();
 const days = [-2, -1, 0, 1].map(o => ymd(new Date(now + o * DAY)));
 let okFeeds = 0;
 for (const feed of FEEDS) {
@@ -100,3 +153,4 @@ if (JSON.stringify(matches) === JSON.stringify(old.matches || [])) {
   fs.writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), tz: TZ, matches }, null, 1) + "\n");
   console.log("Wrote", matches.length, "matches from", okFeeds, "of", FEEDS.length, "feeds.");
 }
+console.log("History: added", addHist(matches), "finished matches.");
