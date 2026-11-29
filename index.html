@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Number reader</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14213D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Number reader">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#EDF0F5;--surface:#fff;--ink:#14213D;--muted:#5B6478;--line:#D3D9E4;--accent:#E8A317;--on-accent:#14213D;--good:#1E7A4F;--bad:#B3392F;
@@ -40,6 +45,9 @@ nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-co
 .note{color:var(--muted);font-size:13px;margin-top:14px}
 .hide{display:none}
 .stat{display:flex;justify-content:space-between;padding:4px 0}
+.lock{color:var(--muted);font-size:12px;margin-top:2px}
+.lock b{color:var(--good)}.lock .bad{color:var(--bad)}
+.sub{color:var(--muted);font-size:13px;margin:8px 0 2px;font-weight:600}
 </style>
 </head>
 <body>
@@ -62,12 +70,18 @@ nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-co
   </nav>
 
   <section id="p-f">
+    <label for="lg">League (optional): load the day’s matches automatically</label>
+    <select id="lg"></select>
+    <button class="ghost" id="lgload">Load matches for the date above</button>
+    <div class="why" id="lgmsg" role="status"></div>
     <label for="fin">One match per line, like “Arsenal v Man City”</label>
     <textarea id="fin">Arsenal v Man City
 Deportivo v Barcelona
 Como v Juventus
 Dortmund v Leverkusen
 Lyon v Monaco</textarea>
+    <button class="ghost" id="cleanf">Paste &amp; clean list</button>
+    <div class="why" id="cleanfmsg" role="status"></div>
     <button class="go" id="runf">Read matches</button>
     <div id="outf"></div>
   </section>
@@ -75,6 +89,8 @@ Lyon v Monaco</textarea>
   <section id="p-h" class="hide">
     <label for="hin">One horse per line, like “7 Pandoro”. Without a number, the line order is used.</label>
     <textarea id="hin" placeholder="1 Name of horse&#10;2 Name of horse"></textarea>
+    <button class="ghost" id="cleanh">Paste &amp; clean list</button>
+    <div class="why" id="cleanhmsg" role="status"></div>
     <button class="go" id="runh">Build the Quinté+ order</button>
     <div id="outh"></div>
   </section>
@@ -112,11 +128,21 @@ Lyon v Monaco</textarea>
   </section>
 
   <section id="p-l" class="hide">
+    <div class="why" id="automsg" role="status"></div>
     <div id="stats"></div>
     <div id="log"></div>
+    <div class="card" id="bk">
+      <div class="vals">Backup &amp; app</div>
+      <button class="ghost" id="bkx">Export backup (.json)</button>
+      <button class="ghost" id="bki">Import backup</button>
+      <input type="file" id="bkf" accept="application/json,.json" class="hide">
+      <button class="ghost hide" id="inst">Install as an app</button>
+      <div class="why" id="bkmsg" role="status"></div>
+      <div class="why">Your log is stored only in this browser. Export it now and then. On iPhone: Share, then Add to Home Screen.</div>
+    </div>
   </section>
 
-  <p class="note">Rules: the name closest to the day’s root number gets the edge. If the combined total of both names reduces to a date key, the call is a draw. Ties are draws. For horses, ties go to a horse whose number is a date key, then to the lower number. This is a game of patterns, not a betting strategy.</p>
+  <p class="note">Rules: the name closest to the day’s root number gets the edge. If the combined total of both names reduces to a date key, the call is a draw. Ties are draws. In NBA, NHL and MLB there are no draws: the closer name wins and a tie goes to the home team. For horses, ties go to a horse whose number is a date key, then to the lower number. This is a game of patterns, not a betting strategy.</p>
 </main>
 <script>
 const CIPHERS={
@@ -150,20 +176,21 @@ const persist=()=>{try{localStorage.setItem("nreader-log",JSON.stringify(LOG))}c
 let lastF=null,lastH=null;
 
 function runFootball(){
-  const c=$("cipher").value,k=keys(),items=[];
+  const c=$("cipher").value,k=keys(),items=[],lgo=$("lg").selectedOptions[0],nd=!!(lgo&&lgo.dataset.nd),lgid=lgo?lgo.value:"";
   $("fin").value.split("\n").map(s=>s.trim()).filter(Boolean).forEach(line=>{
     const p=line.split(/\s+(?:vs?\.?|-|–|—)\s+/i);
     if(p.length<2){items.push({line,err:true});return}
     const h=p[0].trim(),a=p[1].trim(),hv=val(h,c),av=val(a,c),hr=red(hv),ar=red(av),pr=red(hv+av);
     const hd=Math.abs(hr-k.root),ad=Math.abs(ar-k.root);
     let call,why;
-    if(k.set.has(pr)){call="D";why="Combined "+(hv+av)+" → "+pr+" is a date key."}
+    if(!nd&&k.set.has(pr)){call="D";why="Combined "+(hv+av)+" → "+pr+" is a date key."}
     else if(hd<ad){call="H";why="Closest to "+k.root+"."}
     else if(ad<hd){call="A";why="Closest to "+k.root+"."}
+    else if(nd){call="H";why="Both equally far from "+k.root+". No draws in this sport, so the home team."}
     else{call="D";why="Both equally far from "+k.root+"."}
     items.push({h,a,hv,av,hr,ar,call,why});
   });
-  lastF={date:k.d,items:items.filter(i=>!i.err)};
+  lastF={date:k.d,nd,lg:lgid,items:items.filter(i=>!i.err)};
   $("outf").innerHTML=items.length?items.map(i=>i.err?
     '<div class="card"><div class="why">Could not read “'+esc(i.line)+'”. Use “Home v Away”.</div></div>':
     '<div class="card"><div class="row"><span class="teams">'+esc(i.h)+" v "+esc(i.a)+'</span></div>'+
@@ -173,10 +200,13 @@ function runFootball(){
   '<p class="note">Add at least one match.</p>';
   const b=$("savef");if(b)b.onclick=()=>saveF(b);
 }
-function saveF(b){
+async function saveF(b){
   if(!lastF||!lastF.items.length)return;
-  LOG.unshift({id:Date.now(),mode:"f",date:lastF.date,cipher:$("cipher").value,items:lastF.items.map(i=>({m:i.h+" v "+i.a,call:i.call,h:i.h,a:i.a,res:""}))});
-  persist();b.textContent="Saved. Add results in the Log tab.";b.disabled=true;renderLog();
+  b.disabled=true;
+  const e={id:Date.now(),mode:"f",date:lastF.date,cipher:$("cipher").value,nd:lastF.nd?1:0,lg:lastF.lg||"",items:lastF.items.map(i=>({m:i.h+" v "+i.a,call:i.call,h:i.h,a:i.a,res:""}))};
+  e.lock={t:Date.now(),h:await fp(e)};
+  LOG.unshift(e);
+  persist();b.textContent="Saved and locked. Add results in the Log tab.";renderLog();
 }
 
 function runHorses(){
@@ -193,32 +223,86 @@ function runHorses(){
     hs.map((x,i)=>'<div class="card'+(i<5?"":"")+'"><div class="row"><span class="teams">'+(i+1)+". No. "+x.n+" "+esc(x.name)+'</span><span class="vals">'+x.v+" → "+x.r+'</span></div><div class="why">'+(x.d===0?"Exactly the root number.":x.d+" away from "+k.root+".")+'</div></div>').join("")+
     (hs.length>=5?'<button class="ghost" id="saveh">Save this ticket to the log</button>':'<p class="note">Add at least 5 horses for a full Quinté+ order.</p>'):
     '<p class="note">Add at least one horse.</p>';
-  const b=$("saveh");if(b)b.onclick=()=>{
-    LOG.unshift({id:Date.now(),mode:"h",date:k.d,cipher:c,ticket:t,runners:hs.length,arrival:[]});
-    persist();b.textContent="Saved. Add the arrival in the Log tab.";b.disabled=true;renderLog();
+  const b=$("saveh");if(b)b.onclick=async()=>{
+    b.disabled=true;
+    const e={id:Date.now(),mode:"h",date:k.d,cipher:c,ticket:t,runners:hs.length,arrival:[]};
+    e.lock={t:Date.now(),h:await fp(e)};
+    LOG.unshift(e);
+    persist();b.textContent="Saved and locked. Add the arrival in the Log tab.";renderLog();
   };
 }
 
+function canon(e){
+  if(e.mode==="f"){const o={d:e.date,c:e.cipher,i:e.items.map(i=>[i.m,i.call])};if(e.nd)o.nd=1;return o}
+  return {d:e.date,c:e.cipher,t:e.ticket,r:e.runners};
+}
+async function fp(e){
+  const txt=JSON.stringify(canon(e));
+  try{
+    const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));
+    return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+  }catch(err){let h=5381;for(const ch of txt)h=((h<<5)+h+ch.charCodeAt(0))>>>0;return "x"+h.toString(16)}
+}
+function wilson(h,n){
+  const z=1.96,p=h/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,m=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;
+  return [Math.max(0,c-m),Math.min(1,c+m)];
+}
+const needN=(p0,p1)=>Math.ceil(Math.pow((1.645*Math.sqrt(p0*(1-p0))+0.84*Math.sqrt(p1*(1-p1)))/(p1-p0),2));
+const stamp=t=>new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+
 function renderLog(){
-  let fh=0,fn=0,hn=0,hw=0,ov=0,ex=0;
+  let fh=0,fn=0,homeN=0,n2=0,h2=0,home2=0,hn=0,hw=0,ov=0,ex=0,exW=0;const byC={};
   LOG.forEach(e=>{
-    if(e.mode==="f")e.items.forEach(i=>{if(i.res){fn++;if(i.res===i.call)fh++}});
-    else if(e.arrival&&e.arrival.length){hn++;const a=e.arrival.slice(0,5);if(a[0]===e.ticket[0])hw++;ov+=e.ticket.filter(x=>a.includes(x)).length;ex+=25/e.runners}
+    if(e.mode==="f")e.items.forEach(i=>{if(!i.res)return;
+      if(e.nd){n2++;if(i.res===i.call)h2++;if(i.res==="H")home2++;return}
+      fn++;if(i.res===i.call)fh++;if(i.res==="H")homeN++;const o=byC[e.cipher]||(byC[e.cipher]={h:0,n:0});o.n++;if(i.res===i.call)o.h++});
+    else if(e.arrival&&e.arrival.length){hn++;const a=e.arrival.slice(0,5);if(a[0]===e.ticket[0])hw++;ov+=e.ticket.filter(x=>a.includes(x)).length;ex+=25/e.runners;exW+=1/e.runners}
   });
-  $("stats").innerHTML='<div class="card"><div class="stat"><span>Football hit rate</span><b>'+(fn?fh+"/"+fn+" ("+Math.round(100*fh/fn)+"%)":"no results yet")+'</b></div>'+
-    '<div class="stat"><span>Random guessing</span><b>33%</b></div>'+
-    '<div class="stat"><span>Horses: winner hit</span><b>'+(hn?hw+"/"+hn:"no results yet")+'</b></div>'+
-    '<div class="stat"><span>Horses in top 5, average</span><b>'+(hn?(ov/hn).toFixed(2)+" vs "+(ex/hn).toFixed(2)+" by chance":"no results yet")+'</b></div>'+
-    '<div class="why">Wait for 50+ results before reading anything into these numbers.</div></div>';
+  const st=(l,v)=>'<div class="stat"><span>'+l+'</span><b>'+v+'</b></div>';
+  let fb;
+  if(fn){
+    const [lo,hi]=wilson(fh,fn),home=100*homeN/fn,rate=100*fh/fn,need=needN(1/3,0.45);
+    const bestBase=Math.max(100/3,home),edge=rate-bestBase;
+    fb=st("Football (1X2) hit rate",fh+"/"+fn+" ("+Math.round(rate)+"%)")+
+      st("Likely range (95%)",Math.round(100*lo)+"% to "+Math.round(100*hi)+"%")+
+      st("Random guessing","33%")+
+      st("Always home, in your logged games",Math.round(home)+"%")+
+      st("Edge over the best baseline",(edge>=0?"+":"")+edge.toFixed(1)+" points")+
+      st("Results logged / needed*",fn+" / "+need);
+    const cs=Object.keys(byC);
+    if(cs.length)fb+='<div class="sub">Hit rate by cipher</div>'+cs.map(c=>st((CIPHERS[c]?CIPHERS[c].n:c),byC[c].h+"/"+byC[c].n)).join("")+
+      '<div class="why">Trying several ciphers and keeping the best one after the fact inflates results.</div>';
+    fb+='<div class="why">*Roughly the number needed to tell a true 45% from random 33% most of the time. Below that, streaks are noise.</div>';
+  }else fb=st("Football hit rate","no results yet")+st("Random guessing","33%");
+  let x2="";
+  if(n2){
+    const [lo,hi]=wilson(h2,n2),home=100*home2/n2,rate=100*h2/n2,edge=rate-Math.max(50,home);
+    x2='<div class="sub">NBA, NHL, MLB (no draws)</div>'+st("Hit rate",h2+"/"+n2+" ("+Math.round(rate)+"%)")+
+      st("Likely range (95%)",Math.round(100*lo)+"% to "+Math.round(100*hi)+"%")+
+      st("Random guessing","50%")+st("Always home, in your logged games",Math.round(home)+"%")+
+      st("Edge over the best baseline",(edge>=0?"+":"")+edge.toFixed(1)+" points")+
+      st("Results logged / needed*",n2+" / "+needN(0.5,0.6))+
+      '<div class="why">*Roughly the number needed to tell a true 60% from random 50%.</div>';
+  }
+  const hb=hn?
+    '<div class="sub">Horses</div>'+st("Winner hit",hw+"/"+hn+" vs "+exW.toFixed(1)+" by chance")+st("In top 5, average",(ov/hn).toFixed(2)+" vs "+(ex/hn).toFixed(2)+" by chance"):
+    '<div class="sub">Horses</div>'+st("Results","no arrivals yet");
+  $("stats").innerHTML='<div class="card">'+fb+x2+hb+'</div>';
   $("log").innerHTML=LOG.length?LOG.map(e=>{
-    const head='<div class="row"><b>'+e.date+(e.mode==="f"?" · Football":" · Horses")+'</b><button class="del" data-del="'+e.id+'" style="border:0;background:none;color:var(--muted);cursor:pointer">Delete</button></div>';
+    const head='<div class="row"><b>'+e.date+(e.mode==="f"?" · "+(LGN[e.lg]||"Football"):" · Horses")+'</b><button class="del" data-del="'+e.id+'" style="border:0;background:none;color:var(--muted);cursor:pointer">Delete</button></div>'+
+      '<div class="lock">'+(e.lock?'Locked '+stamp(e.lock.t)+' · <b class="lkst" data-lk="'+e.id+'">checking…</b> · '+e.lock.h.slice(0,6):'Saved before locking existed')+'</div>';
     if(e.mode==="f")return '<div class="card">'+head+e.items.map((i,n)=>{
-      const sel='<select data-id="'+e.id+'" data-i="'+n+'" aria-label="Result for '+esc(i.m)+'"><option value="">Result?</option><option value="H"'+(i.res==="H"?" selected":"")+'>'+esc(i.h)+'</option><option value="D"'+(i.res==="D"?" selected":"")+'>Draw</option><option value="A"'+(i.res==="A"?" selected":"")+'>'+esc(i.a)+'</option></select>';
-      const out=i.res?(i.res===i.call?'<span class="hit">hit</span>':'<span class="miss">miss</span>'):"";
+      const sel='<select data-id="'+e.id+'" data-i="'+n+'" aria-label="Result for '+esc(i.m)+'"><option value="">Result?</option><option value="H"'+(i.res==="H"?" selected":"")+'>'+esc(i.h)+'</option>'+(e.nd?"":'<option value="D"'+(i.res==="D"?" selected":"")+'>Draw</option>')+'<option value="A"'+(i.res==="A"?" selected":"")+'>'+esc(i.a)+'</option></select>';
+      const out=i.res?(i.res===i.call?'<span class="hit">hit</span>':'<span class="miss">miss</span>')+(i.auto?'<span class="why"> (auto)</span>':""):"";
       return '<div style="margin-top:8px"><div class="row"><span class="teams">'+esc(i.m)+'</span>'+out+'</div><div class="why">Pick: '+(i.call==="H"?esc(i.h):i.call==="A"?esc(i.a):"Draw")+'</div>'+sel+'</div>';
     }).join("")+'</div>';
     return '<div class="card">'+head+'<div class="ticket">'+e.ticket.join(" – ")+'</div><label for="a'+e.id+'">Arrival, in order (like 7 3 11 2 9)</label><input id="a'+e.id+'" data-arr="'+e.id+'" value="'+(e.arrival||[]).join(" ")+'" inputmode="numeric"></div>';
   }).join(""):'<p class="note">No saved picks yet. Run a reading and save it before kickoff.</p>';
+  LOG.forEach(async e=>{
+    if(!e.lock)return;
+    const ok=(await fp(e))===e.lock.h,el=document.querySelector('.lkst[data-lk="'+e.id+'"]');
+    if(el){el.textContent=ok?"picks intact":"picks changed";el.className=ok?"lkst":"lkst bad"}
+  });
 }
 
 $("log").addEventListener("change",ev=>{
@@ -234,7 +318,7 @@ $("log").addEventListener("click",ev=>{
 
 function tab(w){
   ["f","h","l","t","r"].forEach(k=>{$("p-"+k).classList.toggle("hide",k!==w);$("t-"+k).setAttribute("aria-selected",k===w)});
-  if(w==="l")renderLog();
+  if(w==="l"){renderLog();autoResults().then(n=>{if(n)renderLog()})}
 }
 Object.keys(CIPHERS).forEach(k=>$("cipher").add(new Option(CIPHERS[k].n,k)));
 $("date").value=today();$("date").onchange=showKeys;
@@ -274,13 +358,14 @@ function dateMatch(){
   $("dmout").innerHTML=rows.length?rows.join(""):'<p class="note">Add dates such as a last match or a birthday.</p>';
 }
 function luck(){
-  let n=0,h=0;
-  LOG.forEach(e=>{if(e.mode==="f")e.items.forEach(i=>{if(i.res){n++;if(i.res===i.call)h++}})});
+  const ps=[];let h=0;
+  LOG.forEach(e=>{if(e.mode==="f")e.items.forEach(i=>{if(i.res){ps.push(e.nd?0.5:1/3);if(i.res===i.call)h++}})});
+  const n=ps.length;
   if(!n){$("lkout").innerHTML='<p class="note">Save football picks and enter results in the Log tab first.</p>';return}
   let ge=0;const R=20000;
-  for(let r=0;r<R;r++){let x=0;for(let i=0;i<n;i++)if(Math.random()<1/3)x++;if(x>=h)ge++}
+  for(let r=0;r<R;r++){let x=0;for(let i=0;i<n;i++)if(Math.random()<ps[i])x++;if(x>=h)ge++}
   const p=100*ge/R;
-  $("lkout").innerHTML='<div class="card top"><div class="ticket">'+h+'/'+n+' hits</div><div class="why">Random picking does this well or better in '+p.toFixed(1)+'% of '+R.toLocaleString()+' simulations. '+(n<50?'Too few results to conclude anything yet.':p<5?'Unlikely to be pure luck, but test it again on new games.':'Not distinguishable from luck.')+' Note: always picking the home team hits roughly 45% in real football, a tougher bar than 33%.</div></div>';
+  $("lkout").innerHTML='<div class="card top"><div class="ticket">'+h+'/'+n+' hits</div><div class="why">Random picking does this well or better in '+p.toFixed(1)+'% of '+R.toLocaleString()+' simulations (1 in 3 for football with draws, 1 in 2 for NBA, NHL and MLB). '+(n<100?'Too few results to conclude anything yet.':p<5?'Unlikely to be pure luck, but test it again on new games.':'Not distinguishable from luck.')+' Note: always picking the home team beats random in real games, a tougher bar.</div></div>';
 }
 const RIV0=[{a:"Arsenal",b:"Manchester City",total:217,aw:101,d:49,bw:67,last:"2026-08-16",facts:[["Largest victory","Arsenal 5–0 Manchester City","2000-10-27"],["Largest victory","Manchester City 5–0 Arsenal","2021-08-28"],["Largest goal scoring","Arsenal 7–3 Manchester City","1956-10-06"],["First meeting","Woolwich Arsenal 1–0 Ardwick","1893-11-11"],["Latest meeting","Arsenal 3–0 Manchester City, Community Shield","2026-08-16"]],comps:[["Premier League",58,25,13,20],["First Division",124,60,32,32],["Second Division",14,4,2,8],["FA Cup",6,4,0,2],["EFL Cup",11,5,1,5],["Community Shield",4,3,1,0]]}];
 let RIVC=[];try{RIVC=JSON.parse(localStorage.getItem("nreader-riv")||"[]")}catch(e){RIVC=[]}
@@ -337,6 +422,129 @@ $("cipher").addEventListener("change",renderRiv);$("date").addEventListener("cha
 fillRiv(0);
 $("cc").onclick=cipherCompare;$("co").onclick=coincidences;$("dm").onclick=dateMatch;$("lk").onclick=luck;
 $("runf").onclick=runFootball;$("runh").onclick=runHorses;
+/* ---------- Paste & clean ---------- */
+const NP=/non[\s-]?partant|\bNP\b|~~|scratched|withdrawn/i;
+function cleanFootball(raw){
+  const out=[];let dropped=0;
+  raw.split(/\r?\n/).forEach(l=>{
+    l=l.replace(/\|/g," ").replace(/[*_`#>]/g,"").trim();
+    if(!l)return;
+    if(NP.test(l)){dropped++;return}
+    l=l.replace(/^\s*(?:[-•·]|\d{1,2}[.)])\s+/,"");
+    l=l.replace(/^\s*\d{1,2}\s*[h:.]\s*\d{2}\s*[:\-–—,]?\s*/i,"").replace(/\s*[,(\-–—]?\s*\d{1,2}\s*[h:]\s*\d{2}\)?\s*$/i,"");
+    l=l.replace(/\s*\([^)]*\)\s*/g," ").replace(/\t+/g," ").replace(/\s+/g," ").trim();
+    const p=l.split(/\s+(?:vs?\.?|x|-|–|—|\/|:|contre)\s+/i);
+    if(p.length>=2&&p[0]&&p[1])out.push(p[0].trim()+" v "+p[1].trim());
+    else dropped++;
+  });
+  return {text:out.join("\n"),kept:out.length,dropped};
+}
+function cleanHorses(raw){
+  const out=[],seen=new Set();let dropped=0;
+  raw.split(/\r?\n/).forEach(l=>{
+    if(!l.trim())return;
+    if(NP.test(l)){dropped++;return}
+    let n=null,name=null;
+    if(l.includes("|")){
+      const c=l.split("|").map(x=>x.replace(/[*_`]/g,"").trim()).filter(Boolean);
+      const i=c.findIndex(x=>/^\d+$/.test(x));
+      if(i>=0&&c[i+1]){n=+c[i];name=c[i+1]}
+    }
+    if(n===null){
+      const m=l.replace(/[*_`#>]/g,"").trim().match(/^(?:[-•·]\s*)?(\d+)[\s.:)\-]+(.+)$/);
+      if(m){n=+m[1];name=m[2]}
+    }
+    if(n===null){dropped++;return}
+    name=name.split(/\t|,|\(|\s+[–—-]\s+|\s+par\s+/i)[0].replace(/\s+/g," ").trim();
+    if(!name||seen.has(n)){dropped++;return}
+    seen.add(n);out.push({n,name});
+  });
+  out.sort((a,b)=>a.n-b.n);
+  return {text:out.map(x=>x.n+" "+x.name).join("\n"),kept:out.length,dropped};
+}
+async function pasteClean(taId,msgId,fn,what){
+  const ta=$(taId),msg=$(msgId);let raw="";
+  try{raw=await navigator.clipboard.readText()}catch(e){}
+  if(!raw||!raw.trim())raw=ta.value;
+  if(!raw.trim()){msg.textContent="Nothing to clean. Copy a list first, or paste it into the box.";return}
+  const r=fn(raw);
+  if(!r.kept){msg.textContent="Could not find any "+what+" in that text.";return}
+  ta.value=r.text;
+  msg.textContent=r.kept+" "+what+" kept"+(r.dropped?", "+r.dropped+" line"+(r.dropped>1?"s":"")+" removed (non-partants or unreadable).":".");
+}
+$("cleanf").onclick=()=>pasteClean("fin","cleanfmsg",cleanFootball,"matches");
+$("cleanh").onclick=()=>pasteClean("hin","cleanhmsg",cleanHorses,"horses");
+
+/* ---------- Backup & install ---------- */
+function exportBackup(){
+  const blob=new Blob([JSON.stringify({app:"number-reader",v:1,saved:new Date().toISOString(),log:LOG,rivalries:RIVC},null,1)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="number-reader-backup-"+today()+".json";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $("bkmsg").textContent="Backup saved: "+LOG.length+" log entries, "+RIVC.length+" custom rivalries.";
+}
+async function importBackup(f){
+  const msg=$("bkmsg");
+  try{
+    const o=JSON.parse(await f.text());
+    if(!o||o.app!=="number-reader"||!Array.isArray(o.log))throw 0;
+    const ids=new Set(LOG.map(e=>String(e.id)));let add=0;
+    o.log.forEach(e=>{if(e&&e.id&&e.mode&&!ids.has(String(e.id))){LOG.push(e);add++}});
+    LOG.sort((a,b)=>b.id-a.id);
+    const rk=new Set(RIVC.map(r=>r.a+"|"+r.b));let ra=0;
+    (o.rivalries||[]).forEach(r=>{if(r&&r.a&&r.b&&!rk.has(r.a+"|"+r.b)){RIVC.push(r);ra++}});
+    persist();saveRiv();renderLog();fillRiv(0);
+    msg.textContent="Imported "+add+" log entries and "+ra+" rivalries. Existing entries were kept.";
+  }catch(e){msg.textContent="That file is not a Number reader backup."}
+}
+$("bkx").onclick=exportBackup;
+$("bki").onclick=()=>$("bkf").click();
+$("bkf").onchange=ev=>{const f=ev.target.files[0];if(f)importBackup(f);ev.target.value=""};
+let deferred=null;
+window.addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();deferred=ev;$("inst").classList.remove("hide")});
+$("inst").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("inst").classList.add("hide")};
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* ---------- Leagues, match feed, automatic results ---------- */
+const LEAGUES=[["","My own list"],["ligue1","Ligue 1"],["pl","Premier League"],["seriea","Serie A"],["bundesliga","Bundesliga"],["laliga","La Liga"],["ucl","Champions League"],["nba","NBA",1],["nhl","NHL",1],["mlb","MLB",1]];
+const LGN={};LEAGUES.forEach(l=>{if(l[0])LGN[l[0]]=l[1]});
+LEAGUES.forEach(l=>{const o=new Option(l[1],l[0]);if(l[2])o.dataset.nd="1";$("lg").add(o)});
+let FIX=null;
+async function getFix(){
+  if(FIX)return FIX;
+  try{const r=await fetch("fixtures.json?"+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;FIX=await r.json();if(!Array.isArray(FIX.matches))throw 0}
+  catch(e){FIX={matches:[],err:1}}
+  return FIX;
+}
+const hhmm=iso=>new Date(iso).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+$("lgload").onclick=async()=>{
+  const msg=$("lgmsg"),lg=$("lg").value,d=$("date").value||today();
+  if(!lg){msg.textContent="Choose a league first.";return}
+  msg.textContent="Loading…";FIX=null;
+  const f=await getFix();
+  if(f.err){msg.textContent="Could not load the match list. Open the page online, or type the matches yourself.";return}
+  if(!f.updated){msg.textContent="The match list has not been filled in yet. It updates automatically every few hours once the GitHub workflow is running.";return}
+  const ms=f.matches.filter(m=>m.lg===lg&&m.date===d&&m.st!=="off");
+  if(!ms.length){msg.textContent="No "+LGN[lg]+" matches on "+d+" in the list (updated "+hhmm(f.updated)+").";return}
+  $("fin").value=ms.map(m=>m.h+" v "+m.a).join("\n");
+  msg.textContent=ms.length+" "+LGN[lg]+" match"+(ms.length>1?"es":"")+" loaded for "+d+" (list updated "+hhmm(f.updated)+"). Times are Paris time: "+ms.map(m=>m.t).join(", ")+".";
+};
+function findResult(e,i,ms){
+  const h=letters(i.h),a=letters(i.a);
+  return ms.find(m=>m.date===e.date&&m.st==="post"&&m.res&&(!e.lg||m.lg===e.lg)&&letters(m.h)===h&&letters(m.a)===a);
+}
+async function autoResults(){
+  const f=await getFix();let n=0;
+  if(!f.matches.length)return 0;
+  LOG.forEach(e=>{if(e.mode!=="f")return;e.items.forEach(i=>{
+    if(i.res)return;
+    const m=findResult(e,i,f.matches);
+    if(!m||(e.nd&&m.res==="D"))return;
+    i.res=m.res;i.auto=1;n++;
+  })});
+  if(n){persist();const el=$("automsg");if(el)el.textContent=n+" result"+(n>1?"s":"")+" filled in automatically from the match list.";}
+  return n;
+}
+autoResults();
 showKeys();
 </script>
 </body>
