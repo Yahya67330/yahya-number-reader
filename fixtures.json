@@ -1,7 +1,55 @@
 {
- "updated": "2026-11-29T15:07:37.246Z",
+ "updated": "2026-11-29T20:11:55.452Z",
  "tz": "Europe/Paris",
  "matches": [
+  {
+   "id": "superlig-401888241",
+   "lg": "superlig",
+   "date": "2026-11-27",
+   "t": "18:00",
+   "h": "Alanyaspor",
+   "a": "Konyaspor",
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
+  },
+  {
+   "id": "superlig-401888240",
+   "lg": "superlig",
+   "date": "2026-11-27",
+   "t": "18:00",
+   "h": "Caykur Rizespor",
+   "a": "Kasimpasa",
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
+  },
+  {
+   "id": "bundesliga2-401885045",
+   "lg": "bundesliga2",
+   "date": "2026-11-27",
+   "t": "18:30",
+   "h": "Bochum",
+   "a": "Darmstadt",
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
+  },
+  {
+   "id": "bundesliga2-401885047",
+   "lg": "bundesliga2",
+   "date": "2026-11-27",
+   "t": "18:30",
+   "h": "Heidenheim",
+   "a": "1. FC Nürnberg",
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
+  },
   {
    "id": "nhl-401892795",
    "lg": "nhl",
@@ -63,6 +111,18 @@
    "res": "D"
   },
   {
+   "id": "laliga2-401883102",
+   "lg": "laliga2",
+   "date": "2026-11-27",
+   "t": "20:30",
+   "h": "Leganés",
+   "a": "CD Sabadell",
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
+  },
+  {
    "id": "ligue1-401876392",
    "lg": "ligue1",
    "date": "2026-11-27",
@@ -85,6 +145,18 @@
    "hs": 0,
    "as": 0,
    "res": "D"
+  },
+  {
+   "id": "championship-401880129",
+   "lg": "championship",
+   "date": "2026-11-27",
+   "t": "21:00",
+   "h": "Southampton",
+   "a": "Boro",
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "laliga-401882791",
@@ -375,6 +447,90 @@
    "res": "H"
   },
   {
+   "id": "bundesliga2-401885044",
+   "lg": "bundesliga2",
+   "date": "2026-11-28",
+   "t": "13:00",
+   "h": "D Dresden",
+   "a": "St. Pauli",
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
+  },
+  {
+   "id": "bundesliga2-401885046",
+   "lg": "bundesliga2",
+   "date": "2026-11-28",
+   "t": "13:00",
+   "h": "Hertha",
+   "a": "Karlsruher",
+   "st": "post",
+   "hs": 4,
+   "as": 0,
+   "res": "H"
+  },
+  {
+   "id": "bundesliga2-401885043",
+   "lg": "bundesliga2",
+   "date": "2026-11-28",
+   "t": "13:00",
+   "h": "Holstein Kiel",
+   "a": "Kaiserslautern",
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
+  },
+  {
+   "id": "championship-401880135",
+   "lg": "championship",
+   "date": "2026-11-28",
+   "t": "13:30",
+   "h": "Blackburn",
+   "a": "Charlton",
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
+  },
+  {
+   "id": "championship-401880133",
+   "lg": "championship",
+   "date": "2026-11-28",
+   "t": "13:30",
+   "h": "Lincoln City",
+   "a": "Wolves",
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
+  },
+  {
+   "id": "championship-401880131",
+   "lg": "championship",
+   "date": "2026-11-28",
+   "t": "13:30",
+   "h": "Preston",
+   "a": "Norwich City",
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
+  },
+  {
+   "id": "laliga2-401883101",
+   "lg": "laliga2",
+   "date": "2026-11-28",
+   "t": "14:00",
+   "h": "Las Palmas",
+   "a": "FC Andorra",
+   "st": "post",
+   "hs": 4,
+   "as": 1,
+   "res": "H"
+  },
+  {
    "id": "laliga-401882796",
    "lg": "laliga",
    "date": "2026-11-28",
@@ -385,6 +541,18 @@
    "hs": 0,
    "as": 1,
    "res": "A"
+  },
+  {
+   "id": "superlig-401888236",
+   "lg": "superlig",
+   "date": "2026-11-28",
+   "t": "14:00",
+   "h": "Samsunspor",
+   "a": "Genclerbirli",
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "seriea-401875081",
@@ -447,6 +615,90 @@
    "res": "H"
   },
   {
+   "id": "championship-401880136",
+   "lg": "championship",
+   "date": "2026-11-28",
+   "t": "16:00",
+   "h": "Birmingham",
+   "a": "Bolton",
+   "st": "post",
+   "hs": 2,
+   "as": 4,
+   "res": "A"
+  },
+  {
+   "id": "championship-401880134",
+   "lg": "championship",
+   "date": "2026-11-28",
+   "t": "16:00",
+   "h": "Derby",
+   "a": "Watford",
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
+  },
+  {
+   "id": "championship-401880132",
+   "lg": "championship",
+   "date": "2026-11-28",
+   "t": "16:00",
+   "h": "Millwall",
+   "a": "Burnley",
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
+  },
+  {
+   "id": "championship-401880130",
+   "lg": "championship",
+   "date": "2026-11-28",
+   "t": "16:00",
+   "h": "QPR",
+   "a": "Sheffield Utd",
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
+  },
+  {
+   "id": "championship-401880127",
+   "lg": "championship",
+   "date": "2026-11-28",
+   "t": "16:00",
+   "h": "West Brom",
+   "a": "Bristol City",
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
+  },
+  {
+   "id": "championship-401880126",
+   "lg": "championship",
+   "date": "2026-11-28",
+   "t": "16:00",
+   "h": "West Ham",
+   "a": "Stoke",
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
+  },
+  {
+   "id": "championship-401880125",
+   "lg": "championship",
+   "date": "2026-11-28",
+   "t": "16:00",
+   "h": "Wrexham",
+   "a": "Portsmouth",
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
+  },
+  {
    "id": "pl-401879227",
    "lg": "pl",
    "date": "2026-11-28",
@@ -471,6 +723,30 @@
    "res": "A"
   },
   {
+   "id": "laliga2-401882297",
+   "lg": "laliga2",
+   "date": "2026-11-28",
+   "t": "16:15",
+   "h": "Albacete",
+   "a": "Tenerife",
+   "st": "post",
+   "hs": 4,
+   "as": 0,
+   "res": "H"
+  },
+  {
+   "id": "laliga2-401882296",
+   "lg": "laliga2",
+   "date": "2026-11-28",
+   "t": "16:15",
+   "h": "Eldense",
+   "a": "Girona",
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
+  },
+  {
    "id": "laliga-401882790",
    "lg": "laliga",
    "date": "2026-11-28",
@@ -480,6 +756,18 @@
    "st": "post",
    "hs": 3,
    "as": 4,
+   "res": "A"
+  },
+  {
+   "id": "superlig-401888368",
+   "lg": "superlig",
+   "date": "2026-11-28",
+   "t": "17:00",
+   "h": "Gaziantep",
+   "a": "Amed SFK",
+   "st": "post",
+   "hs": 1,
+   "as": 2,
    "res": "A"
   },
   {
@@ -519,6 +807,18 @@
    "res": "D"
   },
   {
+   "id": "laliga2-401883104",
+   "lg": "laliga2",
+   "date": "2026-11-28",
+   "t": "18:30",
+   "h": "Eibar",
+   "a": "Burgos",
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
+  },
+  {
    "id": "laliga-401882793",
    "lg": "laliga",
    "date": "2026-11-28",
@@ -541,6 +841,18 @@
    "hs": 2,
    "as": 2,
    "res": "D"
+  },
+  {
+   "id": "bundesliga2-401885039",
+   "lg": "bundesliga2",
+   "date": "2026-11-28",
+   "t": "20:30",
+   "h": "Osnabruck",
+   "a": "Hannover",
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "ligue1-401876391",
@@ -600,6 +912,18 @@
    "st": "post",
    "hs": 4,
    "as": 0,
+   "res": "H"
+  },
+  {
+   "id": "laliga2-401883100",
+   "lg": "laliga2",
+   "date": "2026-11-28",
+   "t": "21:00",
+   "h": "Valladolid",
+   "a": "Real Sociedad II",
+   "st": "post",
+   "hs": 3,
+   "as": 1,
    "res": "H"
   },
   {
@@ -831,6 +1155,18 @@
    "res": "A"
   },
   {
+   "id": "superlig-401888367",
+   "lg": "superlig",
+   "date": "2026-11-29",
+   "t": "11:30",
+   "h": "Çorum FK",
+   "a": "Kocaelispor",
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
+  },
+  {
    "id": "seriea-401875031",
    "lg": "seriea",
    "date": "2026-11-29",
@@ -839,6 +1175,18 @@
    "a": "Fiorentina",
    "st": "post",
    "hs": 1,
+   "as": 0,
+   "res": "H"
+  },
+  {
+   "id": "championship-401880128",
+   "lg": "championship",
+   "date": "2026-11-29",
+   "t": "13:00",
+   "h": "Swansea",
+   "a": "Cardiff",
+   "st": "post",
+   "hs": 3,
    "as": 0,
    "res": "H"
   },
@@ -855,6 +1203,54 @@
    "res": "D"
   },
   {
+   "id": "bundesliga2-401885041",
+   "lg": "bundesliga2",
+   "date": "2026-11-29",
+   "t": "13:30",
+   "h": "E Braunschweig",
+   "a": "Wolfsburg",
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
+  },
+  {
+   "id": "bundesliga2-401885040",
+   "lg": "bundesliga2",
+   "date": "2026-11-29",
+   "t": "13:30",
+   "h": "Greuther Furth",
+   "a": "Bielefeld",
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
+  },
+  {
+   "id": "bundesliga2-401885042",
+   "lg": "bundesliga2",
+   "date": "2026-11-29",
+   "t": "13:30",
+   "h": "Magdeburg",
+   "a": "Cottbus",
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
+  },
+  {
+   "id": "laliga2-401883103",
+   "lg": "laliga2",
+   "date": "2026-11-29",
+   "t": "14:00",
+   "h": "Granada",
+   "a": "Ceuta",
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
+  },
+  {
    "id": "laliga-401882787",
    "lg": "laliga",
    "date": "2026-11-29",
@@ -867,16 +1263,28 @@
    "res": "D"
   },
   {
+   "id": "superlig-401888242",
+   "lg": "superlig",
+   "date": "2026-11-29",
+   "t": "14:00",
+   "h": "Eyupspor",
+   "a": "Istanbul BB",
+   "st": "post",
+   "hs": 1,
+   "as": 5,
+   "res": "A"
+  },
+  {
    "id": "ligue1-401876393",
    "lg": "ligue1",
    "date": "2026-11-29",
    "t": "15:00",
    "h": "Auxerre",
    "a": "Marseille",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "seriea-401874992",
@@ -885,10 +1293,10 @@
    "t": "15:00",
    "h": "Sassuolo",
    "a": "Napoli",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "pl-401879231",
@@ -897,10 +1305,10 @@
    "t": "15:05",
    "h": "Brighton",
    "a": "Newcastle",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "pl-401879230",
@@ -909,10 +1317,10 @@
    "t": "15:05",
    "h": "C Palace",
    "a": "Hull",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "pl-401879228",
@@ -921,10 +1329,10 @@
    "t": "15:05",
    "h": "Fulham",
    "a": "Bournemouth",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "pl-401879224",
@@ -933,10 +1341,10 @@
    "t": "15:05",
    "h": "Sunderland",
    "a": "Spurs",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "bundesliga-401884724",
@@ -945,10 +1353,22 @@
    "t": "15:30",
    "h": "Freiburg",
    "a": "RB Leipzig",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
+  },
+  {
+   "id": "laliga2-401882295",
+   "lg": "laliga2",
+   "date": "2026-11-29",
+   "t": "16:15",
+   "h": "Mallorca",
+   "a": "Castellón",
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "laliga-401882794",
@@ -957,10 +1377,22 @@
    "t": "16:15",
    "h": "Deportivo",
    "a": "Barcelona",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 5,
+   "res": "A"
+  },
+  {
+   "id": "superlig-401888238",
+   "lg": "superlig",
+   "date": "2026-11-29",
+   "t": "17:00",
+   "h": "Fenerbahce",
+   "a": "Erzurum",
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "ligue1-401876386",
@@ -969,10 +1401,10 @@
    "t": "17:15",
    "h": "Toulouse",
    "a": "Rennes",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "bundesliga-401884725",
@@ -981,10 +1413,10 @@
    "t": "17:30",
    "h": "Hoffenheim",
    "a": "Augsburg",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "pl-401878753",
@@ -993,10 +1425,10 @@
    "t": "17:30",
    "h": "Arsenal",
    "a": "Man City",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "seriea-401874769",
@@ -1005,10 +1437,22 @@
    "t": "18:00",
    "h": "AS Roma",
    "a": "Monza",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 0,
+   "res": "H"
+  },
+  {
+   "id": "laliga2-401883105",
+   "lg": "laliga2",
+   "date": "2026-11-29",
+   "t": "18:30",
+   "h": "Cádiz",
+   "a": "Córdoba",
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "laliga-401882795",
@@ -1017,10 +1461,10 @@
    "t": "18:30",
    "h": "Celta Vigo",
    "a": "Villarreal",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "bundesliga-401884727",
@@ -1029,7 +1473,7 @@
    "t": "19:30",
    "h": "Dortmund",
    "a": "Leverkusen",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -1041,7 +1485,7 @@
    "t": "20:00",
    "h": "Blackhawks",
    "a": "Wild",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -1053,7 +1497,7 @@
    "t": "20:45",
    "h": "Lyon",
    "a": "Monaco",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -1065,7 +1509,19 @@
    "t": "20:45",
    "h": "Como",
    "a": "Juventus",
-   "st": "pre",
+   "st": "in",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "laliga2-401883106",
+   "lg": "laliga2",
+   "date": "2026-11-29",
+   "t": "21:00",
+   "h": "Almería",
+   "a": "Gijón",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -1077,7 +1533,7 @@
    "t": "21:00",
    "h": "Real Sociedad",
    "a": "Sevilla",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -1215,6 +1671,18 @@
    "res": null
   },
   {
+   "id": "superlig-401888239",
+   "lg": "superlig",
+   "date": "2026-11-30",
+   "t": "17:00",
+   "h": "Goztepe",
+   "a": "Trabzonspor",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
    "id": "seriea-401875095",
    "lg": "seriea",
    "date": "2026-11-30",
@@ -1233,6 +1701,30 @@
    "t": "19:00",
    "h": "Predators",
    "a": "Senators",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "superlig-401888237",
+   "lg": "superlig",
+   "date": "2026-11-30",
+   "t": "19:00",
+   "h": "Besiktas",
+   "a": "Galatasaray",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "laliga2-401883303",
+   "lg": "laliga2",
+   "date": "2026-11-30",
+   "t": "20:30",
+   "h": "Real Oviedo",
+   "a": "Celta Fortuna",
    "st": "pre",
    "hs": null,
    "as": null,
