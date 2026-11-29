@@ -87,6 +87,11 @@ Lyon v Monaco</textarea>
   </section>
 
   <section id="p-h" class="hide">
+    <label for="hrun">Meeting (réunion)</label>
+    <select id="hrun"></select>
+    <label for="hrace">Race</label>
+    <select id="hrace"></select>
+    <div class="card" id="hinfo" role="status"><div class="why">Pick a meeting and a race to load the runners, or type your own list below.</div></div>
     <label for="hin">One horse per line, like “7 Pandoro”. Without a number, the line order is used.</label>
     <textarea id="hin" placeholder="1 Name of horse&#10;2 Name of horse"></textarea>
     <button class="ghost" id="cleanh">Paste &amp; clean list</button>
@@ -185,7 +190,7 @@ let LOG=[];
 try{LOG=JSON.parse(localStorage.getItem("nreader-log")||"[]")}catch(e){LOG=[]}
 const persist=()=>{try{localStorage.setItem("nreader-log",JSON.stringify(LOG))}catch(e){}};
 
-let lastF=null,lastH=null;
+let lastF=null,lastH=null,HJ={};
 
 function runFootball(){
   const c=$("cipher").value,k=keys(),items=[],lgo=$("lg").selectedOptions[0],nd=!!(lgo&&lgo.dataset.nd),lgid=lgo?lgo.value:"";
@@ -225,14 +230,15 @@ function runHorses(){
   const c=$("cipher").value,k=keys();
   const hs=$("hin").value.split("\n").map(s=>s.trim()).filter(Boolean).map((l,i)=>{
     const m=l.match(/^(\d+)[\s.:)\-]+(.+)$/),n=m?+m[1]:i+1,name=(m?m[2]:l).trim(),v=val(name,c),r=red(v);
-    return {n,name,v,r,d:Math.abs(r-k.root)};
+    const j=HJ[n]&&letters(HJ[n].name)===letters(name)?HJ[n]:null;
+    return {n,name,v,r,d:Math.abs(r-k.root),j};
   });
   hs.sort((a,b)=>a.d-b.d||(k.set.has(red(b.n))-k.set.has(red(a.n)))||a.n-b.n);
   const t=hs.slice(0,5).map(x=>x.n);
   lastH={date:k.d,ticket:t,runners:hs.length};
   $("outh").innerHTML=hs.length?
     '<div class="card top"><div class="vals">Quinté+ order</div><div class="ticket">'+t.join(" – ")+'</div></div>'+
-    hs.map((x,i)=>'<div class="card'+(i<5?"":"")+'"><div class="row"><span class="teams">'+(i+1)+". No. "+x.n+" "+esc(x.name)+'</span><span class="vals">'+x.v+" → "+x.r+'</span></div><div class="why">'+(x.d===0?"Exactly the root number.":x.d+" away from "+k.root+".")+'</div></div>').join("")+
+    hs.map((x,i)=>'<div class="card'+(i<5?"":"")+'"><div class="row"><span class="teams">'+(i+1)+". No. "+x.n+" "+esc(x.name)+'</span><span class="vals">'+x.v+" → "+x.r+'</span></div>'+(x.j&&(x.j.jockey||x.j.sire)?'<div class="why">'+(x.j.jockey?"Jockey "+esc(x.j.jockey):"")+(x.j.jockey&&x.j.sire?" · ":"")+(x.j.sire?"by "+esc(x.j.sire):"")+(x.j.trainer?" · trainer "+esc(x.j.trainer):"")+'</div>':"")+'<div class="why">'+(x.d===0?"Exactly the root number.":x.d+" away from "+k.root+".")+'</div></div>').join("")+
     (hs.length>=5?'<button class="ghost" id="saveh">Save this ticket to the log</button>':'<p class="note">Add at least 5 horses for a full Quinté+ order.</p>'):
     '<p class="note">Add at least one horse.</p>';
   const b=$("saveh");if(b)b.onclick=async()=>{
@@ -334,7 +340,7 @@ function tab(w){
 }
 Object.keys(CIPHERS).forEach(k=>$("cipher").add(new Option(CIPHERS[k].n,k)));
 $("date").value=today();$("date").onchange=showKeys;
-$("t-f").onclick=()=>tab("f");$("t-h").onclick=()=>tab("h");$("t-l").onclick=()=>tab("l");
+$("t-f").onclick=()=>tab("f");$("t-h").onclick=()=>{tab("h");initRaces()};$("t-l").onclick=()=>tab("l");
 function cipherCompare(){
   const nm=$("cname").value.trim(),k=keys();
   $("ccout").innerHTML=nm?Object.keys(CIPHERS).map(c=>{const v=val(nm,c),r=red(v);
@@ -432,7 +438,7 @@ function addRiv(){
 $("t-t").onclick=()=>tab("t");
 $("t-r").onclick=()=>{tab("r");renderRiv();initRiv()};
 $("rvsel").onchange=()=>{CUR=null;useSaved=true;renderRiv()};$("rvhome").onchange=renderRiv;$("rvadd").onclick=addRiv;
-$("cipher").addEventListener("change",renderRiv);$("date").addEventListener("change",()=>{renderRiv();fillToday()});
+$("cipher").addEventListener("change",renderRiv);$("date").addEventListener("change",()=>{renderRiv();fillToday();initRaces()});
 fillRiv(0);
 $("cc").onclick=cipherCompare;$("co").onclick=coincidences;$("dm").onclick=dateMatch;$("lk").onclick=luck;
 $("runf").onclick=runFootball;$("runh").onclick=runHorses;
@@ -625,6 +631,45 @@ async function initRiv(){
 }
 $("rvtoday").onchange=ev=>{const m=(ev.target._ms||[])[+ev.target.value];if(m)showTeams(m.h,m.a)};
 $("rvgo").onclick=()=>showTeams($("rvta").value,$("rvtb").value);
+/* ---------- Race meetings with runners and jockeys ---------- */
+let RACES=null;
+async function getRaces(){
+  if(RACES)return RACES;
+  try{const r=await fetch("races.json?"+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!j.days)throw 0;RACES=j}
+  catch(e){RACES={days:{},err:1}}
+  return RACES;
+}
+const hinfo=h=>{$("hinfo").innerHTML=h};
+async function initRaces(){
+  const R=await getRaces(),d=$("date").value||today(),sel=$("hrun");
+  if(R.err||!R.updated){hinfo('<div class="why">The race list is not set up yet. Run the “Update races” workflow on GitHub, or type your own list below.</div>');return}
+  const day=R.days[d];
+  if(!day||!day.reunions.length){sel.innerHTML="";$("hrace").innerHTML="";sel.dataset.d="";hinfo('<div class="why">No race list for '+esc(d)+' (updated '+hhmm(R.updated)+'). Type your own list below.</div>');return}
+  if(sel.dataset.d===d&&sel.options.length>1)return;
+  sel.dataset.d=d;
+  sel.innerHTML='<option value="">Choose a meeting</option>'+day.reunions.map((r,i)=>'<option value="'+i+'">'+esc(r.id+" "+r.hip)+(r.pays&&r.pays!=="FRA"?" ("+esc(r.pays)+")":"")+'</option>').join("");
+  $("hrace").innerHTML="";
+  hinfo('<div class="why">'+day.reunions.length+' meetings for '+esc(d)+' (updated '+hhmm(R.updated)+'). Times are Paris time.</div>');
+}
+function curRun(){const R=RACES;if(!R||!R.days)return null;const day=R.days[$("hrun").dataset.d];return day?day.reunions[+$("hrun").value]:null}
+$("hrun").onchange=()=>{
+  const ru=curRun(),rs=$("hrace");
+  if(!ru){rs.innerHTML="";return}
+  rs.innerHTML='<option value="">Choose a race</option>'+ru.courses.map((c,i)=>'<option value="'+i+'">C'+c.n+(c.time?" · "+c.time:"")+" · "+esc(c.name)+'</option>').join("");
+  hinfo('<div class="why">'+esc(ru.id+" "+ru.hip)+': '+ru.courses.length+' races.</div>');
+};
+$("hrace").onchange=()=>{
+  const ru=curRun();if(!ru)return;
+  const c=ru.courses[+$("hrace").value];if(!c)return;
+  const go=c.runners.filter(x=>!x.np),np=c.runners.filter(x=>x.np);
+  HJ={};go.forEach(x=>{HJ[x.n]={name:x.name,jockey:x.jockey,sire:x.sire,trainer:x.trainer}});
+  $("hin").value=go.map(x=>x.n+" "+x.name).join("\n");
+  const bits=[ru.id+"C"+c.n,ru.hip,c.time,c.disc,c.dist?c.dist.toLocaleString("en-GB")+" m":""].filter(Boolean);
+  hinfo('<div class="teams">'+esc(c.name)+'</div><div class="vals">'+esc(bits.join(" · "))+'</div>'+
+    '<div class="why">'+go.length+' runner'+(go.length===1?"":"s")+(np.length?", non-partant: "+np.map(x=>"No. "+x.n).join(", "):"")+'</div>'+
+    (go.length?'<div style="margin-top:8px">'+go.map(x=>'<div class="stat"><span>'+x.n+' '+esc(x.name)+'</span><span class="vals">'+esc(x.jockey||"")+'</span></div>').join("")+'</div>':'<div class="why">Runners are not published yet for this race.</div>'));
+  if(go.length)runHorses();
+};
 showKeys();
 </script>
 </body>
