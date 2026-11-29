@@ -525,7 +525,7 @@ $("inst").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* ---------- Leagues, match feed, automatic results ---------- */
-const LEAGUES=[["","My own list"],["ligue1","Ligue 1"],["pl","Premier League"],["seriea","Serie A"],["bundesliga","Bundesliga"],["laliga","La Liga"],["ucl","Champions League"],["nba","NBA",1],["nhl","NHL",1],["mlb","MLB",1]];
+const LEAGUES=[["","My own list"],["ligue1","Ligue 1"],["pl","Premier League"],["seriea","Serie A"],["bundesliga","Bundesliga"],["laliga","La Liga"],["ligue2","Ligue 2"],["bundesliga2","Bundesliga 2"],["championship","Championship"],["laliga2","La Liga 2"],["superlig","Süper Lig"],["ucl","Champions League"],["nba","NBA",1],["nhl","NHL",1],["mlb","MLB",1]];
 const LGN={};LEAGUES.forEach(l=>{if(l[0])LGN[l[0]]=l[1]});
 LEAGUES.forEach(l=>{const o=new Option(l[1],l[0]);if(l[2])o.dataset.nd="1";$("lg").add(o)});
 let FIX=null;

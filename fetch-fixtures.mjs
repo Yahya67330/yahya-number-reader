@@ -11,6 +11,11 @@ const FEEDS = [
   { lg: "seriea",     p: "soccer/ita.1" },
   { lg: "bundesliga", p: "soccer/ger.1" },
   { lg: "laliga",     p: "soccer/esp.1" },
+  { lg: "ligue2",     p: "soccer/fra.2" },
+  { lg: "bundesliga2", p: "soccer/ger.2" },
+  { lg: "championship", p: "soccer/eng.2" },
+  { lg: "laliga2",    p: "soccer/esp.2" },
+  { lg: "superlig",   p: "soccer/tur.1" },
   { lg: "ucl",        p: "soccer/uefa.champions" },
   { lg: "nba",        p: "basketball/nba", us: true },
   { lg: "nhl",        p: "hockey/nhl",     us: true },
@@ -33,12 +38,15 @@ const dateFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric"
 const timeFmt = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+let lastErr = "";
 async function get(url) {
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetch(url, { headers: { "User-Agent": "number-reader-fixtures" }, signal: AbortSignal.timeout(30000) });
+      const r = await fetch(url, { headers: { "User-Agent": "number-reader-fixtures" }, signal: AbortSignal.timeout(20000) });
       if (r.ok) return await r.json();
-    } catch (e) { /* retry */ }
+      lastErr = "HTTP " + r.status;
+      if (r.status >= 400 && r.status < 500 && r.status !== 429) return null; // no point retrying
+    } catch (e) { lastErr = String((e && e.message) || e); }
     await sleep(1000 * (i + 1));
   }
   return null;
@@ -98,24 +106,44 @@ function addHist(ms) {
 }
 
 if (HIST_MODE) {
-  let total = 0, okReq = 0;
+  const BUDGET = 40 * 60 * 1000, t0 = Date.now();
+  const over = () => Date.now() - t0 > BUDGET;
+  const base = feed => `https://site.api.espn.com/apis/site/v2/sports/${feed.p}/scoreboard?dates=`;
   const start = now - YEARS * 365 * DAY;
+  let total = 0, okReq = 0, rangeOK = null, rangeFails = 0;
+  const evs = (feed, j) => (j && Array.isArray(j.events) ? j.events.map(ev => parse(feed, ev)).filter(Boolean) : []);
   for (const feed of FEEDS) {
+    if (over()) { console.error("Time budget reached, stopping early."); break; }
     let n = 0;
-    for (let s = start; s < now; s += 30 * DAY) {
+    for (let s = start; s < now && !over(); s += 30 * DAY) {
       const e = Math.min(s + 29 * DAY, now);
-      const j = await get(`https://site.api.espn.com/apis/site/v2/sports/${feed.p}/scoreboard?dates=${ymd(new Date(s))}-${ymd(new Date(e))}&limit=1000`);
-      if (j && Array.isArray(j.events)) {
-        okReq++;
-        n += addHist(j.events.map(ev => parse(feed, ev)).filter(Boolean));
+      let found = null;
+      if (rangeOK !== false) {
+        let j = await get(base(feed) + `${ymd(new Date(s))}-${ymd(new Date(e))}&limit=1000`);
+        if (!j) j = await get(base(feed) + `${ymd(new Date(s))}-${ymd(new Date(e))}`);
+        if (j) { rangeOK = true; found = evs(feed, j); okReq++; }
+        else if (rangeOK === null && ++rangeFails >= 3) {
+          rangeOK = false;
+          console.error("Date ranges are rejected (" + lastErr + "). Switching to day by day.");
+        }
+        await sleep(150);
       }
-      await sleep(150);
+      if (!found && rangeOK === false) {
+        found = [];
+        const dayList = [];
+        for (let d = s; d <= e; d += DAY) dayList.push(ymd(new Date(d)));
+        for (let i = 0; i < dayList.length; i += 8) {
+          const js = await Promise.all(dayList.slice(i, i + 8).map(d => get(base(feed) + d)));
+          for (const j of js) if (j) { okReq++; found.push(...evs(feed, j)); }
+        }
+      }
+      if (found) n += addHist(found);
     }
-    console.log(feed.lg, "added", n);
+    console.log(feed.lg, "added", n, "| minutes elapsed:", ((Date.now() - t0) / 60000).toFixed(1));
     total += n;
   }
   console.log("History: added", total, "matches over", YEARS, "year(s).");
-  if (!okReq) { console.error("No data received."); process.exit(1); }
+  if (!okReq) { console.error("No data received. Last error:", lastErr); process.exit(1); }
   process.exit(0);
 }
 
