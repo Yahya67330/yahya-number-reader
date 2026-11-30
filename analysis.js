@@ -229,6 +229,152 @@
       ? result : null;
   }
 
+  function footballDateKeys(date) {
+    if (!dateFromParts(date)) throw new TypeError("Enter a valid match date.");
+    const [, month, day] = date.split("-").map(Number);
+    const root = reduceNumber(digitRoot(date.replace(/\D/g, "")), false).value;
+    const keys = [...new Set([root, reduceNumber(day, false).value, reduceNumber(month, false).value])];
+    return { date, root, keys };
+  }
+
+  function numberMatches(candidate, query, ignoreZeroes) {
+    if (!query) return true;
+    let left = String(candidate == null ? "" : candidate).replace(/\D/g, "");
+    let right = String(query == null ? "" : query).replace(/\D/g, "");
+    if (ignoreZeroes) {
+      left = left.replace(/0/g, "");
+      right = right.replace(/0/g, "");
+    }
+    return !!left && !!right && left === right;
+  }
+
+  function analyzeJerseyNumber(value, date) {
+    const digits = String(value == null ? "" : value).trim();
+    if (!/^\d{1,6}$/.test(digits)) throw new TypeError("Enter a shirt number from 0 to 999999.");
+    const number = BigInt(digits);
+    const digitSum = [...digits].reduce((sum, digit) => sum + Number(digit), 0);
+    const reduced = reduceNumber(digitSum, false).value;
+    const dateInfo = footballDateKeys(date);
+    const repeatedDigits = [...new Set(digits.match(/(\d)\1+/g) || [])];
+    return {
+      digits,
+      digitSum,
+      reduced,
+      classification: number < 2n ? "neither prime nor composite" : isPrimeBigInt(number) ? "prime" : "composite",
+      repeatedDigits,
+      matchesDateKey: dateInfo.keys.includes(Number(digits)),
+      reductionMatchesDateRoot: reduced === dateInfo.root
+    };
+  }
+
+  function analyzeFootballMatch(home, away, participants, date) {
+    if (!String(home || "").trim() || !String(away || "").trim()) {
+      throw new TypeError("Enter both team names.");
+    }
+    const dateInfo = footballDateKeys(date);
+    const keys = new Set(dateInfo.keys);
+    const details = [];
+    const teamValues = [home, away].map(name => ({
+      name,
+      systems: {
+        pythagorean: nameNumerology(name, "pythagorean"),
+        chaldean: nameNumerology(name, "chaldean")
+      }
+    }));
+    const combinedValues = {};
+    const addSignal = (label, explanation) => details.push({ label, explanation, points: 1 });
+    ["pythagorean", "chaldean"].forEach(system => {
+      const [first, second] = teamValues.map(team => team.systems[system]);
+      if (first.letters.length && second.letters.length && first.reduced === second.reduced) {
+        addSignal("Matching team-name reductions", home + " and " + away + " both reduce to " + first.reduced + " in " + system + ".");
+      }
+      teamValues.forEach(team => {
+        const value = team.systems[system];
+        if (value.letters.length && keys.has(value.reduced)) {
+          addSignal("Team name matches a date key", team.name + " reduces to " + value.reduced + " in " + system + ", a date key.");
+        }
+      });
+      if (first.letters.length && second.letters.length) {
+        const total = first.total + second.total;
+        const reduced = reduceNumber(total, false).value;
+        combinedValues[system] = { total, reduced };
+        if (reduced === dateInfo.root || keys.has(reduced)) {
+          addSignal("Combined team values match the date", first.total + " + " + second.total + " reduces to " + reduced + " in " + system + ".");
+        }
+      }
+    });
+
+    const players = (Array.isArray(participants) ? participants : [])
+      .filter(player => player && typeof player.name === "string" && player.name.trim())
+      .filter(player => {
+        const team = normalizeText(player.team);
+        return team && [home, away].some(name => team === normalizeText(name));
+      })
+      .map(player => {
+        const name = player.name.trim();
+        const systems = {
+          pythagorean: nameNumerology(name, "pythagorean"),
+          chaldean: nameNumerology(name, "chaldean")
+        };
+        const playerDetails = [];
+        ["pythagorean", "chaldean"].forEach(system => {
+          const value = systems[system];
+          if (value.letters.length && keys.has(value.reduced)) {
+            playerDetails.push({
+              label: "Player name matches a date key",
+              explanation: name + " reduces to " + value.reduced + " in " + system + ", a date key.",
+              points: 1
+            });
+          }
+        });
+        let jersey = null;
+        if (String(player.number == null ? "" : player.number).trim()) {
+          jersey = analyzeJerseyNumber(player.number, date);
+          if (jersey.matchesDateKey) {
+            playerDetails.push({
+              label: "Shirt number matches a date key",
+              explanation: name + "'s shirt number " + jersey.digits + " is a date key.",
+              points: 1
+            });
+          }
+          if (jersey.reductionMatchesDateRoot) {
+            playerDetails.push({
+              label: "Shirt-number reduction matches the date root",
+              explanation: name + "'s shirt digits sum to " + jersey.digitSum + " and reduce to the date root " + dateInfo.root + ".",
+              points: 1
+            });
+          }
+          if (jersey.repeatedDigits.length) {
+            playerDetails.push({
+              label: "Repeated shirt digits",
+              explanation: name + "'s shirt number contains repeated digit pattern(s): " + jersey.repeatedDigits.join(", ") + ".",
+              points: 1
+            });
+          }
+        }
+        return {
+          name,
+          team: player.team,
+          number: jersey && jersey.digits,
+          systems,
+          jersey,
+          details: playerDetails,
+          score: playerDetails.reduce((sum, detail) => sum + detail.points, 0)
+        };
+      })
+      .sort((first, second) => second.score - first.score || first.name.localeCompare(second.name));
+    const teamScore = details.reduce((sum, detail) => sum + detail.points, 0);
+    return {
+      date: dateInfo,
+      teams: teamValues,
+      combinedValues,
+      players,
+      details,
+      teamScore,
+      totalScore: teamScore + players.reduce((sum, player) => sum + player.score, 0)
+    };
+  }
+
   function ageAt(birthday, onDate) {
     const birth = dateFromParts(birthday);
     const at = dateFromParts(onDate);
@@ -289,7 +435,11 @@
     gcd,
     loShuGrid,
     makeSigilSvg,
+    analyzeFootballMatch,
+    analyzeJerseyNumber,
+    footballDateKeys,
     nameNumerology,
+    numberMatches,
     normalizeText,
     phraseMatches,
     primeAnalysis,
