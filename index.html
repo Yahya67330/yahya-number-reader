@@ -270,7 +270,63 @@ function keys(){
   const d=$("date").value||today(),[y,m,da]=d.split("-").map(Number);
   const root=red(dsum(d.replace(/-/g,"")));
   return {d,root,set:new Set([root,red(da),red(m)])};
+} function specificNumberMatch(){
+
+  const target =
+    Number($("snm").value);
+
+  if(!target){
+
+    $("snmout").innerHTML =
+      '<p class="note">Enter a number.</p>';
+
+    return;
+  }
+
+  const matches = [];
+
+  allNames().forEach(name=>{
+
+    Object.keys(CIPHERS)
+      .forEach(cipher=>{
+
+        const v =
+          val(name,cipher);
+
+        if(v===target){
+
+          matches.push(
+            `${name} (${cipher}) = ${v}`
+          );
+
+        }
+
+      });
+
+  });
+
+  $("snmout").innerHTML =
+
+    matches.length
+
+    ?
+
+    matches.map(x =>
+
+      `<div class="card">
+        <div class="why">${x}</div>
+      </div>`
+
+    ).join("")
+
+    :
+
+    '<p class="note">No match found.</p>';
 }
+
+$("snmgo").onclick =
+specificNumberMatch;
+
 function showKeys(){
   const k=keys();$("root").textContent=k.root;
   $("keys").textContent="Date keys today: "+[...k.set].sort((a,b)=>a-b).join(", ")+". Root number: "+k.root+".";
