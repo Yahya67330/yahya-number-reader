@@ -76,6 +76,21 @@ nav button[aria-selected="true"]{
   color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));
   box-shadow:0 6px 18px rgba(242,181,68,.25);
 }
+.analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.analysis-grid>.card{margin-top:12px;min-width:0}
+.analysis-grid .full{grid-column:1/-1}
+.inline-field{display:flex;align-items:center;gap:8px;margin:12px 0;color:var(--muted);font-size:14px}
+.inline-field input[type=checkbox]{width:auto;margin:0}
+.lo-shu{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed;margin:8px 0}
+.lo-shu th,.lo-shu td{padding:10px 6px;text-align:center;border:1px solid var(--line);border-radius:10px}
+.lo-shu th{color:var(--muted);font-size:12px}
+.lo-shu td{background:var(--surface);font-size:18px;font-weight:800}
+.lo-shu .missing{color:var(--muted);font-weight:400}
+.sigil-preview{min-height:180px;display:grid;place-items:center;margin-top:12px;padding:12px;background:#f8f8f5;border-radius:12px}
+.sigil-preview svg{width:min(100%,320px);height:auto}
+.record-list{display:grid;gap:8px}
+.record-list .card{margin:0}
+@media(max-width:620px){.analysis-grid{grid-template-columns:1fr}.analysis-grid .full{grid-column:auto}}
 .go{
   width:100%;margin-top:16px;padding:15px 18px;font-weight:800;letter-spacing:.2px;
   color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));
@@ -141,14 +156,15 @@ nav button[aria-selected="true"]{
   <label for="cipher">Cipher</label>
   <select id="cipher"></select>
 
-  <nav role="tablist">
-    <button role="tab" id="t-f" aria-selected="true">Football</button>
-    <button role="tab" id="t-h" aria-selected="false">Horses</button>
-    <button role="tab" id="t-n" aria-selected="false">Tennis</button>
-    <button role="tab" id="t-s" aria-selected="false">Sports</button>
-    <button role="tab" id="t-l" aria-selected="false">Log</button>
-    <button role="tab" id="t-t" aria-selected="false">Tools</button>
-    <button role="tab" id="t-r" aria-selected="false">Rivalry</button>
+  <nav role="tablist" aria-label="App sections">
+    <button role="tab" id="t-f" aria-controls="p-f" aria-selected="true">Football</button>
+    <button role="tab" id="t-h" aria-controls="p-h" aria-selected="false">Horses</button>
+    <button role="tab" id="t-n" aria-controls="p-n" aria-selected="false">Tennis</button>
+    <button role="tab" id="t-s" aria-controls="p-s" aria-selected="false">Sports</button>
+    <button role="tab" id="t-l" aria-controls="p-l" aria-selected="false">Log</button>
+    <button role="tab" id="t-t" aria-controls="p-t" aria-selected="false">Tools</button>
+    <button role="tab" id="t-a" aria-selected="false" aria-controls="p-a">Analysis / Numerology</button>
+    <button role="tab" id="t-r" aria-controls="p-r" aria-selected="false">Rivalry</button>
   </nav>
 
   <section id="p-f">
@@ -218,6 +234,101 @@ Lyon v Monaco</textarea>
     <button class="go" id="lk">Run luck test</button><div id="lkout"></div>
   </section>
 
+  <section id="p-a" class="hide" role="tabpanel" aria-labelledby="t-a">
+    <h2>Analysis / Numerology</h2>
+    <p class="note">These are optional, general pattern interpretations for entertainment and reflection. They do not predict outcomes or provide betting advice.</p>
+    <div class="analysis-grid">
+      <div class="card">
+        <h3>Name numerology</h3>
+        <label for="nm-name">Name or phrase</label>
+        <input id="nm-name" autocomplete="off" placeholder="Enter a name">
+        <label for="nm-system">System</label>
+        <select id="nm-system"><option value="pythagorean">Pythagorean (A=1…I=9, repeating)</option><option value="chaldean">Chaldean (standard 1–8 mapping)</option></select>
+        <button class="go" id="nm-run">Calculate name values</button>
+        <div id="nm-out" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h3>Angel-number patterns</h3>
+        <label for="angel-number">Number</label>
+        <input id="angel-number" inputmode="numeric" autocomplete="off" placeholder="111, 121, 1122">
+        <button class="go" id="angel-run">Analyze number</button>
+        <div id="angel-out" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h3>Lo Shu birth grid</h3>
+        <label for="birth-date">Birth date</label>
+        <input id="birth-date" type="date">
+        <button class="go" id="birth-run">Build birth grid</button>
+        <div id="birth-out" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h3>Sigil maker</h3>
+        <label for="sigil-phrase">Custom phrase</label>
+        <textarea id="sigil-phrase" rows="3" placeholder="Enter a phrase"></textarea>
+        <label class="inline-field"><input type="checkbox" id="sigil-remove-vowels" checked> Remove vowels before generating</label>
+        <button class="go" id="sigil-create">Generate sigil</button>
+        <button class="ghost" id="sigil-export" disabled>Download SVG</button>
+        <button class="ghost" id="sigil-reset">Reset</button>
+        <div id="sigil-preview" class="sigil-preview" role="img" aria-label="Sigil preview will appear here">Preview</div>
+        <p id="sigil-letters" class="note" aria-live="polite"></p>
+      </div>
+      <div class="card">
+        <h3>Prime-number analysis</h3>
+        <label for="prime-value">Integer</label>
+        <input id="prime-value" type="number" step="1" inputmode="numeric" placeholder="97">
+        <button class="go" id="prime-run">Analyze integer</button>
+        <div id="prime-out" aria-live="polite"></div>
+        <h3>GCD / coprime helper</h3>
+        <label for="gcd-first">First integer</label><input id="gcd-first" type="number" step="1" inputmode="numeric">
+        <label for="gcd-second">Second integer</label><input id="gcd-second" type="number" step="1" inputmode="numeric">
+        <button class="ghost" id="gcd-run">Calculate GCD</button>
+        <div id="gcd-out" aria-live="polite"></div>
+      </div>
+      <div class="card full">
+        <h3>Reusable sports matching</h3>
+        <p class="note">Match entered participants and local app schedules/results. Add manual records for player age, birthdays, debut dates, numbers, and stat-page links that are not included in local files.</p>
+        <label for="match-source">Data source</label>
+        <select id="match-source"><option value="all">All available data</option><option value="entered">Current match and race entries</option><option value="local">Local schedules / history / races</option><option value="manual">Manual participant records</option></select>
+        <label for="match-query">Player, team, or participant phrase</label>
+        <input id="match-query" autocomplete="off" placeholder="Name, team, or phrase">
+        <label for="match-phrase-mode">Phrase match</label>
+        <select id="match-phrase-mode"><option value="contains">Case-insensitive substring</option><option value="exact">Exact normalized name</option></select>
+        <div class="analysis-grid">
+          <div><label for="match-date">Event date</label><input id="match-date" type="date"></div>
+          <div><label for="match-anniversary">Custom anniversary date</label><input id="match-anniversary" type="date"></div>
+          <div><label for="match-age">Player age (or age derived from birthday)</label><input id="match-age" type="number" min="0" max="120" step="1" inputmode="numeric"></div>
+          <div><label for="match-number">Specific number</label><input id="match-number" inputmode="numeric" placeholder="e.g. 7"></div>
+          <div><label for="match-debut">Debut date / anniversary</label><input id="match-debut" type="date"></div>
+          <div><label for="match-birthday-days">Birthday span (days around event date)</label><input id="match-birthday-days" type="number" min="0" max="366" step="1" inputmode="numeric"></div>
+          <div><label for="match-birthday-from">Birthday range start</label><input id="match-birthday-from" type="date"></div>
+          <div><label for="match-birthday-to">Birthday range end</label><input id="match-birthday-to" type="date"></div>
+        </div>
+        <label class="inline-field"><input type="checkbox" id="match-zero-insensitive"> Ignore zeroes when comparing numbers</label>
+        <button class="go" id="match-run">Find matches</button>
+        <div id="match-out" aria-live="polite"></div>
+        <h4>Saved sports filter presets</h4>
+        <label for="preset-name">Preset name</label><input id="preset-name" placeholder="Weekend fixtures">
+        <label for="preset-select">Saved presets</label><select id="preset-select"><option value="">No presets saved</option></select>
+        <button class="ghost" id="preset-save">Save current filters</button>
+        <button class="ghost" id="preset-apply">Apply selected preset</button>
+        <button class="ghost" id="preset-delete">Delete selected preset</button>
+        <h4>Manual participant records</h4>
+        <div class="analysis-grid">
+          <div><label for="record-name">Name</label><input id="record-name"></div>
+          <div><label for="record-team">Team / sport</label><input id="record-team" placeholder="Team or sport"></div>
+          <div><label for="record-number">Number</label><input id="record-number" inputmode="numeric"></div>
+          <div><label for="record-age">Age as entered (optional)</label><input id="record-age" type="number" min="0" max="120" step="1"></div>
+          <div><label for="record-birthday">Birthday</label><input id="record-birthday" type="date"></div>
+          <div><label for="record-debut">Debut date</label><input id="record-debut" type="date"></div>
+          <div class="full"><label for="record-stat-url">Schedule / stat page URL (optional)</label><input id="record-stat-url" type="url" placeholder="https://example.com/stats"></div>
+        </div>
+        <button class="ghost" id="record-add">Save participant record</button>
+        <div id="record-list" class="record-list" aria-live="polite"></div>
+        <p id="match-data-status" class="note"></p>
+      </div>
+    </div>
+  </section>
+
   <section id="p-r" class="hide">
     <label for="rvsel">Rivalry</label>
     <select id="rvsel"></select>
@@ -251,6 +362,7 @@ Lyon v Monaco</textarea>
 
   <p class="note">Rules: the name closest to the day’s root number gets the edge. If the combined total of both names reduces to a date key, the call is a draw. Ties are draws. For horses, ties go to a horse whose number is a date key, then to the lower number. This is a game of patterns, not a betting strategy.</p>
 </main>
+<script src="analysis.js"></script>
 <script>
 const CIPHERS={
   ordinal:{n:"Ordinal (A=1…Z=26)",f:v=>v},
@@ -277,8 +389,13 @@ function showKeys(){
   $("keys").textContent="Date keys today: "+[...k.set].sort((a,b)=>a-b).join(", ")+". Root number: "+k.root+".";
 }
 
-let LOG=[];
-try{LOG=JSON.parse(localStorage.getItem("nreader-log")||"[]")}catch(e){LOG=[]}
+const storedArray=(key,valid)=>{
+  try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value.filter(valid):[]}catch(e){return []}
+};
+const validLogEntry=x=>x&&typeof x==="object"&&typeof x.id==="number"&&Number.isFinite(x.id)&&typeof x.date==="string"&&
+  ((x.mode==="f"&&Array.isArray(x.items)&&x.items.every(i=>i&&typeof i==="object"&&typeof i.m==="string"&&typeof i.h==="string"&&typeof i.a==="string"&&["H","A","D"].includes(i.call)&&["","H","A","D"].includes(i.res||"")))||
+   (x.mode==="h"&&Array.isArray(x.ticket)&&x.ticket.length>0&&x.ticket.every(Number.isFinite)&&(x.arrival===undefined||Array.isArray(x.arrival)&&x.arrival.every(Number.isFinite))));
+let LOG=storedArray("nreader-log",validLogEntry);
 const persist=()=>{try{localStorage.setItem("nreader-log",JSON.stringify(LOG))}catch(e){}};
 
 let lastF=null,lastH=null;
@@ -368,9 +485,25 @@ $("log").addEventListener("click",ev=>{
 });
 
 function tab(w){
-  ["f","h","n","s","l","t","r"].forEach(k=>{$("p-"+k).classList.toggle("hide",k!==w);$("t-"+k).setAttribute("aria-selected",k===w)});
+  ["f","h","n","s","l","t","a","r"].forEach(k=>{
+    $("p-"+k).classList.toggle("hide",k!==w);
+    $("t-"+k).setAttribute("aria-selected",k===w);
+    $("t-"+k).tabIndex=k===w?0:-1;
+  });
   if(w==="l")renderLog();
 }
+document.querySelector('nav[role="tablist"]').addEventListener("keydown",event=>{
+  const tabs=[...document.querySelectorAll('nav[role="tablist"] [role="tab"]')],index=tabs.indexOf(event.target);
+  if(index<0)return;
+  let next=index;
+  if(event.key==="ArrowRight")next=(index+1)%tabs.length;
+  else if(event.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;
+  else if(event.key==="Home")next=0;
+  else if(event.key==="End")next=tabs.length-1;
+  else return;
+  event.preventDefault();tabs[next].focus();tabs[next].click();
+});
+tab("f");
 Object.keys(CIPHERS).forEach(k=>$("cipher").add(new Option(CIPHERS[k].n,k)));
 $("date").value=today();$("date").onchange=showKeys;
 $("t-f").onclick=()=>tab("f");$("t-h").onclick=()=>tab("h");$("t-l").onclick=()=>tab("l");
@@ -418,7 +551,11 @@ function luck(){
   $("lkout").innerHTML='<div class="card top"><div class="ticket">'+h+'/'+n+' hits</div><div class="why">Random picking does this well or better in '+p.toFixed(1)+'% of '+R.toLocaleString()+' simulations. '+(n<50?'Too few results to conclude anything yet.':p<5?'Unlikely to be pure luck, but test it again on new games.':'Not distinguishable from luck.')+' Note: always picking the home team hits roughly 45% in real football, a tougher bar than 33%.</div></div>';
 }
 const RIV0=[{a:"Arsenal",b:"Manchester City",total:217,aw:101,d:49,bw:67,last:"2026-08-16",facts:[["Largest victory","Arsenal 5–0 Manchester City","2000-10-27"],["Largest victory","Manchester City 5–0 Arsenal","2021-08-28"],["Largest goal scoring","Arsenal 7–3 Manchester City","1956-10-06"],["First meeting","Woolwich Arsenal 1–0 Ardwick","1893-11-11"],["Latest meeting","Arsenal 3–0 Manchester City, Community Shield","2026-08-16"]],comps:[["Premier League",58,25,13,20],["First Division",124,60,32,32],["Second Division",14,4,2,8],["FA Cup",6,4,0,2],["EFL Cup",11,5,1,5],["Community Shield",4,3,1,0]]}];
-let RIVC=[];try{RIVC=JSON.parse(localStorage.getItem("nreader-riv")||"[]")}catch(e){RIVC=[]}
+const validRivalry=x=>x&&typeof x==="object"&&typeof x.a==="string"&&typeof x.b==="string"&&
+  ["total","aw","d","bw"].every(k=>Number.isFinite(x[k])&&x[k]>=0)&&
+  (x.facts===undefined||Array.isArray(x.facts)&&x.facts.every(f=>Array.isArray(f)&&f.length>=3&&f.slice(0,3).every(v=>typeof v==="string")))&&
+  (x.comps===undefined||Array.isArray(x.comps)&&x.comps.every(c=>Array.isArray(c)&&c.length>=5));
+let RIVC=storedArray("nreader-riv",validRivalry);
 const riv=()=>RIV0.concat(RIVC);
 const nk=n=>{const r=red(n);return n+" → "+r+(keys().set.has(r)?" ✓":"")};
 const fmt=s=>new Date(s+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
@@ -738,6 +875,7 @@ $("ldh").onclick=loadRaces3;$("rnsel").onchange=fillC3;$("rcsel").onchange=pickC
 $("t-s").onclick=()=>tab("s");$("runs").onclick=runSports;
 $("t-n").onclick=()=>tab("n");$("runn").onclick=runTennis;
 $("t-t").onclick=()=>tab("t");
+$("t-a").onclick=()=>tab("a");
 $("t-r").onclick=()=>{tab("r");renderRiv()};
 $("rvsel").onchange=renderRiv;$("rvhome").onchange=renderRiv;$("rvadd").onclick=addRiv;
 $("cipher").addEventListener("change",renderRiv);$("date").addEventListener("change",renderRiv);
@@ -745,6 +883,313 @@ fillRiv(0);
 $("cc").onclick=cipherCompare;$("co").onclick=coincidences;$("dm").onclick=dateMatch;$("lk").onclick=luck;
 $("runf").onclick=runFootball;$("runh").onclick=runHorses;
 showKeys();
+</script>
+<script>
+(()=>{
+  const A=window.NumberReaderAnalysis;
+  const $=id=>document.getElementById(id);
+  const text=value=>String(value==null?"":value);
+  const safeObject=(key)=>{
+    try{const value=JSON.parse(localStorage.getItem(key)||"{}");return value&&typeof value==="object"&&!Array.isArray(value)?value:{}}catch(e){return {}}
+  };
+  const store=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}};
+  const escapeHtml=value=>text(value).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const validDate=value=>!value||A.ageAt(value,value)!==null;
+  const showError=(target,error)=>{target.innerHTML='<p class="note">'+escapeHtml(error.message||"Could not complete the analysis.")+'</p>'};
+
+  function runNameNumerology(){
+    const name=$("nm-name").value.trim(),out=$("nm-out");
+    if(!name){out.innerHTML='<p class="note">Enter a name or phrase.</p>';return}
+    const result=A.nameNumerology(name,$("nm-system").value);
+    if(!result.letters.length){out.innerHTML='<p class="note">No A–Z letters found.</p>';return}
+    const breakdown=result.letters.map(item=>item.letter+" = "+item.value).join(" · ");
+    const reduction=result.steps.join(" → ");
+    const rule=result.system==="pythagorean"?"Pythagorean reduction retains 11, 22, and 33.":"Chaldean compound totals reduce to a single digit.";
+    out.innerHTML='<div class="card"><div class="teams">Letter values</div><div class="why">'+escapeHtml(breakdown)+'</div><div class="stat"><span>Total</span><b>'+result.total+'</b></div><div class="stat"><span>Reduction</span><b>'+reduction+'</b></div><div class="why">'+rule+'</div></div>';
+  }
+  function runAngelAnalysis(){
+    const result=A.angelNumberPatterns($("angel-number").value),out=$("angel-out");
+    if(!result.digits){out.innerHTML='<p class="note">Enter a number containing digits.</p>';return}
+    const themes={
+      "000":"fresh starts or openness", "111":"attention or intention", "222":"patience or balance",
+      "333":"expression or creativity", "444":"steadiness or support", "555":"change or transition",
+      "666":"re-centering or practical care", "777":"reflection or learning", "888":"cycles or resources",
+      "999":"completion or release", "11":"intuition or self-trust", "22":"planning or building",
+      "33":"compassion or creative service"
+    };
+    const found=Object.keys(themes).filter(pattern=>result.digits.includes(pattern));
+    const explanations=found.map(pattern=>'<div class="why"><b>'+pattern+':</b> often used as a prompt for '+themes[pattern]+'.</div>').join("");
+    out.innerHTML='<div class="card">'+result.findings.map(item=>'<div class="why">'+escapeHtml(item)+'</div>').join("")+explanations+'<p class="note">These are broad, optional associations in popular numerology. Meanings vary; they are not predictions or guarantees.</p></div>';
+  }
+  function runBirthGrid(){
+    const out=$("birth-out");
+    try{
+      const result=A.loShuGrid($("birth-date").value);
+      const rows=result.grid.map(row=>"<tr>"+row.map(number=>{
+        const count=result.counts[number],description=count===0?"not present":count===1?"appears once":"appears "+count+" times";
+        return '<td class="'+(count===0?"missing":"")+'" aria-label="Number '+number+", "+description+'"><span>'+number+'</span><br><small>'+count+'</small></td>';
+      }).join("")+"</tr>").join("");
+      const missing=result.missing.length?result.missing.join(", "):"none";
+      const repeated=result.repeated.length?result.repeated.map(item=>item.number+" × "+item.count).join(", "):"none";
+      out.innerHTML='<div class="card"><table class="lo-shu" aria-label="Lo Shu 3 by 3 birth grid"><caption>Lo Shu birth grid; count is the number of appearances.</caption>'+rows+'</table><div class="stat"><span>Reduced birth total</span><b>'+result.birthTotal+'</b></div><div class="why">Missing numbers: '+missing+'. Repeated numbers: '+repeated+'. Zeroes in the date are not placed in the grid.</div></div>';
+    }catch(error){showError(out,error)}
+  }
+  let latestSigil="";
+  function generateSigil(){
+    const out=A.makeSigilSvg($("sigil-phrase").value,$("sigil-remove-vowels").checked);
+    if(!out.letters.length){$("sigil-preview").textContent="Enter letters to create a sigil.";$("sigil-letters").textContent="";$("sigil-export").disabled=true;latestSigil="";return}
+    latestSigil=out.svg;
+    $("sigil-preview").innerHTML=out.svg;
+    $("sigil-preview").setAttribute("aria-label","Sigil preview for letters "+out.letters.join(", "));
+    $("sigil-letters").textContent="Letters used once each: "+out.letters.join(", ");
+    $("sigil-export").disabled=false;
+  }
+  function resetSigil(){
+    $("sigil-phrase").value="";$("sigil-remove-vowels").checked=true;
+    $("sigil-preview").textContent="Preview";$("sigil-preview").setAttribute("aria-label","Sigil preview will appear here");
+    $("sigil-letters").textContent="";$("sigil-export").disabled=true;latestSigil="";
+  }
+  function exportSigil(){
+    if(!latestSigil)return;
+    const blob=new Blob([latestSigil],{type:"image/svg+xml;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download="number-reader-sigil.svg";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function runPrime(){
+    const out=$("prime-out");
+    try{
+      const result=A.primeAnalysis($("prime-value").value);
+      const factors=result.factors?result.factors.map(item=>item.factor+(item.count>1?"^"+item.count:"")).join(" × "):"—";
+      out.innerHTML='<div class="card"><div class="stat"><span>Classification</span><b>'+result.classification+'</b></div><div class="stat"><span>Prime factors</span><b>'+factors+'</b></div><div class="stat"><span>Previous prime</span><b>'+(result.previousPrime||"none")+'</b></div><div class="stat"><span>Next prime</span><b>'+(result.nextPrime||"none")+'</b></div></div>';
+    }catch(error){showError(out,error)}
+  }
+  function runGcd(){
+    const out=$("gcd-out");
+    try{
+      const result=A.gcd($("gcd-first").value,$("gcd-second").value);
+      out.innerHTML='<div class="card"><div class="stat"><span>Greatest common divisor</span><b>'+result.gcd+'</b></div><div class="why">'+(result.coprime?"The integers are coprime.":"The integers are not coprime.")+'</div></div>';
+    }catch(error){showError(out,error)}
+  }
+
+  const FILTER_IDS=["match-source","match-query","match-phrase-mode","match-date","match-anniversary","match-age","match-number","match-debut","match-birthday-days","match-birthday-from","match-birthday-to","match-zero-insensitive"];
+  const storedSettings=safeObject("nreader-analysis-settings");
+  FILTER_IDS.forEach(id=>{
+    const node=$(id);
+    const value=storedSettings[id];
+    if(node&&typeof value==="string"&&value.length<500){
+      if(node.type==="checkbox")node.checked=value==="true";
+      else if([...node.options||[]].some(option=>option.value===value)||node.tagName!=="SELECT")node.value=value;
+    }
+  });
+  if(typeof storedSettings.sigilRemoveVowels==="string")$("sigil-remove-vowels").checked=storedSettings.sigilRemoveVowels==="true";
+  function saveSettings(){
+    const settings={};
+    FILTER_IDS.forEach(id=>{const node=$(id);settings[id]=node.type==="checkbox"?(node.checked?"true":"false"):node.value});
+    settings.sigilRemoveVowels=$("sigil-remove-vowels").checked?"true":"false";
+    if(!store("nreader-analysis-settings",settings))$("match-data-status").textContent="Settings could not be saved in this browser's local storage.";
+  }
+  const safeRecords=A.safeReadArray("nreader-match-records",item=>item&&typeof item==="object"&&typeof item.name==="string"&&item.name.length>0&&item.name.length<160);
+  let records=safeRecords.map(item=>({
+    id:String(item.id||Date.now()+Math.random()),name:item.name.slice(0,160),team:text(item.team).slice(0,120),number:text(item.number).slice(0,24),
+    age:Number.isInteger(item.age)&&item.age>=0&&item.age<=120?item.age:null,
+    birthday:validDate(item.birthday)?item.birthday:"",debut:validDate(item.debut)?item.debut:"",
+    url:validStatUrl(item.url)?item.url:""
+  }));
+  function validStatUrl(value){
+    if(!value)return true;
+    try{const url=new URL(value);return url.protocol==="https:"||url.protocol==="http:"}catch(e){return false}
+  }
+  function persistRecords(){return store("nreader-match-records",records)}
+  function renderRecords(){
+    $("record-list").innerHTML=records.length?records.map(item=>
+      '<div class="card"><div class="row"><b>'+escapeHtml(item.name)+'</b><button class="ghost" type="button" data-record-delete="'+escapeHtml(item.id)+'">Remove</button></div><div class="why">'+escapeHtml([item.team,item.number?"No. "+item.number:"",item.age==null?"":item.age+" years",item.birthday?"Born "+item.birthday:"",item.debut?"Debut "+item.debut:""].filter(Boolean).join(" · ")||"Participant")+(item.url?' · <a href="'+escapeHtml(item.url)+'" target="_blank" rel="noopener noreferrer">Schedule / stat page</a>':"")+'</div></div>'
+    ).join(""):'<p class="note">No manual participant records yet.</p>';
+  }
+  $("record-list").addEventListener("click",event=>{
+    const id=event.target.dataset&&event.target.dataset.recordDelete;
+    if(!id)return;
+    records=records.filter(item=>item.id!==id);persistRecords();renderRecords();
+  });
+  function addRecord(){
+    const name=$("record-name").value.trim(),ageValue=$("record-age").value.trim(),age=ageValue===""?null:Number(ageValue),url=$("record-stat-url").value.trim();
+    const birthday=$("record-birthday").value,debut=$("record-debut").value;
+    if(!name){$("match-data-status").textContent="Enter a participant name.";return}
+    if((age!==null&&(!Number.isInteger(age)||age<0||age>120))||!validDate(birthday)||!validDate(debut)||!validStatUrl(url)){
+      $("match-data-status").textContent="Check the age, dates, and HTTP/HTTPS stat-page URL.";return;
+    }
+    const record={id:String(Date.now())+"-"+Math.random().toString(36).slice(2,8),name,team:$("record-team").value.trim(),number:$("record-number").value.trim(),age,birthday,debut,url};
+    records.push(record);
+    if(!persistRecords()){records.pop();$("match-data-status").textContent="Could not save participant records in this browser's local storage.";return}
+    renderRecords();
+    ["record-name","record-team","record-number","record-age","record-birthday","record-debut","record-stat-url"].forEach(id=>$(id).value="");
+    $("match-data-status").textContent="Participant record saved on this device.";
+  }
+  function enteredRecords(){
+    const result=[],eventDate=$("date").value;
+    const addLine=(line,context)=>{
+      const trimmed=line.trim();if(!trimmed)return;
+      const pair=trimmed.split(/\s+(?:vs?\.?|-|–|—)\s+/i);
+      if(pair.length>1){pair.slice(0,2).forEach(name=>result.push({name:name.trim(),team:pair.join(" v "),sport:context,eventDate,kind:context}));return}
+      const horse=trimmed.match(/^(\d+)[\s.:)\-]+(.+)$/);
+      result.push({name:horse?horse[2].trim():trimmed,team:"",sport:context,eventDate,number:horse?horse[1]:"",kind:context});
+    };
+    [["fin","Football"],["nin","Tennis"],["spin","Sports"],["hin","Horses"]].forEach(([id,context])=>$(id).value.split("\n").forEach(line=>addLine(line,context)));
+    return result;
+  }
+  async function localRecords(){
+    const result=[],failures=[];
+    async function read(file){
+      try{const response=await fetch(file,{cache:"no-store"});if(!response.ok)throw new Error(response.status);return await response.json()}
+      catch(error){failures.push(file);return null}
+    }
+    const [fixtures,history,races]=await Promise.all([read("fixtures.json"),read("history.json"),read("races.json")]);
+    if(fixtures){
+      (fixtures.matches||[]).forEach(match=>{
+        ["h","a"].forEach(side=>{if(match[side])result.push({name:String(match[side]),team:String(match.lg||"Sports"),sport:String(match.lg||"Sports"),eventDate:String(match.date||"").slice(0,10),kind:"schedule",url:""})});
+      });
+    }
+    if(history){
+      (history.m||[]).forEach(row=>{
+        if(!Array.isArray(row))return;
+        [row[2],row[3]].filter(Boolean).forEach(name=>result.push({name:String(name),team:String(row[1]||"Football"),sport:String(row[1]||"Football"),eventDate:String(row[0]||"").slice(0,10),kind:"stat/history",url:""}));
+      });
+    }
+    if(races){
+      const participantKeys=["runners","partants","horses","engages","participants","players","athletes","field"];
+      const walk=value=>{
+        if(Array.isArray(value)){value.forEach(walk);return}
+        if(!value||typeof value!=="object")return;
+        participantKeys.forEach(key=>{
+          if(!Array.isArray(value[key]))return;
+          value[key].forEach((item,index)=>{
+            const name=typeof item==="string"?item:item&&(item.name||item.nom||item.horse||item.cheval||item.runner||item.player||item.athlete);
+            if(name)result.push({name:String(name),team:String(value.hippodrome||value.track||"Horse racing"),sport:"Horse racing",eventDate:String(value.date||value.start||"").slice(0,10),
+              number:typeof item==="object"?String(item.num||item.number||item.numero||item.n||index+1):String(index+1),
+              age:typeof item==="object"&&Number.isInteger(Number(item.age))?Number(item.age):null,kind:"schedule",url:""});
+          });
+        });
+        Object.keys(value).forEach(key=>{if(!participantKeys.includes(key))walk(value[key])});
+      };
+      walk(races);
+    }
+    return {records:result,failures};
+  }
+  function monthDay(value){return /^\d{4}-\d{2}-\d{2}$/.test(value||"")?value.slice(5):""}
+  function birthdayInRange(birthday,from,to){
+    const day=monthDay(birthday),start=monthDay(from),end=monthDay(to);
+    if(!day||!start||!end)return false;
+    return start<=end?day>=start&&day<=end:day>=start||day<=end;
+  }
+  function numberMatches(candidate,query,ignoreZeroes){
+    if(!query)return true;
+    let left=text(candidate).replace(/\D/g,""),right=text(query).replace(/\D/g,"");
+    if(ignoreZeroes){left=left.replace(/0/g,"");right=right.replace(/0/g,"")}
+    return !!left&&!!right&&left===right;
+  }
+  function matchesFilters(item,filter){
+    const candidateNames=[item.name,item.team,item.sport].filter(Boolean);
+    if(filter.query&&!candidateNames.some(value=>A.phraseMatches(value,filter.query,filter.phraseMode)))return false;
+    if(filter.date&&item.eventDate!==filter.date)return false;
+    if(filter.anniversary){
+      const target=monthDay(filter.anniversary);
+      if(!target||![item.eventDate,item.birthday,item.debut].some(value=>monthDay(value)===target))return false;
+    }
+    if(filter.age!==""){
+      const age=item.birthday?A.ageAt(item.birthday,filter.date||$("date").value):item.age;
+      if(age!==Number(filter.age))return false;
+    }
+    if(filter.number&&!numberMatches(item.number,filter.number,filter.zeroInsensitive))return false;
+    if(filter.debut){
+      const target=monthDay(filter.debut);
+      if(item.debut!==filter.debut&&monthDay(item.debut)!==target&&monthDay(filter.date)!==monthDay(item.debut)&&monthDay(filter.anniversary)!==monthDay(item.debut))return false;
+    }
+    const event=filter.date||$("date").value;
+    if(filter.birthdayDays!==""&&!A.birthdayWithin(item.birthday,event,Number(filter.birthdayDays)))return false;
+    if((filter.birthdayFrom||filter.birthdayTo)&&
+      !(filter.birthdayFrom&&filter.birthdayTo&&birthdayInRange(item.birthday,filter.birthdayFrom,filter.birthdayTo)))return false;
+    return true;
+  }
+  function readFilters(){
+    return {
+      source:$("match-source").value,query:$("match-query").value.trim(),phraseMode:$("match-phrase-mode").value,
+      date:$("match-date").value,anniversary:$("match-anniversary").value,age:$("match-age").value.trim(),
+      number:$("match-number").value.trim(),debut:$("match-debut").value,birthdayDays:$("match-birthday-days").value.trim(),
+      birthdayFrom:$("match-birthday-from").value,birthdayTo:$("match-birthday-to").value,
+      zeroInsensitive:$("match-zero-insensitive").checked
+    };
+  }
+  async function runMatches(){
+    const out=$("match-out"),filter=readFilters();
+    if((filter.date&&!validDate(filter.date))||(filter.anniversary&&!validDate(filter.anniversary))||
+      (filter.debut&&!validDate(filter.debut))||(filter.birthdayFrom&&!validDate(filter.birthdayFrom))||
+      (filter.birthdayTo&&!validDate(filter.birthdayTo))){
+      out.innerHTML='<p class="note">Check the selected dates.</p>';return;
+    }
+    if(filter.birthdayDays!==""&&(!Number.isInteger(Number(filter.birthdayDays))||Number(filter.birthdayDays)<0||Number(filter.birthdayDays)>366)){
+      out.innerHTML='<p class="note">Birthday span must be a whole number from 0 to 366 days.</p>';return;
+    }
+    out.textContent="Searching available records…";
+    let source=[],sources=[];
+    if(filter.source==="all"||filter.source==="entered"){source=source.concat(enteredRecords());sources.push("current entries")}
+    if(filter.source==="all"||filter.source==="manual"){source=source.concat(records);sources.push("manual records")}
+    let failures=[];
+    if(filter.source==="all"||filter.source==="local"){
+      const local=await localRecords();source=source.concat(local.records);failures=local.failures;sources.push("local schedules/history/races");
+    }
+    const matches=source.filter(item=>matchesFilters(item,filter));
+    $("match-data-status").textContent=failures.length?"Some local files could not be loaded: "+failures.join(", ")+".":source.length+" records searched across "+sources.join(", ")+".";
+    if(!matches.length){out.innerHTML='<p class="note">No records matched all selected filters.</p>';return}
+    out.innerHTML='<p class="note">'+matches.length+' match'+(matches.length===1?"":"es")+' found. Filters combine together. Anniversary matching compares month and day; birthday ranges are recurring month/day ranges.</p>'+
+      matches.slice(0,100).map(item=>'<div class="card"><div class="row"><b>'+escapeHtml(item.name)+'</b><span class="vals">'+escapeHtml(item.eventDate||item.kind||"")+'</span></div><div class="why">'+escapeHtml([item.team,item.sport,item.number?"No. "+item.number:"",item.age==null?"":item.age+" years",item.birthday?"Birthday "+item.birthday:"",item.debut?"Debut "+item.debut:""].filter(Boolean).join(" · ")||"Participant")+(item.url&&validStatUrl(item.url)?' · <a href="'+escapeHtml(item.url)+'" target="_blank" rel="noopener noreferrer">Schedule / stat page</a>':"")+'</div></div>').join("")+
+      (matches.length>100?'<p class="note">Showing the first 100 matches.</p>':"");
+  }
+
+  const validPreset=item=>item&&typeof item==="object"&&typeof item.id==="string"&&typeof item.name==="string"&&item.name.length>0&&item.name.length<=80&&item.filters&&typeof item.filters==="object";
+  let presets=A.safeReadArray("nreader-match-presets",validPreset).map(item=>({id:item.id,name:item.name,filters:item.filters}));
+  function renderPresets(selected){
+    const select=$("preset-select"),current=selected||select.value;
+    select.innerHTML=presets.length?presets.map(item=>'<option value="'+escapeHtml(item.id)+'">'+escapeHtml(item.name)+'</option>').join(""):'<option value="">No presets saved</option>';
+    if(presets.some(item=>item.id===current))select.value=current;
+  }
+  function savePreset(){
+    const name=$("preset-name").value.trim();
+    if(!name){$("match-data-status").textContent="Name the filter preset before saving.";return}
+    if(name.length>80){$("match-data-status").textContent="Preset names must be 80 characters or fewer.";return}
+    const savedFilters={};
+    FILTER_IDS.forEach(id=>{
+      const node=$(id);savedFilters[id]=node.type==="checkbox"?(node.checked?"true":"false"):node.value;
+    });
+    const preset={id:String(Date.now())+"-"+Math.random().toString(36).slice(2,8),name,filters:savedFilters};
+    presets.push(preset);
+    if(!store("nreader-match-presets",presets)){presets.pop();$("match-data-status").textContent="Could not save presets in this browser's local storage.";return}
+    renderPresets(preset.id);$("match-data-status").textContent="Filter preset saved on this device.";
+  }
+  function applyPreset(){
+    const preset=presets.find(item=>item.id===$("preset-select").value);
+    if(!preset)return;
+    FILTER_IDS.forEach(id=>{
+      const node=$(id),value=preset.filters[id];
+      if(typeof value!=="string")return;
+      if(node.type==="checkbox")node.checked=value==="true";
+      else if(node.tagName!=="SELECT"||[...node.options].some(option=>option.value===value))node.value=value;
+    });
+    saveSettings();$("match-data-status").textContent="Preset applied.";runMatches();
+  }
+  function deletePreset(){
+    const id=$("preset-select").value;
+    if(!id)return;
+    const next=presets.filter(item=>item.id!==id);
+    if(!store("nreader-match-presets",next)){$("match-data-status").textContent="Could not update saved presets.";return}
+    presets=next;renderPresets();$("match-data-status").textContent="Preset deleted.";
+  }
+
+  $("nm-run").onclick=runNameNumerology;$("angel-run").onclick=runAngelAnalysis;$("birth-run").onclick=runBirthGrid;
+  $("sigil-create").onclick=generateSigil;$("sigil-reset").onclick=resetSigil;$("sigil-export").onclick=exportSigil;
+  $("prime-run").onclick=runPrime;$("gcd-run").onclick=runGcd;
+  $("record-add").onclick=addRecord;$("match-run").onclick=runMatches;
+  $("preset-save").onclick=savePreset;$("preset-apply").onclick=applyPreset;$("preset-delete").onclick=deletePreset;
+  [...FILTER_IDS,"sigil-remove-vowels"].forEach(id=>$(id).addEventListener("change",saveSettings));
+  renderRecords();renderPresets();
+})();
 </script>
 </body>
 </html>

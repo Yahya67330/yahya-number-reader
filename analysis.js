@@ -1,0 +1,301 @@
+(function (root) {
+  "use strict";
+
+  const PYTHAGOREAN = Object.fromEntries(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((letter, index) => [letter, index % 9 + 1])
+  );
+  const CHALDEAN = {
+    A: 1, I: 1, J: 1, Q: 1, Y: 1,
+    B: 2, K: 2, R: 2,
+    C: 3, G: 3, L: 3, S: 3,
+    D: 4, M: 4, T: 4,
+    E: 5, H: 5, N: 5, X: 5,
+    U: 6, V: 6, W: 6,
+    O: 7, Z: 7,
+    F: 8, P: 8
+  };
+  const MASTER_NUMBERS = new Set([11, 22, 33]);
+  const MAX_SAFE_BIGINT = BigInt(Number.MAX_SAFE_INTEGER);
+
+  function lettersOf(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toUpperCase().replace(/[^A-Z]/g, "");
+  }
+
+  function reduceNumber(value, retainMasters) {
+    const steps = [value];
+    let result = value;
+    while (result > 9 && !(retainMasters && MASTER_NUMBERS.has(result))) {
+      result = String(result).split("").reduce((sum, digit) => sum + Number(digit), 0);
+      steps.push(result);
+    }
+    return { value: result, steps };
+  }
+
+  function nameNumerology(value, system) {
+    const mapping = system === "chaldean" ? CHALDEAN : PYTHAGOREAN;
+    const letters = lettersOf(value).split("").map(letter => ({ letter, value: mapping[letter] }));
+    const total = letters.reduce((sum, entry) => sum + entry.value, 0);
+    const reduced = reduceNumber(total, system !== "chaldean");
+    return { system: system === "chaldean" ? "chaldean" : "pythagorean", letters, total, steps: reduced.steps, reduced: reduced.value };
+  }
+
+  function angelNumberPatterns(value) {
+    const digits = String(value == null ? "" : value).replace(/\D/g, "");
+    const findings = [];
+    if (!digits) return { digits, findings };
+    const runs = digits.match(/(\d)\1+/g) || [];
+    if (runs.length) findings.push("Repeated digit patterns: " + [...new Set(runs)].join(", ") + ".");
+    if (/^(0|1|2|3|4|5|6|7|8|9)\1+$/.test(digits)) {
+      findings.push("Every digit repeats across the whole number.");
+    }
+    if (digits.length > 1 && digits === digits.split("").reverse().join("")) {
+      findings.push("The digits form a mirrored (palindromic) pattern.");
+    }
+    const families = ["111", "222", "333", "444", "555", "666", "777", "888", "999", "000"];
+    const presentFamilies = families.filter(family => digits.includes(family));
+    if (presentFamilies.length) findings.push("Repeated-number families present: " + presentFamilies.join(", ") + ".");
+    const masterSequences = ["11", "22", "33"].filter(sequence => digits.includes(sequence));
+    if (masterSequences.length) findings.push("Master-number sequences present: " + masterSequences.join(", ") + ".");
+    if (!findings.length) findings.push("No listed repeated or mirrored pattern was found.");
+    return { digits, findings };
+  }
+
+  function digitRoot(value) {
+    let number = String(value).split("").reduce((sum, digit) => sum + Number(digit), 0);
+    while (number > 9) number = String(number).split("").reduce((sum, digit) => sum + Number(digit), 0);
+    return number;
+  }
+
+  function loShuGrid(date) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date))) throw new TypeError("Enter a valid birth date.");
+    const [year, month, day] = date.split("-").map(Number);
+    const check = new Date(Date.UTC(year, month - 1, day));
+    if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) {
+      throw new TypeError("Enter a valid birth date.");
+    }
+    const birthTotal = digitRoot(date.replace(/\D/g, ""));
+    const digits = date.replace(/\D/g, "").split("").map(Number).filter(digit => digit !== 0);
+    digits.push(birthTotal);
+    const counts = Array(10).fill(0);
+    digits.forEach(digit => { counts[digit] += 1; });
+    const numbers = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+    return {
+      birthTotal,
+      grid: [numbers.slice(0, 3), numbers.slice(3, 6), numbers.slice(6, 9)],
+      counts,
+      missing: numbers.filter(number => counts[number] === 0),
+      repeated: numbers.filter(number => counts[number] > 1)
+        .map(number => ({ number, count: counts[number] }))
+    };
+  }
+
+  function modPow(base, exponent, modulus) {
+    let result = 1n;
+    base %= modulus;
+    while (exponent > 0n) {
+      if (exponent % 2n === 1n) result = result * base % modulus;
+      exponent /= 2n;
+      base = base * base % modulus;
+    }
+    return result;
+  }
+
+  function isPrimeBigInt(number) {
+    if (number < 2n) return false;
+    const smallPrimes = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n];
+    for (const prime of smallPrimes) {
+      if (number === prime) return true;
+      if (number % prime === 0n) return false;
+    }
+    let d = number - 1n;
+    let shifts = 0;
+    while (d % 2n === 0n) { d /= 2n; shifts += 1; }
+    for (const witness of [2n, 325n, 9375n, 28178n, 450775n, 9780504n, 1795265022n]) {
+      if (witness % number === 0n) continue;
+      let x = modPow(witness, d, number);
+      if (x === 1n || x === number - 1n) continue;
+      let passed = false;
+      for (let round = 1; round < shifts; round += 1) {
+        x = x * x % number;
+        if (x === number - 1n) { passed = true; break; }
+      }
+      if (!passed) return false;
+    }
+    return true;
+  }
+
+  function gcdBigInt(a, b) {
+    a = a < 0n ? -a : a;
+    b = b < 0n ? -b : b;
+    while (b) [a, b] = [b, a % b];
+    return a;
+  }
+
+  function pollardRho(number) {
+    if (number % 2n === 0n) return 2n;
+    if (number % 3n === 0n) return 3n;
+    for (let seed = 1n; seed < 32n; seed += 1n) {
+      let x = 2n + seed;
+      let y = x;
+      const constant = seed;
+      let divisor = 1n;
+      for (let attempts = 0; divisor === 1n && attempts < 120000; attempts += 1) {
+        x = (x * x + constant) % number;
+        y = (y * y + constant) % number;
+        y = (y * y + constant) % number;
+        divisor = gcdBigInt(x - y, number);
+      }
+      if (divisor > 1n && divisor < number) return divisor;
+    }
+    throw new RangeError("Could not factor this value efficiently; try a smaller integer.");
+  }
+
+  function factorize(number, output) {
+    if (number === 1n) return;
+    if (isPrimeBigInt(number)) { output.push(number); return; }
+    const factor = pollardRho(number);
+    factorize(factor, output);
+    factorize(number / factor, output);
+  }
+
+  function nearestPrime(number, direction) {
+    let candidate = number;
+    if (direction < 0 && candidate <= 2n) return null;
+    candidate += BigInt(direction);
+    if (candidate < 2n) return direction > 0 ? 2n : null;
+    if (candidate === 2n) return 2n;
+    if (candidate % 2n === 0n) candidate += BigInt(direction);
+    while (candidate >= 2n && !isPrimeBigInt(candidate)) candidate += BigInt(direction * 2);
+    return candidate >= 2n ? candidate : null;
+  }
+
+  function primeAnalysis(value) {
+    if (!/^[+-]?\d+$/.test(String(value).trim())) throw new TypeError("Enter an integer.");
+    const number = BigInt(String(value).trim());
+    if (number > MAX_SAFE_BIGINT || number < -MAX_SAFE_BIGINT) {
+      throw new RangeError("Enter an integer within JavaScript's safe integer range.");
+    }
+    const prime = isPrimeBigInt(number);
+    let factors = [];
+    if (number > 1n && !prime) {
+      const raw = [];
+      factorize(number, raw);
+      const frequencies = new Map();
+      raw.sort((a, b) => a < b ? -1 : a > b ? 1 : 0).forEach(factor => {
+        frequencies.set(factor.toString(), (frequencies.get(factor.toString()) || 0) + 1);
+      });
+      factors = [...frequencies].map(([factor, count]) => ({ factor, count }));
+    }
+    return {
+      value: number.toString(),
+      classification: prime ? "prime" : number > 1n ? "composite" : "neither prime nor composite",
+      factors: factors.length ? factors : null,
+      previousPrime: nearestPrime(number, -1)?.toString() || null,
+      nextPrime: nearestPrime(number, 1)?.toString() || null
+    };
+  }
+
+  function gcd(valueA, valueB) {
+    if (!/^[+-]?\d+$/.test(String(valueA).trim()) || !/^[+-]?\d+$/.test(String(valueB).trim())) {
+      throw new TypeError("Enter two integers.");
+    }
+    const a = BigInt(String(valueA).trim());
+    const b = BigInt(String(valueB).trim());
+    if (a > MAX_SAFE_BIGINT || a < -MAX_SAFE_BIGINT || b > MAX_SAFE_BIGINT || b < -MAX_SAFE_BIGINT) {
+      throw new RangeError("Enter integers within JavaScript's safe integer range.");
+    }
+    const value = gcdBigInt(a, b);
+    return { gcd: value.toString(), coprime: value === 1n };
+  }
+
+  function normalizeText(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+
+  function phraseMatches(candidate, query, mode) {
+    const text = normalizeText(candidate);
+    const needle = normalizeText(query);
+    if (!needle) return true;
+    return mode === "exact" ? text === needle : text.includes(needle);
+  }
+
+  function dateFromParts(date) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) return null;
+    const [year, month, day] = date.split("-").map(Number);
+    const result = new Date(Date.UTC(year, month - 1, day));
+    return result.getUTCFullYear() === year && result.getUTCMonth() === month - 1 && result.getUTCDate() === day
+      ? result : null;
+  }
+
+  function ageAt(birthday, onDate) {
+    const birth = dateFromParts(birthday);
+    const at = dateFromParts(onDate);
+    if (!birth || !at || birth > at) return null;
+    let age = at.getUTCFullYear() - birth.getUTCFullYear();
+    if (at.getUTCMonth() < birth.getUTCMonth() ||
+      (at.getUTCMonth() === birth.getUTCMonth() && at.getUTCDate() < birth.getUTCDate())) age -= 1;
+    return age;
+  }
+
+  function birthdayWithin(birthday, eventDate, days) {
+    const birth = dateFromParts(birthday);
+    const event = dateFromParts(eventDate);
+    if (!birth || !event || !Number.isInteger(days) || days < 0) return false;
+    const years = [event.getUTCFullYear() - 1, event.getUTCFullYear(), event.getUTCFullYear() + 1];
+    return years.some(year => {
+      const candidate = new Date(Date.UTC(year, birth.getUTCMonth(), birth.getUTCDate()));
+      return Math.abs(candidate - event) <= days * 86400000;
+    });
+  }
+
+  function makeSigilSvg(value, removeVowels) {
+    const excluded = removeVowels ? new Set(["A", "E", "I", "O", "U"]) : new Set();
+    const unique = [...new Set(lettersOf(value).split("").filter(letter => !excluded.has(letter)))];
+    if (!unique.length) return { letters: [], svg: "" };
+    const center = 120;
+    const radius = 88;
+    const points = unique.map(letter => {
+      const index = letter.charCodeAt(0) - 65;
+      const angle = (index / 26) * Math.PI * 2 - Math.PI / 2;
+      return { letter, x: +(center + radius * Math.cos(angle)).toFixed(2), y: +(center + radius * Math.sin(angle)).toFixed(2) };
+    });
+    const path = points.length > 1
+      ? points.map((point, index) => (index ? "L" : "M") + point.x + " " + point.y).join(" ") + " Z"
+      : "M120 32 L128 48 L120 64 L112 48 Z";
+    const markers = points.map(point => '<circle cx="' + point.x + '" cy="' + point.y + '" r="3.5"/>').join("");
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Generated geometric sigil">' +
+      '<rect width="240" height="240" rx="18" fill="#f8f8f5"/><circle cx="120" cy="120" r="96" fill="none" stroke="#deded6" stroke-width="1"/>' +
+      '<path d="' + path + '" fill="none" stroke="#172033" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<g fill="#c08017">' + markers + '</g></svg>';
+    return { letters: unique, svg };
+  }
+
+  function safeReadArray(key, validate, storage) {
+    try {
+      const store = storage || root.localStorage;
+      const value = JSON.parse(store.getItem(key) || "[]");
+      return Array.isArray(value) ? value.filter(validate) : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  const api = {
+    angelNumberPatterns,
+    ageAt,
+    birthdayWithin,
+    gcd,
+    loShuGrid,
+    makeSigilSvg,
+    nameNumerology,
+    normalizeText,
+    phraseMatches,
+    primeAnalysis,
+    reduceNumber,
+    safeReadArray
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (root) root.NumberReaderAnalysis = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
