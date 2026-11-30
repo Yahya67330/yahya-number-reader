@@ -1,6 +1,6 @@
 # Yahya Number Reader
 
-“Outil de lecture numérique / numérologie appliquée au foot, au Quinté+ et au tennis. Calcule les valeurs des noms, les clés de date et donne des pourcentages. C’est un jeu de patterns, pas un conseil de paris.”
+“Outil de lecture numérique / numérologie appliquée au sports,Paris hippiques Quinté+. Calcule les valeurs des noms, les clés de date et donne des pourcentages. C’est un jeu de patterns, pas un conseil de paris.”
 
 ## Site en ligne
 
@@ -10,7 +10,6 @@ https://yahya67330.github.io/yahya-number-reader/
 
 - Entrer un nombre
 - Le convertir en texte
-- L’écouter à voix haute
 - Interface simple et rapide
 
 ## Technologies utilisées
