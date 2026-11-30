@@ -107,6 +107,39 @@ test("player name scores aggregate all six ciphers without using probability lan
   assert.equal(result.maxPoints, 36);
 });
 
+test("daily rivalry score reuses team proximity and combined-name date-key rules", () => {
+  const drawMatch = analysis.currentRivalryScore(1, 2, 6, [6, 3, 2]);
+  const noDrawMatch = analysis.currentRivalryScore(6, 2, 6, [6, 3, 2]);
+  const twoWayMatch = analysis.currentRivalryScore(1, 2, 6, [6, 3, 2], false);
+
+  assert.deepEqual(drawMatch.points, [1, 4, 1]);
+  assert.equal(drawMatch.combinedReduced, 3);
+  assert.equal(drawMatch.combinedMatchesDateKey, true);
+  assert.deepEqual(drawMatch.percentages, [17, 66, 17]);
+  assert.deepEqual(noDrawMatch.points, [5, 1, 1]);
+  assert.equal(noDrawMatch.combinedMatchesDateKey, false);
+  assert.equal(noDrawMatch.percentages.reduce((sum, value) => sum + value, 0), 100);
+  assert.deepEqual(twoWayMatch.points, [1, 0, 1]);
+  assert.deepEqual(twoWayMatch.percentages, [50, 0, 50]);
+});
+
+test("rivalry fixture selection filters by date and excludes cancelled or incomplete rows", () => {
+  const fixtures = [
+    { date: "2026-11-30", lg: "pl", t: "17:00", h: "Home B", a: "Away B", st: "pre" },
+    { date: "2026-11-29", lg: "pl", t: "12:00", h: "Other Date", a: "Away" },
+    { date: "2026-11-30", lg: "pl", t: "15:00", h: "Cancelled", a: "Team", st: "off" },
+    { date: "2026-11-30", lg: "pl", t: "13:00", h: "Home A", a: "Away A", st: "post", hs: 2, as: 1 },
+    { date: "2026-11-30", lg: "pl", h: "Missing away" }
+  ];
+
+  assert.deepEqual(analysis.rivalryMatchesForDate(fixtures, "2026-11-30"), [
+    { date: "2026-11-30", league: "pl", time: "13:00", status: "post", home: "Home A", away: "Away A", score: "2–1" },
+    { date: "2026-11-30", league: "pl", time: "17:00", status: "pre", home: "Home B", away: "Away B", score: "" }
+  ]);
+  assert.deepEqual(analysis.rivalryMatchesForDate(fixtures, "2026-11-28"), []);
+  assert.throws(() => analysis.rivalryMatchesForDate(fixtures, "2026-02-30"), /valid match date/);
+});
+
 test("sports percentages normalize points to 100 with draw and two-way rules", () => {
   const withDraw = analysis.normalizeSportsPercentages([1, 1, 1], true);
   const twoWay = analysis.normalizeSportsPercentages([7, 0, 5], false);
