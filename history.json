@@ -1,4 +1,4 @@
-{"updated":"2026-11-29T22:07:51.130Z","m":[
+{"updated":"2026-11-30T07:59:10.983Z","m":[
 ["2024-11-29","bundesliga2","Magdeburg","Hertha",1,3],
 ["2024-11-29","bundesliga2","Schalke","Kaiserslautern",0,3],
 ["2024-11-29","bundesliga","St. Pauli","Holstein Kiel",3,1],
@@ -18195,11 +18195,16 @@
 ["2026-11-29","ligue1","Toulouse","Rennes",3,2],
 ["2026-11-29","nba","Bucks","Thunder",119,111],
 ["2026-11-29","nba","Bulls","Pacers",108,107],
+["2026-11-29","nba","Cavaliers","Heat",119,124],
+["2026-11-29","nba","Grizzlies","Lakers",95,103],
 ["2026-11-29","nba","Hornets","Nets",116,118],
+["2026-11-29","nba","Jazz","Suns",112,105],
 ["2026-11-29","nba","Rockets","76ers",131,93],
+["2026-11-29","nba","Spurs","Celtics",126,105],
 ["2026-11-29","nhl","Avalanche","Sharks",6,3],
 ["2026-11-29","nhl","Blackhawks","Wild",3,2],
 ["2026-11-29","nhl","Blues","Capitals",1,4],
+["2026-11-29","nhl","Bruins","Canucks",4,3],
 ["2026-11-29","nhl","Devils","Jets",2,1],
 ["2026-11-29","nhl","Flyers","Islanders",1,2],
 ["2026-11-29","nhl","Hurricanes","Senators",3,2],
@@ -18222,5 +18227,11 @@
 ["2026-11-29","seriea","Udinese","Fiorentina",1,0],
 ["2026-11-29","superlig","Çorum FK","Kocaelispor",0,1],
 ["2026-11-29","superlig","Eyupspor","Istanbul BB",1,5],
-["2026-11-29","superlig","Fenerbahce","Erzurum",3,0]
+["2026-11-29","superlig","Fenerbahce","Erzurum",3,0],
+["2026-11-30","nba","Kings","Timberwolves",98,116],
+["2026-11-30","nba","Knicks","Hawks",108,132],
+["2026-11-30","nba","Pistons","Magic",101,108],
+["2026-11-30","nba","Raptors","Nuggets",118,105],
+["2026-11-30","nba","Trail Blazers","Pelicans",112,109],
+["2026-11-30","nba","Warriors","Clippers",105,103]
 ]}
