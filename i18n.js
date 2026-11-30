@@ -45,8 +45,12 @@
     ["Build the Quinté+ order", "Établir l’ordre du Quinté+"],
     ["One match per line, like “Alcaraz v Sinner”", "Un match par ligne, par exemple « Alcaraz v Sinner »"],
     ["Read tennis matches", "Analyser les matchs de tennis"],
+    ["Save the picks with a lean to the log", "Enregistrer les choix avec une tendance dans le journal"],
+    ["No pick with a lean to save.", "Aucun choix avec une tendance à enregistrer."],
     ["Tennis rules: each name earns up to 4 points the closer its reduced value is to the day’s root number, plus 2 points if it lands on a date key. Every player starts with 1 point, then the points become percentages. A gap under 8 points is shown as no clear lean. Type names the same way every time, full name or surname only.", "Règles du tennis : chaque nom obtient jusqu’à 4 points selon sa proximité avec le nombre racine du jour, plus 2 points s’il correspond à une clé de date. Chaque joueur commence avec 1 point, puis les points sont convertis en pourcentages. Un écart inférieur à 8 points est indiqué comme absence de tendance nette. Écrivez les noms toujours de la même façon : nom complet ou nom de famille."],
     ["Sport", "Sport"],
+    ["Analysis type", "Type d’analyse"],
+    ["Other sports", "Autres sports"],
     ["A draw is possible", "Un match nul est possible"],
     ["Load matches for the date above (NBA, NHL, MLB)", "Charger les matchs de la date ci-dessus (NBA, NHL, MLB)"],
     ["One match per line, home team first, like “Lakers v Celtics”", "Un match par ligne, équipe à domicile en premier, par exemple « Lakers v Celtics »"],
@@ -764,7 +768,8 @@
     [/^(\d+) player(s?) imported and saved on this device\. Existing manual records were kept\.$/, "$1 joueur$2 importé$2 et enregistré$2 sur cet appareil. Les fiches manuelles existantes ont été conservées.", /^(\d+) joueur(s?) importé(?:s)? et enregistré(?:s)? sur cet appareil\. Les fiches manuelles existantes ont été conservées\.$/, "$1 player$2 imported and saved on this device. Existing manual records were kept."],
     [/^Line (\d+): (.+)$/, "Ligne $1 : $2", /^Ligne (\d+) : (.+)$/, "Line $1: $2"],
     [/^Enter a valid date in the Date field above\.$/, "Saisissez une date valide dans le champ Date ci-dessus.", /^Saisissez une date valide dans le champ Date ci-dessus\.$/, "Enter a valid date in the Date field above."],
-    [/^Could not load fixtures\.json for (.+)\.$/, "Impossible de charger fixtures.json pour le $1.", /^Impossible de charger fixtures\.json pour le (.+)\.$/, "Could not load fixtures.json for $1."]
+    [/^Could not load fixtures\.json for (.+)\.$/, "Impossible de charger fixtures.json pour le $1.", /^Impossible de charger fixtures\.json pour le (.+)\.$/, "Could not load fixtures.json for $1."],
+    [/^Could not read “(.+)”. Use “Player v Player”\.$/, "Impossible de lire « $1 ». Utilisez « Joueur v Joueur ».", /^Impossible de lire « (.+) ». Utilisez « Joueur v Joueur »\.$/, "Could not read “$1”. Use “Player v Player”."]
   ];
 
   function normalizeLanguage(value) {
