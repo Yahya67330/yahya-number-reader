@@ -248,6 +248,69 @@
     return !!left && !!right && left === right;
   }
 
+  function sportsNameScore(reduced, root, keys) {
+    if (!Number.isFinite(reduced) || !Number.isFinite(root)) throw new TypeError("Name and date-root values must be finite numbers.");
+    const dateKeys = keys instanceof Set ? keys : new Set(keys);
+    const distance = Math.min(4, Math.abs(reduced - root));
+    const proximityPoints = 4 - distance;
+    const dateKeyPoints = dateKeys.has(reduced) ? 2 : 0;
+    return { distance, proximityPoints, dateKeyPoints, points: proximityPoints + dateKeyPoints };
+  }
+
+  function normalizeSportsPercentages(points, drawPossible) {
+    if (!Array.isArray(points) || points.length !== 3 ||
+      points.some(value => !Number.isFinite(value) || value < 0)) {
+      throw new TypeError("Provide non-negative home, draw, and away point totals.");
+    }
+    const total = points.reduce((sum, value) => sum + value, 0);
+    if (!total) throw new RangeError("At least one outcome must have points.");
+    const percentages = points.map(value => Math.round(100 * value / total));
+    if (drawPossible) percentages[1] = 100 - percentages[0] - percentages[2];
+    else percentages[2] = 100 - percentages[0];
+    return percentages;
+  }
+
+  function sportsMatchCipherScores(ciphers, root, keys, drawPossible) {
+    if (!Array.isArray(ciphers) || ciphers.length === 0) {
+      throw new TypeError("Provide at least one cipher with home and away totals.");
+    }
+    const dateKeys = keys instanceof Set ? keys : new Set(keys);
+    const outcomes = [0, 0, 0];
+    const contributions = ciphers.map(cipher => {
+      if (!cipher || typeof cipher.name !== "string" ||
+        !Number.isSafeInteger(cipher.home) || cipher.home < 0 ||
+        !Number.isSafeInteger(cipher.away) || cipher.away < 0) {
+        throw new TypeError("Each cipher needs a name and non-negative safe-integer team totals.");
+      }
+      const homeReduced = digitRoot(String(cipher.home));
+      const awayReduced = digitRoot(String(cipher.away));
+      const homeScore = sportsNameScore(homeReduced, root, dateKeys);
+      const awayScore = sportsNameScore(awayReduced, root, dateKeys);
+      const combinedReduced = digitRoot(String(cipher.home + cipher.away));
+      const drawPoints = drawPossible && dateKeys.has(combinedReduced) ? 3 : 0;
+      const points = [homeScore.points + 1, drawPossible ? drawPoints + 1 : 0, awayScore.points + 1];
+      points.forEach((value, index) => { outcomes[index] += value; });
+      return {
+        name: cipher.name,
+        homeTotal: cipher.home,
+        homeReduced,
+        homeScore,
+        awayTotal: cipher.away,
+        awayReduced,
+        awayScore,
+        combinedReduced,
+        drawPoints,
+        points,
+        percentages: normalizeSportsPercentages(points, drawPossible)
+      };
+    });
+    return {
+      ciphers: contributions,
+      outcomes,
+      percentages: normalizeSportsPercentages(outcomes, drawPossible)
+    };
+  }
+
   function analyzeJerseyNumber(value, date) {
     const digits = String(value == null ? "" : value).trim();
     if (!/^\d{1,6}$/.test(digits)) throw new TypeError("Enter a shirt number from 0 to 999999.");
@@ -440,6 +503,9 @@
     footballDateKeys,
     nameNumerology,
     numberMatches,
+    normalizeSportsPercentages,
+    sportsMatchCipherScores,
+    sportsNameScore,
     normalizeText,
     phraseMatches,
     primeAnalysis,

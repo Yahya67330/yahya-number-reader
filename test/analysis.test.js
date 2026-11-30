@@ -40,6 +40,46 @@ test("malformed local storage arrays are ignored safely", () => {
   assert.deepEqual(analysis.safeReadArray("roster", () => true, storage), []);
 });
 
+test("sports name scoring follows proximity and date-key bonuses", () => {
+  assert.deepEqual(analysis.sportsNameScore(6, 6, new Set([6, 3])), {
+    distance: 0,
+    proximityPoints: 4,
+    dateKeyPoints: 2,
+    points: 6
+  });
+  assert.deepEqual(analysis.sportsNameScore(2, 6, [6, 3]), {
+    distance: 4,
+    proximityPoints: 0,
+    dateKeyPoints: 0,
+    points: 0
+  });
+});
+
+test("sports percentages normalize points to 100 with draw and two-way rules", () => {
+  const withDraw = analysis.normalizeSportsPercentages([1, 1, 1], true);
+  const twoWay = analysis.normalizeSportsPercentages([7, 0, 5], false);
+
+  assert.deepEqual(withDraw, [33, 34, 33]);
+  assert.deepEqual(twoWay, [58, 0, 42]);
+  assert.equal(withDraw.reduce((sum, percentage) => sum + percentage, 0), 100);
+  assert.equal(twoWay.reduce((sum, percentage) => sum + percentage, 0), 100);
+});
+
+test("sports match scores aggregate every cipher with transparent draw points", () => {
+  const ciphers = ["Ordinal", "Reduction", "Reverse", "Sumerian", "Pythagorean", "Chaldean"]
+    .map(name => ({ name, home: 1, away: 2 }));
+  const withDraw = analysis.sportsMatchCipherScores(ciphers, 6, new Set([6, 3, 2]), true);
+  const twoWay = analysis.sportsMatchCipherScores(ciphers, 6, new Set([6, 3, 2]), false);
+
+  assert.equal(withDraw.ciphers.length, 6);
+  assert.deepEqual(withDraw.ciphers[0].points, [1, 4, 3]);
+  assert.equal(withDraw.ciphers[0].drawPoints, 3);
+  assert.deepEqual(withDraw.outcomes, [6, 24, 18]);
+  assert.deepEqual(withDraw.percentages, [13, 49, 38]);
+  assert.deepEqual(twoWay.outcomes, [6, 0, 18]);
+  assert.deepEqual(twoWay.percentages, [25, 0, 75]);
+});
+
 test("football coincidence scores are transparent and player rows are ranked", () => {
   const result = analysis.analyzeFootballMatch("Arsenal", "Man City", [
     { name: "Alex Forward", team: "Arsenal", number: "3" },

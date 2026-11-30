@@ -219,6 +219,22 @@ Lyon v Monaco</textarea>
   </section>
 
   <section id="p-t" class="hide">
+    <h2>Tools</h2>
+    <div class="card">
+      <h3>Automated match numerology</h3>
+      <p class="note">Uses the Date field above and local fixtures/history. Select a league and analyze all listed matches or one fixture; enter a match manually when local data is missing. The percentage is each outcome’s normalized share of numerology points—not a real or calibrated probability. Local match files do not include player names or lineups.</p>
+      <button class="ghost" id="tools-match-load">Load local matches for this date</button>
+      <label for="tools-match-league">League / competition</label>
+      <select id="tools-match-league"><option value="all">All competitions</option></select>
+      <label for="tools-match-select">Local fixtures on the selected date</label>
+      <select id="tools-match-select"><option value="">Load local matches first</option></select>
+      <label for="tools-match-text">Or enter one match manually</label>
+      <input id="tools-match-text" placeholder="Arsenal v Man City" autocomplete="off">
+      <label class="inline-field"><input type="checkbox" id="tools-match-draw" checked> A draw is possible</label>
+      <button class="go" id="tools-match-analyze">Analyze matches with all ciphers</button>
+      <p id="tools-match-status" class="note" aria-live="polite"></p>
+      <div id="tools-match-out" aria-live="polite"></div>
+    </div>
     <label for="cname">Cipher comparer: one name, all four ciphers</label>
     <input id="cname" placeholder="Arsenal">
     <button class="go" id="cc">Compare ciphers</button><div id="ccout"></div>
@@ -640,8 +656,8 @@ function runTennis(){
   $("nin").value.split("\n").map(s=>s.trim()).filter(Boolean).forEach(line=>{
     const p=line.split(/\s+(?:vs?\.?|-|–|—)\s+/i);
     if(p.length<2){items.push({line,err:true});return}
-    const f=x=>{const n=x.trim(),v=val(n,c),r=red(v);return {n,v,r,pts:(4-Math.min(4,Math.abs(r-k.root)))+(k.set.has(r)?2:0)}};
-    const a=f(p[0]),b=f(p[1]),ta=a.pts+1,tb=b.pts+1,pa=Math.round(100*ta/(ta+tb)),pb=100-pa;
+    const f=x=>{const n=x.trim(),v=val(n,c),r=red(v),score=NumberReaderAnalysis.sportsNameScore(r,k.root,k.set);return {n,v,r,pts:score.points}};
+    const a=f(p[0]),b=f(p[1]),percentages=NumberReaderAnalysis.normalizeSportsPercentages([a.pts+1,0,b.pts+1],false),pa=percentages[0],pb=percentages[2];
     items.push({a,b,pa,pb,call:pa-pb>=8?"H":pb-pa>=8?"A":""});
   });
   lastN={date:k.d,items:items.filter(i=>!i.err)};
@@ -660,10 +676,9 @@ function runSports(){
   $("spin").value.split("\n").map(s=>s.trim()).filter(Boolean).forEach(line=>{
     const p=line.split(/\s+(?:vs?\.?|-|–|—)\s+/i);
     if(p.length<2){items.push({line,err:true});return}
-    const f=x=>{const n=x.trim(),v=val(n,c),r=red(v);return {n,v,r,pts:(4-Math.min(4,Math.abs(r-k.root)))+(k.set.has(r)?2:0)}};
+    const f=x=>{const n=x.trim(),v=val(n,c),r=red(v),score=NumberReaderAnalysis.sportsNameScore(r,k.root,k.set);return {n,v,r,pts:score.points}};
     const a=f(p[0]),b=f(p[1]),dp=draw&&k.set.has(red(a.v+b.v))?3:0;
-    const w=[a.pts+1,draw?dp+1:0,b.pts+1],t=w[0]+w[1]+w[2],pc=w.map(x=>Math.round(100*x/t));
-    if(draw)pc[1]=100-pc[0]-pc[2];else pc[2]=100-pc[0];
+    const w=[a.pts+1,draw?dp+1:0,b.pts+1],pc=NumberReaderAnalysis.normalizeSportsPercentages(w,draw);
     const o=[0,1,2].sort((x,y)=>pc[y]-pc[x]);
     items.push({a,b,pc,draw,call:pc[o[0]]-pc[o[1]]>=8?["H","D","A"][o[0]]:""});
   });
@@ -1236,7 +1251,7 @@ showKeys();
     if(!store("nreader-football-roster",next)){$("fa-status").textContent="Could not update the football roster in this browser's local storage.";return}
     footballRoster=next;renderFootballRoster();$("fa-out").innerHTML="";$("fa-status").textContent="Football player removed from this device.";
   });
-  let footballMatches=[],visibleFootballMatches=[],footballDataLoaded=false;
+  let footballMatches=[],visibleFootballMatches=[],footballDataLoaded=false,toolsVisibleMatches=[],toolsManualEntry=false;
   const footballLeagueNames={pl:"Premier League",seriea:"Serie A",bundesliga:"Bundesliga",laliga:"La Liga",ligue1:"Ligue 1",ligue2:"Ligue 2",bundesliga2:"Bundesliga 2",championship:"Championship",laliga2:"La Liga 2",superlig:"Süper Lig",ucl:"Champions League"};
   const leagueLabel=code=>footballLeagueNames[String(code||"").toLowerCase()]||String(code||"Unknown league");
   function matchTextTeams(value){
@@ -1315,6 +1330,116 @@ showKeys();
     status.textContent=footballMatches.length+" local matches loaded from "+[fixtureResult.data&&"fixtures.json",historyResult.data&&"history.json"].filter(Boolean).join(" and ")+
       (failures.length?". Could not load "+failures.join(" and ")+".":"")+
       ". Player names, lineups, shirt numbers, and player statistics are not included in these files.";
+  }
+  function renderToolsMatchOptions(clearManual){
+    if(clearManual){$("tools-match-text").value="";toolsManualEntry=false}
+    const league=$("tools-match-league").value||"all",date=$("date").value;
+    toolsVisibleMatches=footballMatches.filter(match=>match.date===date&&(league==="all"||match.league===league));
+    $("tools-match-select").innerHTML=toolsVisibleMatches.length?
+      '<option value="all">Analyze all '+toolsVisibleMatches.length+' local matches</option>'+
+      toolsVisibleMatches.map((match,index)=>'<option value="'+index+'">'+escapeHtml(match.home+" v "+match.away+" · "+leagueLabel(match.league)+(match.score?" · "+match.score:""))+'</option>').join("")
+      :'<option value="">No local match for this date</option>';
+    $("tools-match-select").value=toolsVisibleMatches.length?"all":"";
+    if(footballDataLoaded&&toolsVisibleMatches.length===0){
+      $("tools-match-status").textContent="No local match found for "+(date||"the selected date")+" in "+(league==="all"?"any competition":leagueLabel(league))+". Enter a match manually if needed.";
+    }
+  }
+  function renderToolsLeagues(){
+    const select=$("tools-match-league"),previous=select.value||"all";
+    const leagues=[...new Set(footballMatches.map(match=>match.league))].sort();
+    select.innerHTML='<option value="all">All competitions</option>'+leagues.map(league=>'<option value="'+escapeHtml(league)+'">'+escapeHtml(leagueLabel(league))+'</option>').join("");
+    select.value=leagues.includes(previous)?previous:"all";
+    renderToolsMatchOptions(true);
+  }
+  async function loadToolsMatches(){
+    const status=$("tools-match-status");
+    status.textContent="Loading fixtures.json and history.json from this site…";
+    await loadFootballData();
+    if(!footballDataLoaded){
+      status.textContent="Could not load local fixtures/history. Enter a match manually; no external API was contacted.";
+      return;
+    }
+    renderToolsLeagues();
+    const dataStatus=$("fa-status").textContent,warning=dataStatus.includes("Could not load")?
+      " "+dataStatus.slice(dataStatus.indexOf("Could not load")):
+      " Player names and lineups are not included in these local files.";
+    status.textContent=footballMatches.length+" local matches loaded. Choose one or analyze all matches for the selected date and competition."+warning;
+  }
+  function selectToolsMatch(){
+    const selected=$("tools-match-select").value;
+    if(selected==="all"||selected===""){
+      $("tools-match-text").value="";
+      toolsManualEntry=false;
+      return;
+    }
+    const match=toolsVisibleMatches[Number(selected)];
+    if(match){
+      $("tools-match-text").value=match.home+" v "+match.away;
+      toolsManualEntry=false;
+    }
+  }
+  function allMatchNumerologyCiphers(){
+    return Object.keys(CIPHERS).map(id=>({
+      name:CIPHERS[id].n,
+      total:name=>val(name,id)
+    })).concat([
+      {name:"Pythagorean",total:name=>A.nameNumerology(name,"pythagorean").total},
+      {name:"Chaldean",total:name=>A.nameNumerology(name,"chaldean").total}
+    ]);
+  }
+  function scoreToolsMatch(match,date,drawPossible){
+    const day=keys();
+    const scores=A.sportsMatchCipherScores(allMatchNumerologyCiphers().map(cipher=>({
+      name:cipher.name,home:cipher.total(match.home),away:cipher.total(match.away)
+    })),day.root,day.set,drawPossible);
+    const {ciphers,outcomes,percentages}=scores;
+    const sorted=percentages.slice().sort((first,second)=>second-first);
+    return {match,date,drawPossible,ciphers,outcomes,percentages,gap:sorted[0]-sorted[1],day};
+  }
+  function toolsMatchMarkup(result,index){
+    const labels=[result.match.home,"Draw",result.match.away];
+    const shares=[0,1,2].map(outcome=>'<div class="stat"><span>'+escapeHtml(labels[outcome])+'</span><b>'+result.percentages[outcome]+'% relative share ('+result.outcomes[outcome]+' points)</b></div>'+
+      '<div style="height:6px;border-radius:4px;background:var(--line)"><div style="height:6px;border-radius:4px;background:var(--accent);width:'+result.percentages[outcome]+'%"></div></div>').join("");
+    const call=result.gap>=8?labels[result.percentages.indexOf(Math.max(...result.percentages))]:"No clear lean";
+    const detail=result.ciphers.map(cipher=>
+      '<div class="card"><div class="row"><b>'+escapeHtml(cipher.name)+'</b><span class="vals">Home '+cipher.percentages[0]+'% · Draw '+cipher.percentages[1]+'% · Away '+cipher.percentages[2]+'%</span></div>'+
+      '<div class="why">'+escapeHtml(result.match.home)+': '+cipher.homeTotal+' → '+cipher.homeReduced+'; distance '+cipher.homeScore.distance+', proximity +'+cipher.homeScore.proximityPoints+'/4, date-key bonus +'+cipher.homeScore.dateKeyPoints+'/2, base +1 = '+cipher.points[0]+' points.</div>'+
+      '<div class="why">'+escapeHtml(result.match.away)+': '+cipher.awayTotal+' → '+cipher.awayReduced+'; distance '+cipher.awayScore.distance+', proximity +'+cipher.awayScore.proximityPoints+'/4, date-key bonus +'+cipher.awayScore.dateKeyPoints+'/2, base +1 = '+cipher.points[2]+' points.</div>'+
+      (result.drawPossible?'<div class="why">Combined names reduce to '+cipher.combinedReduced+(cipher.drawPoints?' (date-key match, +3 draw points)':' (no date-key match, +0 draw points)')+'; draw has a +1 baseline point.</div>':"")+
+      '</div>'
+    ).join("");
+    const localSource=result.match.source==="manual"?"Manual entry":result.match.source+(result.match.score?" · result "+result.match.score:"");
+    return '<div class="card top"><div class="row"><b>'+(index+1)+". "+escapeHtml(result.match.home)+' v '+escapeHtml(result.match.away)+'</b><span class="vals">'+escapeHtml(result.match.date+" · "+leagueLabel(result.match.league)+" · "+localSource)+'</span></div>'+
+      '<div class="call"><span>'+escapeHtml(call)+'</span></div><div class="why">Relative score shares across all six ciphers: '+result.percentages[0]+'% home · '+result.percentages[1]+'% draw'+(result.drawPossible?"":" (draw excluded)")+' · '+result.percentages[2]+'% away. Ranked by the top-two share gap ('+result.gap+' percentage points).</div>'+
+      shares+'<details><summary>Inspect all cipher calculations</summary>'+detail+'</details></div>';
+  }
+  async function runToolsMatchAnalysis(){
+    const out=$("tools-match-out"),status=$("tools-match-status"),date=$("date").value;
+    if(!validDate(date)){out.innerHTML='<p class="note">Choose a valid date in the Date field above.</p>';return}
+    let matches=[];
+    const manualText=$("tools-match-text").value.trim();
+    if(toolsManualEntry&&manualText){
+      const teams=matchTextTeams(manualText);
+      if(!teams){out.innerHTML='<p class="note">Enter one match like “Arsenal v Man City”.</p>';return}
+      matches=[{date,league:"manual",home:teams[0],away:teams[1],score:"",source:"manual"}];
+    }else{
+      if(!footballDataLoaded)await loadToolsMatches();
+      const selected=$("tools-match-select").value;
+      if(selected==="all")matches=toolsVisibleMatches.slice();
+      else if(selected!==""&&toolsVisibleMatches[Number(selected)])matches=[toolsVisibleMatches[Number(selected)]];
+    }
+    if(!matches.length){
+      out.innerHTML='<p class="note">No local match is selected. Load local matches or enter one manually.</p>';return;
+    }
+    try{
+      const drawPossible=$("tools-match-draw").checked;
+      const results=matches.map(match=>scoreToolsMatch(match,date,drawPossible))
+        .sort((first,second)=>second.gap-first.gap||first.match.home.localeCompare(second.match.home)||first.match.away.localeCompare(second.match.away));
+      const visible=results.slice(0,100);
+      status.textContent=results.length+" match"+(results.length===1?"":"es")+" analyzed with "+allMatchNumerologyCiphers().length+" ciphers. Percentages are normalized point shares, not probabilities.";
+      out.innerHTML='<p class="note">Each cipher uses the existing Sports rule: one base point, up to 4 points for closeness to the date root, +2 for a reduced date-key match, and +3 draw points when the combined names reduce to a date key (if draws are enabled). Global percentages sum each cipher’s outcome points, then normalize them to 100. The top cipher breakdowns show every calculation.</p>'+
+        visible.map((result,index)=>toolsMatchMarkup(result,index)).join("")+(results.length>100?'<p class="note">Showing the top 100 matches by relative share gap.</p>':"");
+    }catch(error){showError(out,error)}
   }
   function addFootballPlayer(){
     const name=$("fa-player-name").value.trim(),team=$("fa-player-team").value.trim(),number=$("fa-player-number").value.trim();
@@ -1412,11 +1537,15 @@ showKeys();
   $("prime-run").onclick=runPrime;$("gcd-run").onclick=runGcd;
   $("record-add").onclick=addRecord;$("match-run").onclick=runMatches;
   $("preset-save").onclick=savePreset;$("preset-apply").onclick=applyPreset;$("preset-delete").onclick=deletePreset;
+  $("tools-match-load").onclick=loadToolsMatches;$("tools-match-league").onchange=()=>renderToolsMatchOptions(true);
+  $("tools-match-select").onchange=selectToolsMatch;
+  $("tools-match-text").addEventListener("input",()=>{toolsManualEntry=true});
+  $("tools-match-analyze").onclick=runToolsMatchAnalysis;
   $("fa-load").onclick=loadFootballData;$("fa-league").onchange=renderFootballMatches;$("fa-fixture").onchange=selectFootballFixture;
   $("fa-match-text").addEventListener("input",setFootballTeamSuggestions);
   $("fa-analyze").onclick=renderFootballAnalysis;$("fa-player-add").onclick=addFootballPlayer;
   $("fa-preset-save").onclick=saveFootballPreset;$("fa-preset-apply").onclick=applyFootballPreset;$("fa-preset-delete").onclick=deleteFootballPreset;
-  $("date").addEventListener("change",()=>{if(footballDataLoaded)renderFootballMatches()});
+  $("date").addEventListener("change",()=>{if(footballDataLoaded){renderFootballMatches();renderToolsMatchOptions(true)}});
   [...FILTER_IDS,"sigil-remove-vowels"].forEach(id=>$(id).addEventListener("change",saveSettings));
   renderRecords();renderPresets();renderFootballRoster();renderFootballPresets();
 })();

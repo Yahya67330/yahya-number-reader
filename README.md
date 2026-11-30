@@ -1,6 +1,6 @@
 # Yahya Number Reader
 
-“Outil de lecture numérique / numérologie appliquée au sports,Paris hippiques Quinté+. Calcule les valeurs des noms, les clés de date et donne des pourcentages. C’est un jeu de patterns, pas un conseil de paris.”
+“Outil de lecture numérique / numérologie appliquée au sports,Paris hippiques Quinté+. Calcule les valeurs des noms, les clés de date et affiche des scores relatifs en pourcentage. C’est un jeu de patterns, pas un conseil de paris.”
 
 ## Site en ligne
 
@@ -10,6 +10,8 @@ https://yahya67330.github.io/yahya-number-reader/
 
 - Football, tennis, autres sports et courses hippiques avec données locales quand elles sont disponibles.
 - Analyse / Numerology : valeurs des noms Pythagoriciennes et Chaldéennes, motifs numériques et outils de dates.
+- Tools : sélection automatique des matchs locaux par date/compétition, analyse d'un match ou de tous les matchs affichés, et saisie manuelle si nécessaire. Les scores combinent les six systèmes (ordinal, réduction, ordinal inversé, sumérien, Pythagoricien et Chaldéen) selon les règles Sports existantes; le détail par système est consultable.
+- Les pourcentages Tools sont des parts normalisées des points de correspondance numérologique, pas des probabilités réelles ou prédictives.
 - Analyse football : choisir une date, une ligue et un match local, ou saisir les équipes manuellement; les scores de coïncidence affichent chaque signal utilisé et ne sont ni des prédictions ni des conseils de paris.
 - Effectifs football saisis manuellement (noms et numéros de maillot), enregistrés sur cet appareil avec les filtres et préréglages.
 - `fixtures.json` et `history.json` contiennent les équipes, dates et résultats, mais pas les joueurs, compositions, numéros de maillot ni statistiques individuelles. Ces informations doivent être saisies manuellement.
@@ -24,10 +26,12 @@ https://yahya67330.github.io/yahya-number-reader/
 ## Comment utiliser
 
 1. Ouvre le site et choisis la date en haut de la page.
-2. Dans « Analysis / Numerology », charge les matchs locaux puis sélectionne une ligue et une rencontre, ou saisis les deux équipes.
-3. Ajoute les joueurs, leur équipe et leur numéro de maillot pour inclure les données individuelles. Les anniversaires, débuts et âges sont facultatifs.
-4. Lance l'analyse pour voir les valeurs, les coïncidences et leur score additif expliqué. Les joueurs sont classés selon ces seuls signaux.
-5. Utilise les filtres de correspondance et les préréglages pour rechercher des noms, dates, âges et numéros connus.
+2. Dans « Tools », charge les matchs locaux pour la date choisie, puis sélectionne une compétition et une rencontre, ou analyse tous les matchs affichés. Tu peux saisir une rencontre manuellement si les données locales ne la contiennent pas.
+3. Les pourcentages « Tools » réunissent les points des six systèmes numérologiques et affichent leur détail; ce sont des scores relatifs, pas des prédictions ni des probabilités calibrées.
+4. Dans « Analysis / Numerology », charge les matchs locaux puis sélectionne une ligue et une rencontre, ou saisis les deux équipes.
+5. Ajoute les joueurs, leur équipe et leur numéro de maillot pour inclure les données individuelles. Les anniversaires, débuts et âges sont facultatifs.
+6. Lance l'analyse pour voir les valeurs, les coïncidences et leur score additif expliqué. Les joueurs sont classés selon ces seuls signaux.
+7. Utilise les filtres de correspondance et les préréglages pour rechercher des noms, dates, âges et numéros connus.
 
 Les interprétations de numérologie sont facultatives et ne garantissent aucun résultat. Pour lancer les tests disponibles : `node --test test\analysis.test.js`.
 
