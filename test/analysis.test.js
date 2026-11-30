@@ -2,6 +2,8 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const analysis = require("../analysis.js");
 
 test("Pythagorean and Chaldean name values are reusable", () => {
@@ -121,6 +123,23 @@ test("daily rivalry score reuses team proximity and combined-name date-key rules
   assert.equal(noDrawMatch.percentages.reduce((sum, value) => sum + value, 0), 100);
   assert.deepEqual(twoWayMatch.points, [1, 0, 1]);
   assert.deepEqual(twoWayMatch.percentages, [50, 0, 50]);
+});
+
+test("Tennis controls and results live in Sports without changing their log mode", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const nav = html.match(/<nav role="tablist"[^>]*>[\s\S]*?<\/nav>/);
+  const sports = html.match(/<section id="p-s" class="hide">([\s\S]*?)<\/section>/);
+
+  assert.ok(nav);
+  assert.doesNotMatch(nav[0], /id="t-n"/);
+  assert.match(nav[0], /id="t-s"/);
+  assert.doesNotMatch(html, /<section id="p-n"/);
+  assert.ok(sports);
+  assert.match(sports[1], /<select id="sports-kind">[\s\S]*value="tennis"/);
+  assert.match(sports[1], /<div id="sports-tennis" class="hide">[\s\S]*id="nin"[\s\S]*id="runn"[\s\S]*id="outn"/);
+  assert.match(sports[1], /<div id="sports-general">[\s\S]*id="spsel"[\s\S]*id="runs"/);
+  assert.match(html, /\$\("runn"\)\.onclick=runTennis;/);
+  assert.match(html, /sport:"Tennis",twoWay:true/);
 });
 
 test("rivalry fixture selection filters by date and excludes cancelled or incomplete rows", () => {

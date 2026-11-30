@@ -168,7 +168,6 @@ nav button[aria-selected="true"]{
   <nav role="tablist" aria-label="App sections">
     <button role="tab" id="t-f" aria-controls="p-f" aria-selected="true">Football</button>
     <button role="tab" id="t-h" aria-controls="p-h" aria-selected="false">Horses</button>
-    <button role="tab" id="t-n" aria-controls="p-n" aria-selected="false">Tennis</button>
     <button role="tab" id="t-s" aria-controls="p-s" aria-selected="false">Sports</button>
     <button role="tab" id="t-l" aria-controls="p-l" aria-selected="false">Log</button>
     <button role="tab" id="t-t" aria-controls="p-t" aria-selected="false">Tools</button>
@@ -206,25 +205,31 @@ Lyon v Monaco</textarea>
     <div id="outh"></div>
   </section>
 
-  <section id="p-n" class="hide">
-    <label for="nin">One match per line, like “Alcaraz v Sinner”</label>
-    <textarea id="nin" placeholder="Alcaraz v Sinner&#10;Djokovic v Zverev"></textarea>
-    <button class="go" id="runn">Read tennis matches</button>
-    <div id="outn"></div>
-    <p class="note">Tennis rules: each name earns up to 4 points the closer its reduced value is to the day’s root number, plus 2 points if it lands on a date key. Every player starts with 1 point, then the points become percentages. A gap under 8 points is shown as no clear lean. Type names the same way every time, full name or surname only.</p>
-  </section>
-
   <section id="p-s" class="hide">
-    <label for="spsel">Sport</label>
-    <select id="spsel"></select>
-    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="spdraw" style="width:auto"> A draw is possible</label>
-    <button class="ghost" id="ldsp">Load matches for the date above (NBA, NHL, MLB)</button>
-    <p class="note" id="spst"></p>
-    <label for="spin">One match per line, home team first, like “Lakers v Celtics”</label>
-    <textarea id="spin"></textarea>
-    <button class="go" id="runs">Read matches</button>
-    <div id="outs"></div>
-    <p class="note">Rules: each name earns up to 4 points the closer its reduced value is to the day’s root number, plus 2 points on a date key. If a draw is possible, it earns 3 points when the combined names land on a date key. Every outcome starts with 1 point, then the points become percentages. A gap under 8 points means no clear lean.</p>
+    <label for="sports-kind">Analysis type</label>
+    <select id="sports-kind">
+      <option value="other">Other sports</option>
+      <option value="tennis">Tennis</option>
+    </select>
+    <div id="sports-tennis" class="hide">
+      <label for="nin">One match per line, like “Alcaraz v Sinner”</label>
+      <textarea id="nin" placeholder="Alcaraz v Sinner&#10;Djokovic v Zverev"></textarea>
+      <button class="go" id="runn">Read tennis matches</button>
+      <div id="outn"></div>
+      <p class="note">Tennis rules: each name earns up to 4 points the closer its reduced value is to the day’s root number, plus 2 points if it lands on a date key. Every player starts with 1 point, then the points become percentages. A gap under 8 points is shown as no clear lean. Type names the same way every time, full name or surname only.</p>
+    </div>
+    <div id="sports-general">
+      <label for="spsel">Sport</label>
+      <select id="spsel"></select>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="spdraw" style="width:auto"> A draw is possible</label>
+      <button class="ghost" id="ldsp">Load matches for the date above (NBA, NHL, MLB)</button>
+      <p class="note" id="spst"></p>
+      <label for="spin">One match per line, home team first, like “Lakers v Celtics”</label>
+      <textarea id="spin"></textarea>
+      <button class="go" id="runs">Read matches</button>
+      <div id="outs"></div>
+      <p class="note">Rules: each name earns up to 4 points the closer its reduced value is to the day’s root number, plus 2 points on a date key. If a draw is possible, it earns 3 points when the combined names land on a date key. Every outcome starts with 1 point, then the points become percentages. A gap under 8 points means no clear lean.</p>
+    </div>
   </section>
 
   <section id="p-t" class="hide">
@@ -558,7 +563,7 @@ $("log").addEventListener("click",ev=>{
 });
 
 function tab(w){
-  ["f","h","n","s","l","t","a","r"].forEach(k=>{
+  ["f","h","s","l","t","a","r"].forEach(k=>{
     $("p-"+k).classList.toggle("hide",k!==w);
     $("t-"+k).setAttribute("aria-selected",k===w);
     $("t-"+k).tabIndex=k===w?0:-1;
@@ -1001,7 +1006,12 @@ function pickC3(){
 }
 $("ldh").onclick=loadRaces3;$("rnsel").onchange=fillC3;$("rcsel").onchange=pickC3;
 $("t-s").onclick=()=>tab("s");$("runs").onclick=runSports;
-$("t-n").onclick=()=>tab("n");$("runn").onclick=runTennis;
+$("sports-kind").addEventListener("change",()=>{
+  const tennis=$("sports-kind").value==="tennis";
+  $("sports-tennis").classList.toggle("hide",!tennis);
+  $("sports-general").classList.toggle("hide",tennis);
+});
+$("runn").onclick=runTennis;
 $("t-t").onclick=()=>tab("t");
 $("t-a").onclick=()=>tab("a");
 $("t-r").onclick=()=>{tab("r");renderRiv();loadRivalryDay()};
