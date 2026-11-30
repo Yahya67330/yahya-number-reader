@@ -256,7 +256,7 @@ Lyon v Monaco</textarea>
     <div class="analysis-grid">
       <div class="card full">
         <h3>Automated football and player coincidences</h3>
-        <p class="note">Uses the Date field above and local <code>fixtures.json</code>/<code>history.json</code> only. Those files contain team names, dates, and match results—not player names, lineups, shirt numbers, or player statistics. Add player records yourself below. Scores count only the listed coincidences; they are not probabilities, predictions, or betting advice.</p>
+        <p class="note">Uses the Date field above and local <code>fixtures.json</code>/<code>history.json</code> only. Those files contain team names, dates, and match results—not player names, lineups, shirt numbers, or player statistics. Enter or import player records yourself below. Scores count only the listed coincidences; they are not probabilities, predictions, or betting advice.</p>
         <label for="fa-league">League</label>
         <select id="fa-league"><option value="all">All leagues</option></select>
         <button class="ghost" id="fa-load">Load local fixtures and history</button>
@@ -278,6 +278,13 @@ Lyon v Monaco</textarea>
           <div><label for="fa-player-debut">Debut date (optional)</label><input id="fa-player-debut" type="date"></div>
         </div>
         <button class="ghost" id="fa-player-add">Save football player on this device</button>
+        <h4>Import a football roster (CSV)</h4>
+        <p class="note">Download the header-only template. Required columns are <code>team,name,number</code> (French equivalents such as <code>équipe,nom,numéro</code> are accepted). Quote fields containing commas. Shirt numbers must contain 1–6 digits, including 0. If any row is invalid, nothing is imported; valid rows are appended to this device’s roster.</p>
+        <a id="fa-csv-template" download="football-roster-template.csv" href="data:text/csv;charset=utf-8,team%2Cname%2Cnumber%0D%0A">Download CSV template</a>
+        <label for="fa-player-csv">Roster CSV file</label>
+        <input id="fa-player-csv" type="file" accept=".csv,text/csv">
+        <button class="ghost" id="fa-player-import">Validate and import roster</button>
+        <p id="fa-import-status" class="note" aria-live="polite"></p>
         <div id="fa-roster" class="record-list" aria-live="polite"></div>
         <h4>Football match presets</h4>
         <label for="fa-preset-name">Preset name</label><input id="fa-preset-name" placeholder="Arsenal match">
@@ -1387,6 +1394,12 @@ showKeys();
       {name:"Chaldean",total:name=>A.nameNumerology(name,"chaldean").total}
     ]);
   }
+  function scoreFootballPlayerCiphers(name,dateInfo){
+    if(!A.normalizeText(name))return null;
+    return A.sportsNameCipherScores(allMatchNumerologyCiphers().map(cipher=>({
+      name:cipher.name,total:cipher.total(name)
+    })),dateInfo.root,dateInfo.keys);
+  }
   function scoreToolsMatch(match,date,drawPossible){
     const day=keys();
     const scores=A.sportsMatchCipherScores(allMatchNumerologyCiphers().map(cipher=>({
@@ -1460,6 +1473,32 @@ showKeys();
     ["fa-player-name","fa-player-team","fa-player-number","fa-player-age","fa-player-birthday","fa-player-debut"].forEach(id=>$(id).value="");
     $("fa-status").textContent="Football player saved on this device.";
   }
+  async function importFootballRoster(){
+    const input=$("fa-player-csv"),status=$("fa-import-status"),file=input.files&&input.files[0];
+    if(!file){status.textContent="Choose a CSV file first.";return}
+    let contents;
+    try{contents=await file.text()}catch(error){status.textContent="Could not read the selected CSV file: "+(error.message||"file access failed.");return}
+    const parsed=A.parseFootballRosterCsv(contents);
+    if(parsed.errors.length){
+      status.textContent="Nothing was imported. Fix these CSV issues and try again:\n"+parsed.errors.join("\n");
+      return;
+    }
+    if(!parsed.players.length){status.textContent="The CSV contains no player rows to import.";return}
+    const imported=parsed.players.map((player,index)=>({
+      id:String(Date.now())+"-"+index+"-"+Math.random().toString(36).slice(2,8),
+      name:player.name,team:player.team,number:player.number,age:null,birthday:"",debut:""
+    }));
+    const next=footballRoster.concat(imported);
+    if(!store("nreader-football-roster",next)){
+      status.textContent="Could not save the imported roster in this browser's local storage. No records were added.";
+      return;
+    }
+    footballRoster=next;
+    renderFootballRoster();
+    $("fa-out").innerHTML="";
+    input.value="";
+    status.textContent=imported.length+" player"+(imported.length===1?"":"s")+" imported and saved on this device. Existing manual records were kept.";
+  }
   function renderFootballAnalysis(){
     const out=$("fa-out"),date=$("date").value,entered=$("fa-match-text").value.trim();
     if(!validDate(date)){out.innerHTML='<p class="note">Choose a valid date in the Date field above.</p>';return}
@@ -1483,13 +1522,20 @@ showKeys();
       }).join("");
       const playerRows=result.players.length?result.players.map(player=>{
         const readings=systems.map(system=>(system==="pythagorean"?"Pythagorean ":"Chaldean ")+player.systems[system].total+" → "+player.systems[system].reduced).join(" · ");
+        const cipherScore=scoreFootballPlayerCiphers(player.name,result.date);
+        const cipherRows=cipherScore?cipherScore.ciphers.map(cipher=>
+          '<div class="why"><b>'+escapeHtml(cipher.name)+":</b> "+cipher.total+" → "+cipher.reduced+"; distance "+cipher.distance+", proximity +"+cipher.proximityPoints+"/4, date-key bonus +"+cipher.dateKeyPoints+"/2 = "+cipher.points+" points.</div>"
+        ).join(""):'<div class="why">No A–Z letters to score across the ciphers.</div>';
+        const allCipherView=cipherScore?
+          '<div class="why"><b>Six-cipher name score:</b> '+cipherScore.totalPoints+'/'+cipherScore.maxPoints+' relative points. This separate reading does not change the existing coincidence score and is not a prediction.</div><details><summary>Inspect all six name-cipher scores</summary>'+cipherRows+'</details>':
+          cipherRows;
         const jersey=player.jersey?"No. "+player.jersey.digits+" · digit sum "+player.jersey.digitSum+" → "+player.jersey.reduced+" · "+player.jersey.classification+
           (player.jersey.matchesDateKey?" · exact date-key match":"")+
-          (player.jersey.reductionMatchesDateRoot?" · reduces to date root":"")+
+          (player.jersey.reductionMatchesDateRoot?" · reduces to date root "+result.date.root:"")+
           (player.jersey.repeatedDigits.length?" · repeated "+player.jersey.repeatedDigits.join(", "):""):"No shirt number";
         const reasons=player.details.length?player.details.map(detail=>'<div class="why"><b>+1 '+escapeHtml(detail.label)+":</b> "+escapeHtml(detail.explanation)+'</div>').join(""):'<div class="why">No listed player coincidence for this date.</div>';
-        return '<div class="card"><div class="row"><b>'+escapeHtml(player.name)+' · '+escapeHtml(player.team)+'</b><span class="vals">'+player.score+' points</span></div><div class="why">'+readings+'</div><div class="why">'+escapeHtml(jersey)+'</div>'+reasons+'</div>';
-      }).join(""):'<p class="note">No manually saved player records match either team. The local match files do not provide player names or lineups.</p>';
+        return '<div class="card"><div class="row"><b>'+escapeHtml(player.name)+' · '+escapeHtml(player.team)+'</b><span class="vals">'+player.score+' coincidence points</span></div><div class="why">'+readings+'</div><div class="why">'+escapeHtml(jersey)+'</div>'+reasons+allCipherView+'</div>';
+      }).join(""):'<p class="note">No manually entered or imported player records match either team. The local match files do not provide player names or lineups.</p>';
       const reasons=result.details.length?result.details.map(detail=>'<div class="why"><b>+1 '+escapeHtml(detail.label)+":</b> "+escapeHtml(detail.explanation)+'</div>').join(""):'<div class="why">No team-name coincidence matched these date keys.</div>';
       const sources=match&&A.normalizeText(match.home)===A.normalizeText(teams[0])&&A.normalizeText(match.away)===A.normalizeText(teams[1])?
         " · "+match.source+(match.score?" · result "+match.score:""):" · manually entered match";
@@ -1543,7 +1589,7 @@ showKeys();
   $("tools-match-analyze").onclick=runToolsMatchAnalysis;
   $("fa-load").onclick=loadFootballData;$("fa-league").onchange=renderFootballMatches;$("fa-fixture").onchange=selectFootballFixture;
   $("fa-match-text").addEventListener("input",setFootballTeamSuggestions);
-  $("fa-analyze").onclick=renderFootballAnalysis;$("fa-player-add").onclick=addFootballPlayer;
+  $("fa-analyze").onclick=renderFootballAnalysis;$("fa-player-add").onclick=addFootballPlayer;$("fa-player-import").onclick=importFootballRoster;
   $("fa-preset-save").onclick=saveFootballPreset;$("fa-preset-apply").onclick=applyFootballPreset;$("fa-preset-delete").onclick=deleteFootballPreset;
   $("date").addEventListener("change",()=>{if(footballDataLoaded){renderFootballMatches();renderToolsMatchOptions(true)}});
   [...FILTER_IDS,"sigil-remove-vowels"].forEach(id=>$(id).addEventListener("change",saveSettings));

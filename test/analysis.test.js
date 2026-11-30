@@ -40,6 +40,41 @@ test("malformed local storage arrays are ignored safely", () => {
   assert.deepEqual(analysis.safeReadArray("roster", () => true, storage), []);
 });
 
+test("football roster CSV parser handles UTF-8 headers, quoted commas, escaped quotes, and jersey zeroes", () => {
+  const parsed = analysis.parseFootballRosterCsv(
+    "\uFEFFÉquipe,Nom du joueur,Numéro du maillot\r\nArsenal,\"Alex \"\"Ace\"\", Forward\",051\r\nMan City,Sam Keeper,10\r\n"
+  );
+
+  assert.deepEqual(parsed, {
+    players: [
+      { team: "Arsenal", name: 'Alex "Ace", Forward', number: "051" },
+      { team: "Man City", name: "Sam Keeper", number: "10" }
+    ],
+    errors: []
+  });
+  const result = analysis.analyzeFootballMatch("Arsenal", "Man City", parsed.players, "2026-11-30");
+  const importedPlayer = result.players.find(player => player.name === 'Alex "Ace", Forward');
+  assert.equal(importedPlayer.jersey.reductionMatchesDateRoot, true);
+});
+
+test("football roster CSV validation reports row errors and missing columns", () => {
+  const rows = analysis.parseFootballRosterCsv(
+    "team,name,number\r\nArsenal,Valid Player,10\r\n,No Team,7\r\nMan City,Too High,1000000\r\n"
+  );
+  const missing = analysis.parseFootballRosterCsv("team,name\r\nArsenal,Player\r\n");
+
+  assert.deepEqual(rows.players, [{ team: "Arsenal", name: "Valid Player", number: "10" }]);
+  assert.deepEqual(rows.errors, [
+    "Line 3: team is required.",
+    "Line 4: shirt number must be digits from 0 to 999999."
+  ]);
+  assert.deepEqual(missing, {
+    players: [],
+    errors: ["Line 1: required columns missing: number."]
+  });
+  assert.match(analysis.parseFootballRosterCsv('team,name,number\nArsenal,"Unclosed,10').errors[0], /Unclosed quoted CSV field/);
+});
+
 test("sports name scoring follows proximity and date-key bonuses", () => {
   assert.deepEqual(analysis.sportsNameScore(6, 6, new Set([6, 3])), {
     distance: 0,
@@ -53,6 +88,23 @@ test("sports name scoring follows proximity and date-key bonuses", () => {
     dateKeyPoints: 0,
     points: 0
   });
+});
+
+test("player name scores aggregate all six ciphers without using probability language", () => {
+  const ciphers = [
+    { name: "Ordinal", total: 6 },
+    { name: "Reduction", total: 15 },
+    { name: "Reverse", total: 2 },
+    { name: "Sumerian", total: 8 },
+    { name: "Pythagorean", total: 9 },
+    { name: "Chaldean", total: 3 }
+  ];
+  const result = analysis.sportsNameCipherScores(ciphers, 6, [6, 3, 2]);
+
+  assert.equal(result.ciphers.length, 6);
+  assert.deepEqual(result.ciphers.map(cipher => cipher.points), [6, 6, 2, 2, 1, 3]);
+  assert.equal(result.totalPoints, 20);
+  assert.equal(result.maxPoints, 36);
 });
 
 test("sports percentages normalize points to 100 with draw and two-way rules", () => {
@@ -93,4 +145,26 @@ test("football coincidence scores are transparent and player rows are ranked", (
   assert.ok(result.combinedValues.pythagorean && result.combinedValues.chaldean);
   assert.ok(result.details.every(detail => detail.explanation && detail.points === 1));
   assert.ok(result.players.every(player => player.details.every(detail => detail.explanation && detail.points === 1)));
+});
+
+test("jersey numbers matching or reducing to the date root are marked exactly", () => {
+  const date = "2026-11-30";
+  const matchingNumbers = ["6", "15", "24", "33", "42", "51", "60"];
+  matchingNumbers.forEach(number => {
+    const jersey = analysis.analyzeJerseyNumber(number, date);
+    assert.equal(jersey.reduced, 6, number + " should reduce to 6");
+    assert.equal(jersey.reductionMatchesDateRoot, true, number + " should match the date root");
+  });
+  const sixteen = analysis.analyzeJerseyNumber("16", date);
+  assert.equal(sixteen.reduced, 7);
+  assert.equal(sixteen.reductionMatchesDateRoot, false);
+
+  const result = analysis.analyzeFootballMatch("Arsenal", "Man City", [
+    { name: "Root Match", team: "Arsenal", number: "51" },
+    { name: "Not Root Match", team: "Man City", number: "16" }
+  ], date);
+  const matchingPlayer = result.players.find(player => player.name === "Root Match");
+  const nonMatchingPlayer = result.players.find(player => player.name === "Not Root Match");
+  assert.match(matchingPlayer.details.find(detail => detail.label === "Shirt-number reduction matches the date root").explanation, /51.*6.*date root 6/);
+  assert.equal(nonMatchingPlayer.details.some(detail => detail.label === "Shirt-number reduction matches the date root"), false);
 });

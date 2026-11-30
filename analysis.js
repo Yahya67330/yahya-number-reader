@@ -270,6 +270,24 @@
     return percentages;
   }
 
+  function sportsNameCipherScores(ciphers, root, keys) {
+    if (!Array.isArray(ciphers) || ciphers.length === 0) {
+      throw new TypeError("Provide at least one cipher with a name and total.");
+    }
+    let totalPoints = 0;
+    const contributions = ciphers.map(cipher => {
+      if (!cipher || typeof cipher.name !== "string" ||
+        !Number.isSafeInteger(cipher.total) || cipher.total < 0) {
+        throw new TypeError("Each cipher needs a name and a non-negative safe-integer total.");
+      }
+      const reduced = digitRoot(String(cipher.total));
+      const score = sportsNameScore(reduced, root, keys);
+      totalPoints += score.points;
+      return { name: cipher.name, total: cipher.total, reduced, ...score };
+    });
+    return { ciphers: contributions, totalPoints, maxPoints: contributions.length * 6 };
+  }
+
   function sportsMatchCipherScores(ciphers, root, keys, drawPossible) {
     if (!Array.isArray(ciphers) || ciphers.length === 0) {
       throw new TypeError("Provide at least one cipher with home and away totals.");
@@ -403,7 +421,7 @@
           if (jersey.reductionMatchesDateRoot) {
             playerDetails.push({
               label: "Shirt-number reduction matches the date root",
-              explanation: name + "'s shirt digits sum to " + jersey.digitSum + " and reduce to the date root " + dateInfo.root + ".",
+              explanation: name + "'s shirt number " + jersey.digits + " has digit sum " + jersey.digitSum + " and reduces to the date root " + dateInfo.root + ".",
               points: 1
             });
           }
@@ -436,6 +454,107 @@
       teamScore,
       totalScore: teamScore + players.reduce((sum, player) => sum + player.score, 0)
     };
+  }
+
+  function parseFootballRosterCsv(value) {
+    if (typeof value !== "string") return { players: [], errors: ["CSV content must be text."] };
+    const input = value.replace(/^\uFEFF/, "");
+    const rows = [];
+    let cells = [], field = "", inQuotes = false, afterQuote = false;
+    let line = 1, rowLine = 1, hasContent = false;
+    const pushField = () => { cells.push(field); field = ""; };
+    const pushRow = () => {
+      pushField();
+      rows.push({ cells, line: rowLine });
+      cells = [];
+      hasContent = false;
+    };
+    const syntaxError = message => ({ players: [], errors: ["Line " + line + ": " + message] });
+
+    for (let index = 0; index < input.length; index += 1) {
+      const character = input[index];
+      if (inQuotes) {
+        if (character === '"') {
+          if (input[index + 1] === '"') { field += '"'; index += 1; }
+          else { inQuotes = false; afterQuote = true; }
+        } else if (character === "\r" || character === "\n") {
+          if (character === "\r" && input[index + 1] === "\n") index += 1;
+          field += "\n";
+          line += 1;
+        } else field += character;
+        continue;
+      }
+      if (afterQuote) {
+        if (character === ",") { pushField(); afterQuote = false; hasContent = true; }
+        else if (character === "\r" || character === "\n") {
+          pushRow();
+          afterQuote = false;
+          if (character === "\r" && input[index + 1] === "\n") index += 1;
+          line += 1;
+          rowLine = line;
+        } else if (character !== " " && character !== "\t") {
+          return syntaxError("Unexpected character after a quoted CSV field.");
+        }
+        continue;
+      }
+      if (character === ",") { pushField(); hasContent = true; }
+      else if (character === "\r" || character === "\n") {
+        pushRow();
+        if (character === "\r" && input[index + 1] === "\n") index += 1;
+        line += 1;
+        rowLine = line;
+      } else if (character === '"') {
+        if (field.length) return syntaxError("Unexpected quote in an unquoted CSV field.");
+        inQuotes = true;
+        hasContent = true;
+      } else {
+        field += character;
+        if (character.trim()) hasContent = true;
+      }
+    }
+    if (inQuotes) return { players: [], errors: ["Line " + rowLine + ": Unclosed quoted CSV field."] };
+    if (field.length || cells.length || afterQuote || hasContent) pushRow();
+
+    const headerRowIndex = rows.findIndex(row => row.cells.some(cell => cell.trim()));
+    if (headerRowIndex < 0) return { players: [], errors: ["CSV is empty."] };
+    const headerRow = rows[headerRowIndex];
+    const aliases = {
+      team: new Set(["team", "club", "equipe", "clubteam"]),
+      name: new Set(["name", "player", "playername", "nom", "joueur", "nomdujoueur"]),
+      number: new Set(["number", "jersey", "shirtnumber", "jerseynumber", "maillot", "numero", "numerodemaillot", "numerodumaillot"])
+    };
+    const columns = {};
+    for (const key of Object.keys(aliases)) {
+      const matches = [];
+      headerRow.cells.forEach((cell, index) => {
+        if (aliases[key].has(normalizeText(cell))) matches.push(index);
+      });
+      if (matches.length > 1) {
+        return { players: [], errors: ["Line " + headerRow.line + ": multiple " + key + " columns found."] };
+      }
+      if (matches.length) columns[key] = matches[0];
+    }
+    const missing = Object.keys(aliases).filter(key => columns[key] === undefined);
+    if (missing.length) {
+      return { players: [], errors: ["Line " + headerRow.line + ": required columns missing: " + missing.join(", ") + "."] };
+    }
+
+    const players = [], errors = [];
+    rows.slice(headerRowIndex + 1).forEach(row => {
+      if (!row.cells.some(cell => cell.trim())) return;
+      const team = (row.cells[columns.team] || "").trim();
+      const name = (row.cells[columns.name] || "").trim();
+      const number = (row.cells[columns.number] || "").trim();
+      const rowErrors = [];
+      if (!team) rowErrors.push("team is required");
+      else if (team.length >= 120) rowErrors.push("team must be shorter than 120 characters");
+      if (!name) rowErrors.push("player name is required");
+      else if (name.length >= 160) rowErrors.push("player name must be shorter than 160 characters");
+      if (!/^\d{1,6}$/.test(number)) rowErrors.push("shirt number must be digits from 0 to 999999");
+      if (rowErrors.length) errors.push("Line " + row.line + ": " + rowErrors.join("; ") + ".");
+      else players.push({ team, name, number });
+    });
+    return { players, errors };
   }
 
   function ageAt(birthday, onDate) {
@@ -500,11 +619,13 @@
     makeSigilSvg,
     analyzeFootballMatch,
     analyzeJerseyNumber,
+    parseFootballRosterCsv,
     footballDateKeys,
     nameNumerology,
     numberMatches,
     normalizeSportsPercentages,
     sportsMatchCipherScores,
+    sportsNameCipherScores,
     sportsNameScore,
     normalizeText,
     phraseMatches,
