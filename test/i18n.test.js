@@ -35,8 +35,11 @@ test("language preference storage failures do not prevent app startup or switchi
 
 test("static and dynamic app text translate both ways", () => {
   assert.equal(i18n.translateText("Rivalry for all local matches", "fr"), "Rivalités pour tous les matchs locaux");
-  assert.equal(i18n.translateText("Analysis type", "fr"), "Type d’analyse");
-  assert.equal(i18n.translateText("Other sports", "fr"), "Autres sports");
+  assert.equal(i18n.translateText("Sport", "fr"), "Sport");
+  assert.equal(i18n.translateText("Tennis", "fr"), "Tennis");
+  assert.equal(i18n.translateText("American football", "fr"), "Football américain");
+  assert.equal(i18n.translateText("Ice hockey", "fr"), "Hockey sur glace");
+  assert.equal(i18n.translateText("Other sport", "fr"), "Autre sport");
   assert.equal(i18n.translateText("Save the picks with a lean to the log", "fr"), "Enregistrer les choix avec une tendance dans le journal");
   assert.equal(
     i18n.translateText("Could not read “invalid line”. Use “Player v Player”.", "fr"),

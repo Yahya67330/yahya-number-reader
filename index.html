@@ -206,11 +206,8 @@ Lyon v Monaco</textarea>
   </section>
 
   <section id="p-s" class="hide">
-    <label for="sports-kind">Analysis type</label>
-    <select id="sports-kind">
-      <option value="other">Other sports</option>
-      <option value="tennis">Tennis</option>
-    </select>
+    <label for="spsel">Sport</label>
+    <select id="spsel"></select>
     <div id="sports-tennis" class="hide">
       <label for="nin">One match per line, like “Alcaraz v Sinner”</label>
       <textarea id="nin" placeholder="Alcaraz v Sinner&#10;Djokovic v Zverev"></textarea>
@@ -219,8 +216,6 @@ Lyon v Monaco</textarea>
       <p class="note">Tennis rules: each name earns up to 4 points the closer its reduced value is to the day’s root number, plus 2 points if it lands on a date key. Every player starts with 1 point, then the points become percentages. A gap under 8 points is shown as no clear lean. Type names the same way every time, full name or surname only.</p>
     </div>
     <div id="sports-general">
-      <label for="spsel">Sport</label>
-      <select id="spsel"></select>
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="spdraw" style="width:auto"> A draw is possible</label>
       <button class="ghost" id="ldsp">Load matches for the date above (NBA, NHL, MLB)</button>
       <p class="note" id="spst"></p>
@@ -755,7 +750,7 @@ function runTennis(){
     persist();b.textContent="Saved. Add results in the Log tab.";b.disabled=true;renderLog();
   };
 }
-const SPORTS=[["Basketball",0],["American football",0],["Baseball",0],["Ice hockey",0],["Volleyball",0],["MMA / Boxing",0],["Rugby",1],["Handball",1],["Cricket",1],["Other sport",0]];
+const SPORTS=[["Basketball",0],["American football",0],["Baseball",0],["Ice hockey",0],["Volleyball",0],["MMA / Boxing",0],["Rugby",1],["Handball",1],["Cricket",1],["Other sport",0],["Tennis",0]];
 let lastS=null;
 function runSports(){
   const c=$("cipher").value,k=keys(),sp=SPORTS[+$("spsel").value],draw=$("spdraw").checked,items=[];
@@ -778,7 +773,12 @@ function runSports(){
   };
 }
 $("spsel").innerHTML=SPORTS.map((s,i)=>'<option value="'+i+'">'+s[0]+'</option>').join("");
-$("spsel").onchange=()=>{$("spdraw").checked=!!SPORTS[+$("spsel").value][1]};
+$("spsel").onchange=()=>{
+  const tennis=$("spsel").value===String(SPORTS.length-1);
+  $("sports-tennis").classList.toggle("hide",!tennis);
+  $("sports-general").classList.toggle("hide",tennis);
+  $("spdraw").checked=tennis?false:!!SPORTS[+$("spsel").value][1];
+};
 function walkJ(o,ctx,out){
   if(Array.isArray(o)){o.forEach(x=>walkJ(x,ctx,out));return}
   if(!o||typeof o!=="object")return;
@@ -1006,11 +1006,6 @@ function pickC3(){
 }
 $("ldh").onclick=loadRaces3;$("rnsel").onchange=fillC3;$("rcsel").onchange=pickC3;
 $("t-s").onclick=()=>tab("s");$("runs").onclick=runSports;
-$("sports-kind").addEventListener("change",()=>{
-  const tennis=$("sports-kind").value==="tennis";
-  $("sports-tennis").classList.toggle("hide",!tennis);
-  $("sports-general").classList.toggle("hide",tennis);
-});
 $("runn").onclick=runTennis;
 $("t-t").onclick=()=>tab("t");
 $("t-a").onclick=()=>tab("a");
