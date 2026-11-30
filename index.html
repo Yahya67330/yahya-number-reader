@@ -168,7 +168,12 @@ Lyon v Monaco</textarea>
 
   <section id="p-h" class="hide">
     <button class="ghost" id="ldh">Load today’s races</button>
-    <select id="rcsel" class="hide" style="margin-top:10px"></select>
+    <div id="rcbox" class="hide">
+      <label for="rnsel">Réunion</label>
+      <select id="rnsel"></select>
+      <label for="rcsel">Course</label>
+      <select id="rcsel"></select>
+    </div>
     <p class="note" id="ldhs"></p>
     <label for="hin">One horse per line, like “7 Pandoro”. Without a number, the line order is used.</label>
     <textarea id="hin" placeholder="1 Name of horse&#10;2 Name of horse"></textarea>
@@ -318,7 +323,7 @@ function runHorses(){
   lastH={date:k.d,ticket:t,runners:hs.length};
   $("outh").innerHTML=hs.length?
     '<div class="card top"><div class="vals">Quinté+ order</div><div class="ticket">'+t.join(" – ")+'</div></div>'+
-    hs.map((x,i)=>'<div class="card'+(i<5?"":"")+'"><div class="row"><span class="teams">'+(i+1)+". No. "+x.n+" "+esc(x.name)+'</span><span class="vals">'+x.v+" → "+x.r+'</span></div><div class="why">'+(x.d===0?"Exactly the root number.":x.d+" away from "+k.root+".")+'</div></div>').join("")+
+    hs.map((x,i)=>'<div class="card'+(i<5?"":"")+'"><div class="row"><span class="teams">'+(i+1)+". No. "+x.n+" "+esc(x.name)+'</span><span class="vals">'+x.v+" → "+x.r+'</span></div><div class="why">'+(x.d===0?"Exactly the root number.":x.d+" away from "+k.root+".")+esc(det(x))+'</div></div>').join("")+
     (hs.length>=5?'<button class="ghost" id="saveh">Save this ticket to the log</button>':'<p class="note">Add at least 5 horses for a full Quinté+ order.</p>'):
     '<p class="note">Add at least one horse.</p>';
   const b=$("saveh");if(b)b.onclick=()=>{
@@ -643,7 +648,92 @@ async function backtest(){
   }catch(e){out.textContent="Could not load history.json. This works on your GitHub site."}
 }
 $("lg").innerHTML=$("btlg").innerHTML=LGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join("");
-$("ldf").onclick=loadFix2;$("ldsp").onclick=loadSp;$("ckres").onclick=checkResults;$("rvhgo").onclick=riFromHist;$("btgo").onclick=backtest;$("ldh").onclick=loadRaces;$("rcsel").onchange=pickRace;
+$("ldf").onclick=loadFix2;$("ldsp").onclick=loadSp;$("ckres").onclick=checkResults;$("rvhgo").onclick=riFromHist;$("btgo").onclick=backtest;let RACES2=[];
+function walkR2(o,ctx,out){
+  if(Array.isArray(o)){o.forEach(x=>walkR2(x,ctx,out));return}
+  if(!o||typeof o!=="object")return;
+  const g=(...ks)=>{for(const k of ks)if(o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k]};
+  const nm=v=>v&&typeof v==="object"?(v.libelleCourt||v.libelleLong||v.name||v.nom||v.label||""):v;
+  const num=v=>{const m=String(v===undefined||v===null?"":v).match(/\d+/);return m?+m[0]:0};
+  const c=Object.assign({},ctx),hip=nm(g("hippodrome","track","meeting","hipp","lieu"));
+  if(typeof hip==="string"&&hip)c.hip=hip;
+  const rv=g("reunion","numReunion","num_reunion","r");
+  if(rv!==undefined&&typeof rv!=="object"&&num(rv))c.rn=num(rv);
+  const key=["runners","partants","horses","engages","participants","field"].find(k=>Array.isArray(o[k])&&o[k].length);
+  if(key){
+    const idm=String(g("id","code","label","name","title")||"").match(/R\s*(\d+)\s*C\s*(\d+)/i);
+    const cn=idm?+idm[2]:(num(g("numCourse","num_course","numOrdre","course","c","num","numero","number"))||c.cn||0);
+    const rn=c.rn||(idm?+idm[1]:0);
+    let label=String(g("libelle","name","label","title","nom","prix","race")||"");
+    if(/^R\s*\d+\s*C\s*\d+$/i.test(label))label="";
+    const q=!!(g("quinte","isQuinte","quint\u00e9","quint")||/quint/i.test(label+" "+String(g("type","paris","bets","pari","specialite","tags")||"")+JSON.stringify(o.paris||o.bets||o.pari||"")));
+    const rs=o[key].map((x,i)=>typeof x==="string"?{n:i+1,name:x}:{n:num(x.num!==undefined?x.num:x.number!==undefined?x.number:x.numero!==undefined?x.numero:x.numPmu!==undefined?x.numPmu:x.n)||i+1,name:String(x.name||x.nom||x.horse||x.cheval||x.runner||""),np:/non.?partant|scratch|^np$/i.test(String(x.statut||x.status||""))||x.nonPartant===true}).filter(x=>x.name&&!x.np);
+    out.push({rn,cn,hip:c.hip||"",label,q,date:String(g("date","start","start_time","jour")||c.date||"").slice(0,10),runners:rs});
+    return;
+  }
+  Object.keys(o).forEach(k=>{
+    const d=Object.assign({},c);
+    if(/^\d{4}-\d{2}-\d{2}/.test(k))d.date=k.slice(0,10);
+    const m2=k.match(/^R\s*(\d+)\s*C\s*(\d+)$/i),m1=k.match(/^R\s*(\d+)$/i),m3=k.match(/^C\s*(\d+)$/i);
+    if(m2){d.rn=+m2[1];d.cn=+m2[2]}else if(m1)d.rn=+m1[1];else if(m3)d.cn=+m3[1];
+    walkR2(o[k],d,out);
+  });
+}
+async function loadRaces2(){
+  const st=$("ldhs");st.textContent="Loading…";
+  try{
+    const r=await fetch("races.json",{cache:"no-store"});if(!r.ok)throw new Error(r.status);
+    const out=[];walkR2(await r.json(),{},out);
+    const d=keys().d,all=out.filter(x=>x.runners.length);let m=all.filter(x=>!x.date||x.date===d),pre="";
+    if(!m.length&&all.length){m=all;pre="No race dated "+d+", so all "+all.length+" races are shown. "}
+    if(!m.length){st.textContent="No race found in races.json.";return}
+    RACES2=m.sort((x,y)=>(x.rn-y.rn)||(x.cn-y.cn));
+    const reu=[...new Map(m.map(x=>[x.rn+"|"+x.hip,x])).values()];
+    $("rnsel").innerHTML=reu.map(x=>'<option value="'+esc(x.rn+"|"+x.hip)+'">'+esc((x.rn?"R"+x.rn:"Meeting")+(x.hip?" · "+x.hip:""))+(m.some(y=>y.rn===x.rn&&y.hip===x.hip&&y.q)?" ★ Quinté+":"")+'</option>').join("");
+    const qr=m.find(x=>x.q);
+    if(qr)$("rnsel").value=qr.rn+"|"+qr.hip;
+    $("rcbox").classList.remove("hide");fillCourses(qr);
+    st.textContent=pre+m.length+" races in "+reu.length+" meetings."+(qr?" The Quinté+ is selected.":"")+" Then tap “Build the Quinté+ order”.";
+  }catch(e){st.textContent="Could not load races.json. This works on your GitHub site, where the file sits next to this page."}
+}
+function fillCourses(sel){
+  const k=$("rnsel").value,cs=RACES2.filter(x=>(x.rn+"|"+x.hip)===k);
+  $("rcsel").innerHTML=cs.map(x=>'<option value="'+RACES2.indexOf(x)+'">'+esc((x.cn?"C"+x.cn:"Race")+(x.label?" · "+x.label:"")+" · "+x.runners.length+" runners"+(x.q?" ★ Quinté+":""))+'</option>').join("");
+  const q=sel&&sel.runners?sel:cs.find(x=>x.q);
+  if(q)$("rcsel").value=String(RACES2.indexOf(q));
+  pickRace2();
+}
+function pickRace2(){const x=RACES2[+$("rcsel").value];if(x)$("hin").value=x.runners.map(r=>r.n+" "+r.name).join("\n")}
+let RU=[],HDET={};
+const det=x=>{const h=HDET[x.name];return h?" · "+[h.jockey,h.age?h.age+" ans":"",h.music].filter(Boolean).join(" · "):""};
+async function loadRaces3(){
+  const st=$("ldhs");st.textContent="Loading…";
+  try{
+    const r=await fetch("races.json",{cache:"no-store"});if(!r.ok)throw new Error(r.status);
+    const j=await r.json(),days=j.days||{},d=keys().d,day=days[d];
+    if(!day||!(day.reunions||[]).length){st.textContent="No races for "+d+" in the file. Dates available: "+(Object.keys(days).sort().join(", ")||"none")+".";return}
+    RU=day.reunions;
+    $("rnsel").innerHTML=RU.map((u,i)=>'<option value="'+i+'">'+esc("R"+u.num+" · "+u.hip+" ("+(u.pays||"")+") · "+u.courses.length+" races"+(u.courses.some(c=>c.quinte)?" · ★ Quinté+":""))+'</option>').join("");
+    const qi=RU.findIndex(u=>u.courses.some(c=>c.quinte));if(qi>=0)$("rnsel").value=String(qi);
+    $("rcbox").classList.remove("hide");fillC3();
+    st.textContent=RU.length+" meetings on "+d+". Pick a meeting and a race, then tap “Build the Quinté+ order”.";
+  }catch(e){st.textContent="Could not load races.json. This works on your GitHub site, where the file sits next to this page."}
+}
+function fillC3(){
+  const u=RU[+$("rnsel").value]||{courses:[]};
+  $("rcsel").innerHTML=u.courses.map((c,i)=>'<option value="'+i+'">'+esc("C"+c.n+" · "+c.time+" · "+c.name+" · "+c.disc+" "+c.dist+" m · "+c.runners.filter(x=>!x.np).length+" runners"+(c.quinte?" · ★ Quinté+":""))+'</option>').join("");
+  const qc=u.courses.findIndex(c=>c.quinte);if(qc>=0)$("rcsel").value=String(qc);
+  pickC3();
+}
+function pickC3(){
+  const u=RU[+$("rnsel").value],c=u&&u.courses[+$("rcsel").value];
+  if(!c)return;
+  HDET={};const rs=c.runners.filter(x=>!x.np);rs.forEach(x=>{HDET[x.name]=x});
+  $("hin").value=rs.map(x=>x.n+" "+x.name).join("\n");
+  const np=c.runners.length-rs.length;
+  $("ldhs").textContent="R"+u.num+"C"+c.n+" · "+c.name+" · "+c.time+" · "+rs.length+" runners"+(np?" ("+np+" non-runner"+(np>1?"s":"")+" removed)":"")+".";
+}
+$("ldh").onclick=loadRaces3;$("rnsel").onchange=fillC3;$("rcsel").onchange=pickC3;
 $("t-s").onclick=()=>tab("s");$("runs").onclick=runSports;
 $("t-n").onclick=()=>tab("n");$("runn").onclick=runTennis;
 $("t-t").onclick=()=>tab("t");
