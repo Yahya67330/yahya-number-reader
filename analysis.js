@@ -329,6 +329,53 @@
     };
   }
 
+  function currentRivalryScore(homeTotal, awayTotal, root, keys, drawPossible) {
+    if (!Number.isSafeInteger(homeTotal) || homeTotal < 0 ||
+      !Number.isSafeInteger(awayTotal) || awayTotal < 0 ||
+      !Number.isFinite(root)) {
+      throw new TypeError("Provide non-negative team-name totals and a finite date root.");
+    }
+    const dateKeys = keys instanceof Set ? keys : new Set(keys);
+    const homeReduced = digitRoot(String(homeTotal));
+    const awayReduced = digitRoot(String(awayTotal));
+    const combinedReduced = digitRoot(String(homeTotal + awayTotal));
+    const homeNamePoints = 4 - Math.min(4, Math.abs(homeReduced - root));
+    const awayNamePoints = 4 - Math.min(4, Math.abs(awayReduced - root));
+    const canDraw = drawPossible !== false;
+    const drawNamePoints = canDraw && dateKeys.has(combinedReduced) ? 3 : 0;
+    const points = [homeNamePoints + 1, canDraw ? drawNamePoints + 1 : 0, awayNamePoints + 1];
+    return {
+      homeReduced,
+      awayReduced,
+      combinedReduced,
+      combinedMatchesDateKey: canDraw && dateKeys.has(combinedReduced),
+      drawPossible: canDraw,
+      homeNamePoints,
+      drawNamePoints,
+      awayNamePoints,
+      points,
+      percentages: normalizeSportsPercentages(points, canDraw)
+    };
+  }
+
+  function rivalryMatchesForDate(matches, date) {
+    if (!dateFromParts(date)) throw new TypeError("Enter a valid match date.");
+    if (!Array.isArray(matches)) return [];
+    return matches.filter(match => match && match.date === date && String(match.st || "").toLowerCase() !== "off" &&
+      typeof match.h === "string" && match.h.trim() && typeof match.a === "string" && match.a.trim())
+      .map(match => ({
+        date: match.date,
+        league: String(match.lg || "unknown"),
+        time: typeof match.t === "string" ? match.t : "",
+        status: String(match.st || "unknown"),
+        home: match.h.trim(),
+        away: match.a.trim(),
+        score: Number.isFinite(match.hs) && Number.isFinite(match.as) ? match.hs + "–" + match.as : ""
+      }))
+      .sort((first, second) => first.time.localeCompare(second.time) ||
+        first.home.localeCompare(second.home) || first.away.localeCompare(second.away));
+  }
+
   function analyzeJerseyNumber(value, date) {
     const digits = String(value == null ? "" : value).trim();
     if (!/^\d{1,6}$/.test(digits)) throw new TypeError("Enter a shirt number from 0 to 999999.");
@@ -627,6 +674,8 @@
     sportsMatchCipherScores,
     sportsNameCipherScores,
     sportsNameScore,
+    currentRivalryScore,
+    rivalryMatchesForDate,
     normalizeText,
     phraseMatches,
     primeAnalysis,

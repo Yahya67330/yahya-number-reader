@@ -1,0 +1,112 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const i18n = require("../i18n.js");
+
+function memoryStorage(initial) {
+  const values = new Map(Object.entries(initial || {}));
+  return {
+    getItem: key => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+}
+
+test("language preference defaults safely and only accepts supported locales", () => {
+  const storage = memoryStorage();
+  assert.equal(i18n.readLanguagePreference(storage), "en");
+  assert.equal(i18n.saveLanguagePreference("fr", storage), true);
+  assert.equal(i18n.readLanguagePreference(storage), "fr");
+
+  storage.setItem("nreader-language", "de");
+  assert.equal(i18n.readLanguagePreference(storage), "en");
+  assert.equal(i18n.normalizeLanguage("fr-CA"), "en");
+});
+
+test("language preference storage failures do not prevent app startup or switching", () => {
+  const storage = {
+    getItem() { throw new Error("storage disabled"); },
+    setItem() { throw new Error("storage disabled"); }
+  };
+
+  assert.equal(i18n.readLanguagePreference(storage), "en");
+  assert.equal(i18n.saveLanguagePreference("fr", storage), false);
+});
+
+test("static and dynamic app text translate both ways", () => {
+  assert.equal(i18n.translateText("Rivalry for all local matches", "fr"), "Rivalités pour tous les matchs locaux");
+  assert.equal(
+    i18n.translateText("Date keys today: 2, 3, 6. Root number: 6.", "fr"),
+    "Clés de date du jour : 2, 3, 6. Nombre racine : 6."
+  );
+  assert.equal(
+    i18n.translateText("No local fixtures found for 2026-11-30. The manual Rivalry entries remain available below.", "fr"),
+    "Aucun match local trouvé pour le 2026-11-30. Les rivalités manuelles restent disponibles ci-dessous."
+  );
+  const french = i18n.translateText("Name reduction 6: closeness +4/4; baseline +1.", "fr");
+  assert.equal(french, "Réduction du nom 6 : proximité +4/4; base +1.");
+  assert.equal(i18n.translateText(french, "en"), "Name reduction 6: closeness +4/4; baseline +1.");
+});
+
+test("localization leaves script and style text unchanged, including added nodes", () => {
+  const attributes = new Map();
+  const makeElement = tagName => ({
+    nodeType: 1,
+    tagName: tagName.toUpperCase(),
+    ownerDocument: null,
+    querySelectorAll: () => [],
+    hasAttribute: name => attributes.has(name),
+    getAttribute: name => attributes.get(name),
+    setAttribute: (name, value) => attributes.set(name, value),
+    addEventListener() {},
+    closest(selector) {
+      return selector.split(",").some(name => name.trim().toUpperCase() === this.tagName) ? this : null;
+    }
+  });
+  const body = makeElement("body");
+  const script = makeElement("script");
+  const style = makeElement("style");
+  const span = makeElement("span");
+  const textNode = (parentElement, nodeValue) => ({ nodeType: 3, parentElement, nodeValue });
+  const scriptText = textNode(script, "prime-run");
+  const styleText = textNode(style, "prime-run");
+  const visibleText = textNode(span, "Rivalry");
+  const enButton = makeElement("button");
+  const frButton = makeElement("button");
+  const nodes = [scriptText, styleText, visibleText];
+  let mutationCallback;
+  const originalObserver = global.MutationObserver;
+  global.MutationObserver = class {
+    constructor(callback) { mutationCallback = callback; }
+    observe() {}
+  };
+  const document = {
+    body,
+    documentElement: { lang: "" },
+    title: "",
+    getElementById: id => ({ "lang-en": enButton, "lang-fr": frButton }[id] || null),
+    createTreeWalker: () => {
+      let index = 0;
+      return { nextNode: () => nodes[index++] || null };
+    }
+  };
+  body.ownerDocument = document;
+  body.querySelectorAll = () => [script, style, span];
+  [script, style, span].forEach(element => { element.ownerDocument = document; });
+
+  try {
+    i18n.init(document, memoryStorage({ "nreader-language": "fr" }));
+    assert.equal(visibleText.nodeValue, "Rivalité");
+    assert.equal(scriptText.nodeValue, "prime-run");
+    assert.equal(styleText.nodeValue, "prime-run");
+
+    const addedScriptText = textNode(script, "prime-run");
+    const addedVisibleText = textNode(span, "Rivalry");
+    mutationCallback([{ type: "childList", addedNodes: [addedScriptText, addedVisibleText] }]);
+    assert.equal(addedScriptText.nodeValue, "prime-run");
+    assert.equal(addedVisibleText.nodeValue, "Rivalité");
+  } finally {
+    if (originalObserver) global.MutationObserver = originalObserver;
+    else delete global.MutationObserver;
+  }
+});

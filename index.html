@@ -39,7 +39,7 @@ body{
 }
 main{max-width:720px;margin:0 auto;padding:28px 18px 56px}
 .hero{
-  display:flex;align-items:center;gap:18px;margin-bottom:22px;padding:20px;
+  position:relative;display:flex;align-items:center;gap:18px;margin-bottom:22px;padding:20px;
   border-radius:22px;
   background:linear-gradient(135deg,rgba(242,181,68,.14),rgba(99,102,241,.10));
   border:1px solid rgba(242,181,68,.25);
@@ -53,6 +53,10 @@ main{max-width:720px;margin:0 auto;padding:28px 18px 56px}
 }
 .hero h1{margin:0 0 6px;font-size:clamp(22px,5vw,30px);font-weight:800;letter-spacing:-.5px}
 .hero p{margin:0;color:var(--muted);font-size:14px}
+.language-switch{position:absolute;top:12px;right:12px;display:flex;gap:6px}
+.language-button{min-width:42px;padding:7px 9px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.language-button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px rgba(242,181,68,.18)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 label{display:block;margin:16px 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
 input,select,textarea{
@@ -150,6 +154,11 @@ nav button[aria-selected="true"]{
   <div class="hero">
     <div class="root" id="root" aria-label="Day root number">5</div>
     <div><h1>Number reader</h1><p id="keys">Set your date and names, then run the reading.</p></div>
+    <div class="language-switch" role="group" aria-label="Language selector">
+      <button class="language-button" id="lang-en" type="button" aria-label="Switch to English" title="Switch to English" aria-pressed="true">🇬🇧<span class="sr-only">English</span></button>
+      <button class="language-button" id="lang-fr" type="button" aria-label="Switch to French" title="Switch to French" aria-pressed="false">🇫🇷<span class="sr-only">French</span></button>
+    </div>
+    <span id="language-status" class="sr-only" aria-live="polite"></span>
   </div>
   <label for="date">Date</label>
   <input type="date" id="date">
@@ -385,6 +394,13 @@ Lyon v Monaco</textarea>
   </section>
 
   <section id="p-r" class="hide">
+    <div class="card top">
+      <h3>Rivalry for all local matches</h3>
+      <p class="note">Loads every non-cancelled fixture from <code>fixtures.json</code> for the Date selected above (today by default). These cards analyze current team names only; local fixtures do not provide head-to-head totals, which are not invented or used here.</p>
+      <button class="ghost" id="rvday-load">Load / refresh matches for selected date</button>
+      <p class="note" id="rvday-status" aria-live="polite"></p>
+      <div id="rvday-out" aria-live="polite"></div>
+    </div>
     <label for="rvsel">Rivalry</label>
     <select id="rvsel"></select>
     <label for="rvhome">Who plays at home</label>
@@ -418,6 +434,8 @@ Lyon v Monaco</textarea>
   <p class="note">Rules: the name closest to the day’s root number gets the edge. If the combined total of both names reduces to a date key, the call is a draw. Ties are draws. For horses, ties go to a horse whose number is a date key, then to the lower number. This is a game of patterns, not a betting strategy.</p>
 </main>
 <script src="analysis.js"></script>
+<script src="i18n.js"></script>
+<script>window.NumberReaderI18n.init();</script>
 <script>
 const CIPHERS={
   ordinal:{n:"Ordinal (A=1…Z=26)",f:v=>v},
@@ -615,6 +633,7 @@ const riv=()=>RIV0.concat(RIVC);
 const nk=n=>{const r=red(n);return n+" → "+r+(keys().set.has(r)?" ✓":"")};
 const fmt=s=>new Date(s+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
 const saveRiv=()=>{try{localStorage.setItem("nreader-riv",JSON.stringify(RIVC))}catch(e){}};
+let RIV_FIXTURES=[],RIV_FIXTURES_LOADED=false;
 function fillRiv(sel){
   $("rvsel").innerHTML=riv().map((r,i)=>'<option value="'+i+'">'+esc(r.a)+' v '+esc(r.b)+'</option>').join("");
   $("rvsel").value=String(sel||0);renderRiv();
@@ -648,6 +667,61 @@ function calcRiv(r,k,c){
   const s=[ph,pd,pa].sort((x,y)=>y-x),best=s[0];
   const lean=s[0]-s[1]<4?"No clear lean":ph===best?esc(H.n)+" win":pa===best?esc(A.n)+" win":"Draw";
   return '<div class="card top"><div class="vals">Numerology match, not a real probability</div><div class="ticket">'+lean+'</div>'+row(esc(H.n)+" win",ph,hp)+row("Draw",pd,dp)+row(esc(A.n)+" win",pa,ap)+'<div class="why" style="margin-top:10px">Each outcome earns points for matches with the date keys. Every outcome starts with 1 point, then the points become percentages.</div></div>';
+}
+function rivalryLeagueLabel(code){
+  const football=LGS.find(league=>league[0]===code);
+  if(football)return football[1];
+  return ({nba:"NBA",nhl:"NHL",mlb:"MLB"})[code]||String(code||"Unknown league").toUpperCase();
+}
+function currentRivalryMarkup(home,away,k,c,drawPossible){
+  const score=NumberReaderAnalysis.currentRivalryScore(val(home,c),val(away,c),k.root,k.set,drawPossible);
+  const [ph,pd,pa]=score.percentages,s=(score.drawPossible?[ph,pd,pa]:[ph,pa]).sort((first,second)=>second-first),best=s[0];
+  const lean=s[0]-s[1]<4?"No clear lean":ph===best?esc(home)+" win":pa===best?esc(away)+" win":"Draw";
+  const row=(label,percentage,reason)=>'<div style="margin-top:10px"><div class="stat"><span>'+label+'</span><b>'+percentage+'%</b></div><div style="height:6px;border-radius:4px;background:var(--line)"><div style="height:6px;border-radius:4px;background:var(--accent);width:'+percentage+'%"></div></div><div class="why">'+reason+'</div></div>';
+  return '<div class="card top"><div class="vals">Current team-name analysis · not a real probability</div><div class="ticket">'+lean+'</div>'+
+    row(esc(home)+" win",ph,"Name reduction "+score.homeReduced+": closeness +"+score.homeNamePoints+"/4; baseline +1.")+
+    (score.drawPossible?row("Draw",pd,"Combined names reduce to "+score.combinedReduced+(score.combinedMatchesDateKey?" (date-key match, +3)":" (no date-key match, +0)")+"; baseline +1."):"")+
+    row(esc(away)+" win",pa,"Name reduction "+score.awayReduced+": closeness +"+score.awayNamePoints+"/4; baseline +1.")+
+    '<div class="why" style="margin-top:10px">Uses the selected cipher and date keys'+(score.drawPossible?".":"; this league uses a two-way comparison.")+' Head-to-head totals are not used in this current-team analysis.</div></div>';
+}
+function renderRivalryDay(){
+  const status=$("rvday-status"),out=$("rvday-out");
+  if(!RIV_FIXTURES_LOADED){status.textContent="Load local fixtures for the selected date to see all matches.";out.innerHTML="";return}
+  const k=keys(),c=$("cipher").value,matches=NumberReaderAnalysis.rivalryMatchesForDate(RIV_FIXTURES,k.d);
+  if(!matches.length){
+    status.textContent="No local fixtures found for "+k.d+". The manual Rivalry entries remain available below.";
+    out.innerHTML='<p class="note">No local matches are available for this date.</p>';
+    return;
+  }
+  status.textContent=matches.length+" local matches for "+k.d+" from fixtures.json.";
+  out.innerHTML=matches.map(match=>{
+    const state=({pre:"Upcoming",in:"Live",post:"Finished"})[match.status]||match.status;
+    const meta=[rivalryLeagueLabel(match.league),match.time,state,match.score?"Fixture result "+match.score:""].filter(Boolean).join(" · ");
+    return '<div class="card"><div class="row"><b>'+esc(match.home)+' v '+esc(match.away)+'</b><span class="vals">'+esc(meta)+'</span></div>'+
+      '<div class="why">Current team analysis only. Head-to-head totals are unavailable in the fixture data and are not inferred.</div>'+
+      currentRivalryMarkup(match.home,match.away,k,c,!US.includes(match.league.toLowerCase()))+'</div>';
+  }).join("");
+}
+async function loadRivalryDay(){
+  const status=$("rvday-status"),out=$("rvday-out");
+  status.textContent="Loading fixtures.json for "+keys().d+"…";
+  try{
+    const response=await fetch("fixtures.json",{cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const data=await response.json();
+    if(!data||!Array.isArray(data.matches))throw new Error("fixtures.json does not contain a matches list.");
+    RIV_FIXTURES=data.matches;
+    RIV_FIXTURES_LOADED=true;
+    renderRivalryDay();
+  }catch(error){
+    if(RIV_FIXTURES_LOADED){
+      renderRivalryDay();
+      status.textContent="Could not refresh fixtures.json ("+(error.message||"read failed")+"). Showing previously loaded local fixtures.";
+    }else{
+      status.textContent="Could not load fixtures.json: "+(error.message||"read failed");
+      out.innerHTML='<p class="note">Automatic Rivalry is unavailable. You can still use the manual Rivalry controls below.</p>';
+    }
+  }
 }
 function addRiv(){
   const g=id=>$(id).value.trim(),a=g("rva"),b=g("rvb"),aw=+g("rvaw")||0,dr=+g("rvd")||0,bw=+g("rvbw")||0;
@@ -930,9 +1004,11 @@ $("t-s").onclick=()=>tab("s");$("runs").onclick=runSports;
 $("t-n").onclick=()=>tab("n");$("runn").onclick=runTennis;
 $("t-t").onclick=()=>tab("t");
 $("t-a").onclick=()=>tab("a");
-$("t-r").onclick=()=>{tab("r");renderRiv()};
+$("t-r").onclick=()=>{tab("r");renderRiv();loadRivalryDay()};
+$("rvday-load").onclick=loadRivalryDay;
 $("rvsel").onchange=renderRiv;$("rvhome").onchange=renderRiv;$("rvadd").onclick=addRiv;
-$("cipher").addEventListener("change",renderRiv);$("date").addEventListener("change",renderRiv);
+$("cipher").addEventListener("change",()=>{renderRiv();renderRivalryDay()});
+$("date").addEventListener("change",()=>{renderRiv();renderRivalryDay()});
 fillRiv(0);
 $("cc").onclick=cipherCompare;$("co").onclick=coincidences;$("dm").onclick=dateMatch;$("lk").onclick=luck;
 $("runf").onclick=runFootball;$("runh").onclick=runHorses;
