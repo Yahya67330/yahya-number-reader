@@ -1,6 +1,6 @@
 # Yahya Number Reader
 
-Une application web simple pour lire, convertir et écouter des nombres.
+“Outil de lecture numérique / numérologie appliquée au foot, au Quinté+ et au tennis. Calcule les valeurs des noms, les clés de date et donne des pourcentages. C’est un jeu de patterns, pas un conseil de paris.”
 
 ## Site en ligne
 
