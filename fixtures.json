@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T07:59:10.960Z",
+ "updated": "2026-11-30T22:24:24.273Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -1677,10 +1677,10 @@
    "t": "17:00",
    "h": "Goztepe",
    "a": "Trabzonspor",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "seriea-401875095",
@@ -1689,10 +1689,10 @@
    "t": "18:30",
    "h": "Lecce",
    "a": "Atalanta",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "nhl-401892825",
@@ -1701,10 +1701,10 @@
    "t": "19:00",
    "h": "Predators",
    "a": "Senators",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "superlig-401888237",
@@ -1713,10 +1713,10 @@
    "t": "19:00",
    "h": "Besiktas",
    "a": "Galatasaray",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "laliga2-401883303",
@@ -1725,10 +1725,10 @@
    "t": "20:30",
    "h": "Real Oviedo",
    "a": "Celta Fortuna",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "seriea-401875019",
@@ -1737,10 +1737,10 @@
    "t": "20:45",
    "h": "Cagliari",
    "a": "Milan",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "laliga-401882792",
@@ -1749,10 +1749,10 @@
    "t": "21:00",
    "h": "Espanyol",
    "a": "Getafe",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "nba-401910061",
