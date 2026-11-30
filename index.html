@@ -6,40 +6,128 @@
 <title>YAHYA Number reader</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#EDF0F5;--surface:#fff;--ink:#14213D;--muted:#5B6478;--line:#D3D9E4;--accent:#E8A317;--on-accent:#14213D;--good:#1E7A4F;--bad:#B3392F;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A2E;--surface:#172540;--ink:#EEF2FA;--muted:#9AA7BF;--line:#2A3A5A;--accent:#F2B544;--on-accent:#0F1A2E;--good:#5FD29A;--bad:#FF8A7F;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F1A2E;--surface:#172540;--ink:#EEF2FA;--muted:#9AA7BF;--line:#2A3A5A;--accent:#F2B544;--on-accent:#0F1A2E;--good:#5FD29A;--bad:#FF8A7F;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{
+  --bg:#0b1220;
+  --bg-2:#111a2e;
+  --surface:#151f33;
+  --surface-2:#1b2740;
+  --ink:#eef2fa;
+  --muted:#9aa7bf;
+  --line:#2b3a58;
+  --accent:#f2b544;
+  --accent-2:#ffb84d;
+  --on-accent:#101a2c;
+  --good:#5fd29a;
+  --bad:#ff8a7f;
+  --radius:16px;
+  --shadow:0 18px 45px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-.hero{display:flex;align-items:center;gap:18px;margin-bottom:18px}
-.root{font-size:96px;line-height:.9;font-weight:800;color:var(--accent);min-width:64px;text-align:center}
-.hero h1{font-size:22px;margin:0 0 6px;font-weight:800}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font:16px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(242,181,68,.16), transparent 60%),
+    radial-gradient(800px 500px at 95% 0%, rgba(99,102,241,.18), transparent 55%),
+    linear-gradient(180deg,var(--bg),var(--bg-2));
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+main{max-width:720px;margin:0 auto;padding:28px 18px 56px}
+.hero{
+  display:flex;align-items:center;gap:18px;margin-bottom:22px;padding:20px;
+  border-radius:22px;
+  background:linear-gradient(135deg,rgba(242,181,68,.14),rgba(99,102,241,.10));
+  border:1px solid rgba(242,181,68,.25);
+  box-shadow:var(--shadow);
+}
+.root{
+  min-width:78px;padding:10px;font-size:64px;line-height:.95;font-weight:800;
+  color:var(--accent);text-align:center;border-radius:18px;
+  background:rgba(242,181,68,.10);border:1px solid rgba(242,181,68,.28);
+  text-shadow:0 0 24px rgba(242,181,68,.35);
+}
+.hero h1{margin:0 0 6px;font-size:clamp(22px,5vw,30px);font-weight:800;letter-spacing:-.5px}
 .hero p{margin:0;color:var(--muted);font-size:14px}
-label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+label{display:block;margin:16px 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
-input,select,textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-textarea{min-height:130px;resize:vertical}
+input,select,textarea{
+  width:100%;padding:13px 14px;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;outline:none;transition:border-color .2s, box-shadow .2s, background .2s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(242,181,68,.16)}
+textarea{min-height:140px;resize:vertical;line-height:1.5}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 4px}
-nav button{flex:1 0 28%;padding:10px 2px;font-size:14px;border:1px solid var(--line);background:var(--surface);border-radius:10px;font-weight:600;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.go{width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:800;cursor:pointer}
-.ghost{width:100%;margin-top:10px;padding:11px;border:1px solid var(--line);border-radius:10px;background:transparent;font-weight:600;cursor:pointer}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.teams{font-weight:600}.vals{color:var(--muted);font-size:14px}
-.call{margin-top:6px;font-weight:800}
-.call span{background:var(--accent);color:var(--on-accent);padding:2px 9px;border-radius:99px}
-.why{color:var(--muted);font-size:13px;margin-top:2px}
-.ticket{font-size:22px;font-weight:800;letter-spacing:.02em}
-.top{border-color:var(--accent);border-width:2px}
-.hit{color:var(--good)}.miss{color:var(--bad)}
-.note{color:var(--muted);font-size:13px;margin-top:14px}
-.hide{display:none}
-.stat{display:flex;justify-content:space-between;padding:4px 0}
+nav{
+  display:flex;gap:8px;margin:22px 0 6px;padding:6px;background:rgba(21,31,51,.75);
+  border:1px solid var(--line);border-radius:16px;overflow-x:auto;scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+nav button{
+  flex:1 0 auto;min-width:84px;padding:11px 10px;font-size:14px;font-weight:700;color:var(--muted);
+  background:transparent;border:0;border-radius:11px;cursor:pointer;transition:.2s;
+}
+nav button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+nav button[aria-selected="true"]{
+  color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 6px 18px rgba(242,181,68,.25);
+}
+.go{
+  width:100%;margin-top:16px;padding:15px 18px;font-weight:800;letter-spacing:.2px;
+  color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  border:0;border-radius:14px;cursor:pointer;box-shadow:0 10px 25px rgba(242,181,68,.22);
+  transition:transform .15s, filter .2s, box-shadow .2s;
+}
+.go:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 14px 30px rgba(242,181,68,.28)}
+.go:active{transform:translateY(0)}
+.ghost{
+  width:100%;margin-top:10px;padding:12px 16px;font-weight:700;color:var(--ink);
+  background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.2s;
+}
+.ghost:hover{background:rgba(255,255,255,.08);border-color:var(--accent)}
+.card{
+  margin-top:12px;padding:16px 18px;background:linear-gradient(180deg,var(--surface),var(--surface-2));
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+}
+.card.top,.top{
+  border-color:rgba(242,181,68,.55);
+  background:linear-gradient(135deg,rgba(242,181,68,.10),transparent 60%),linear-gradient(180deg,var(--surface),var(--surface-2));
+}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.teams{font-weight:700}
+.vals{color:var(--muted);font-size:14px}
+.call{margin-top:8px;font-weight:800}
+.call span{
+  display:inline-block;padding:5px 12px;color:var(--on-accent);
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:99px;
+  box-shadow:0 6px 16px rgba(242,181,68,.22);
+}
+.why{margin-top:5px;color:var(--muted);font-size:13px}
+.ticket{font-size:clamp(20px,5vw,26px);font-weight:800;letter-spacing:.02em;color:var(--accent)}
+.hit{color:var(--good);font-weight:700}
+.miss{color:var(--bad);font-weight:700}
+.note{margin-top:18px;padding:14px 16px;color:var(--muted);font-size:13px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px}
+.note:empty{display:none}
+.hide{display:none!important}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.stat:last-child{border-bottom:0}
+.lock{margin-top:4px;color:var(--muted);font-size:12px}
+.lock b{color:var(--good)}
+.lock .bad{color:var(--bad)}
+.sub{margin:14px 0 4px;color:var(--muted);font-size:13px;font-weight:700}
+#outh .card,#outf .card{transition:transform .15s, border-color .2s}
+#outh .card:hover,#outf .card:hover{transform:translateY(-2px);border-color:rgba(242,181,68,.45)}
+@media (max-width:520px){
+  main{padding:20px 14px 44px}
+  .hero{flex-direction:column;text-align:center}
+  .root{min-width:96px;font-size:56px}
+  nav button{min-width:74px}
+  .card{padding:14px}
+}
 </style>
 </head>
 <body>
@@ -64,6 +152,10 @@ nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-co
   </nav>
 
   <section id="p-f">
+    <label for="lg">League (optional): load the day’s matches automatically</label>
+    <select id="lg"></select>
+    <button class="ghost" id="ldf">Load matches for the date above</button>
+    <p class="note" id="ldfs"></p>
     <label for="fin">One match per line, like “Arsenal v Man City”</label>
     <textarea id="fin">Arsenal v Man City
 Deportivo v Barcelona
@@ -75,6 +167,9 @@ Lyon v Monaco</textarea>
   </section>
 
   <section id="p-h" class="hide">
+    <button class="ghost" id="ldh">Load today’s races</button>
+    <select id="rcsel" class="hide" style="margin-top:10px"></select>
+    <p class="note" id="ldhs"></p>
     <label for="hin">One horse per line, like “7 Pandoro”. Without a number, the line order is used.</label>
     <textarea id="hin" placeholder="1 Name of horse&#10;2 Name of horse"></textarea>
     <button class="go" id="runh">Build the Quinté+ order</button>
@@ -93,6 +188,8 @@ Lyon v Monaco</textarea>
     <label for="spsel">Sport</label>
     <select id="spsel"></select>
     <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="spdraw" style="width:auto"> A draw is possible</label>
+    <button class="ghost" id="ldsp">Load matches for the date above (NBA, NHL, MLB)</button>
+    <p class="note" id="spst"></p>
     <label for="spin">One match per line, home team first, like “Lakers v Celtics”</label>
     <textarea id="spin"></textarea>
     <button class="go" id="runs">Read matches</button>
@@ -109,6 +206,9 @@ Lyon v Monaco</textarea>
     <label for="dmin">Date matcher: other dates, one per line (YYYY-MM-DD), like a last match or a birthday</label>
     <textarea id="dmin" placeholder="2026-11-22"></textarea>
     <button class="go" id="dm">Match dates</button><div id="dmout"></div>
+    <label for="btlg">Backtest: run the football rules on every finished match in history.json</label>
+    <select id="btlg"></select>
+    <button class="go" id="btgo">Run backtest</button><div id="btout"></div>
     <label for="lk">Luck test: compares your logged football hit rate with random picking</label>
     <button class="go" id="lk">Run luck test</button><div id="lkout"></div>
   </section>
@@ -119,6 +219,11 @@ Lyon v Monaco</textarea>
     <label for="rvhome">Who plays at home</label>
     <select id="rvhome"></select>
     <div id="rvout"></div>
+    <label for="rvha">Build a rivalry from history.json</label>
+    <input id="rvha" placeholder="Team A, like Arsenal">
+    <input id="rvhb" placeholder="Team B, like Man City" style="margin-top:6px">
+    <button class="ghost" id="rvhgo">Compute the head-to-head from history</button>
+    <p class="note" id="rvhs"></p>
     <label for="rva">Add your own rivalry</label>
     <input id="rva" placeholder="Team A">
     <input id="rvb" placeholder="Team B" style="margin-top:6px">
@@ -133,6 +238,8 @@ Lyon v Monaco</textarea>
   </section>
 
   <section id="p-l" class="hide">
+    <button class="ghost" id="ckres">Check results automatically</button>
+    <p class="note" id="ckst"></p>
     <div id="stats"></div>
     <div id="log"></div>
   </section>
@@ -396,6 +503,147 @@ function runSports(){
 }
 $("spsel").innerHTML=SPORTS.map((s,i)=>'<option value="'+i+'">'+s[0]+'</option>').join("");
 $("spsel").onchange=()=>{$("spdraw").checked=!!SPORTS[+$("spsel").value][1]};
+function walkJ(o,ctx,out){
+  if(Array.isArray(o)){o.forEach(x=>walkJ(x,ctx,out));return}
+  if(!o||typeof o!=="object")return;
+  const g=(...ks)=>{for(const k of ks)if(o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k]};
+  const nm=v=>v&&typeof v==="object"?(v.name||v.shortName||v.team||""):v;
+  const h=nm(g("home","homeTeam","home_team","team1")),a=nm(g("away","awayTeam","away_team","team2"));
+  if(typeof h==="string"&&typeof a==="string"){
+    out.push({league:String(g("league","competition","comp","leagueName")||ctx.league||""),date:String(g("date","kickoff","utcDate","start","start_time","commence_time","time")||ctx.date||"").slice(0,10),home:h,away:a});return;
+  }
+  const skip=["matches","fixtures","events","games","data","items","results","response"];
+  Object.keys(o).forEach(k=>{
+    const isD=/^\d{4}-\d{2}-\d{2}/.test(k);
+    walkJ(o[k],{league:isD||skip.includes(k)||!isNaN(k)?ctx.league:k,date:isD?k.slice(0,10):ctx.date},out);
+  });
+}
+async function loadFix(){
+  const st=$("ldfs");st.textContent="Loading…";
+  try{
+    const r=await fetch("fixtures.json",{cache:"no-store"});if(!r.ok)throw new Error(r.status);
+    const out=[];walkJ(await r.json(),{league:"",date:""},out);
+    const d=keys().d,lg=$("lg").value.toLowerCase(),byDate=out.filter(x=>!x.date||x.date===d);
+    let m=byDate.filter(x=>lg.startsWith("all")||!x.league||x.league.toLowerCase().includes(lg)||lg.includes(x.league.toLowerCase())),note="";
+    if(!m.length&&byDate.length){m=byDate;note=" League names did not match, so all leagues are shown."}
+    if(!m.length){st.textContent="No match found for "+d+" ("+out.length+" fixtures in the file). Try another date.";return}
+    $("fin").value=m.map(x=>x.home+" v "+x.away).join("\n");
+    st.textContent=m.length+" matches loaded."+note+" Tap “Read matches”.";
+  }catch(e){st.textContent="Could not load fixtures.json. This works on your GitHub site, where the file sits next to this page."}
+}
+let RACES=[];
+function walkR(o,ctx,out){
+  if(Array.isArray(o)){o.forEach(x=>walkR(x,ctx,out));return}
+  if(!o||typeof o!=="object")return;
+  const g=(...ks)=>{for(const k of ks)if(o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k]};
+  const key=["runners","partants","horses","engages","participants","field"].find(k=>Array.isArray(o[k])&&o[k].length);
+  if(key){
+    out.push({label:[g("hippodrome","track","meeting","reunion"),g("name","label","title","nom","prix","race","course")].filter(Boolean).join(" · ")||"Race "+(out.length+1),date:String(g("date","start","start_time")||ctx.date||"").slice(0,10),
+      runners:o[key].map((x,i)=>{if(typeof x==="string")return {n:i+1,name:x};return {n:x.num??x.number??x.numero??x.n??i+1,name:String(x.name||x.nom||x.horse||x.cheval||x.runner||"")}}).filter(x=>x.name)});
+    return;
+  }
+  Object.keys(o).forEach(k=>walkR(o[k],{date:/^\d{4}-\d{2}-\d{2}/.test(k)?k.slice(0,10):ctx.date},out));
+}
+async function loadRaces(){
+  const st=$("ldhs");st.textContent="Loading…";
+  try{
+    const r=await fetch("races.json",{cache:"no-store"});if(!r.ok)throw new Error(r.status);
+    const out=[];walkR(await r.json(),{date:""},out);
+    const d=keys().d;let m=out.filter(x=>!x.date||x.date===d),pre="";
+    if(!m.length&&out.length){m=out;pre="No race dated "+d+", so all "+out.length+" are shown. "}
+    if(!m.length){st.textContent="No race found in races.json.";return}
+    RACES=m;$("rcsel").innerHTML=m.map((x,i)=>'<option value="'+i+'">'+esc(x.label)+' ('+x.runners.length+' runners)</option>').join("");
+    $("rcsel").classList.remove("hide");pickRace();st.textContent=pre+m.length+" races found. Pick one, then tap “Build the Quinté+ order”.";
+  }catch(e){st.textContent="Could not load races.json. This works on your GitHub site, where the file sits next to this page."}
+}
+function pickRace(){const x=RACES[+$("rcsel").value];if(x)$("hin").value=x.runners.map(r=>r.n+" "+r.name).join("\n")}
+const LGS=[["all","All leagues"],["ligue1","Ligue 1"],["pl","Premier League"],["seriea","Serie A"],["bundesliga","Bundesliga"],["laliga","La Liga"],["ligue2","Ligue 2"],["bundesliga2","Bundesliga 2"],["championship","Championship"],["laliga2","La Liga 2"],["superlig","Süper Lig"],["ucl","Champions League"]];
+const US=["nba","nhl","mlb"],SPLG={"Basketball":"nba","Ice hockey":"nhl","Baseball":"mlb"};
+const nrm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const same=(x,y)=>{x=nrm(x);y=nrm(y);return !!x&&!!y&&(x===y||x.includes(y)||y.includes(x))};
+async function loadHist(){const r=await fetch("history.json",{cache:"no-store"});if(!r.ok)throw new Error(r.status);return (await r.json()).m||[]}
+async function loadFix2(){
+  const st=$("ldfs");st.textContent="Loading…";
+  try{
+    const r=await fetch("fixtures.json",{cache:"no-store"});if(!r.ok)throw new Error(r.status);
+    const j=await r.json(),d=keys().d,lg=$("lg").value,all=j.matches||[];
+    const m=all.filter(x=>x.date===d&&x.st!=="off"&&!US.includes(x.lg)&&(lg==="all"||x.lg===lg)).sort((x,y)=>x.t.localeCompare(y.t));
+    if(!m.length){st.textContent="No match found for "+d+(lg==="all"?"":" in this league")+". The file holds "+all.length+" matches, updated "+(j.updated||"").slice(0,16).replace("T"," ")+" UTC.";return}
+    $("fin").value=m.map(x=>x.h+" v "+x.a).join("\n");
+    st.innerHTML=m.length+" matches loaded (Paris time). Tap “Read matches”.<br>"+m.map(x=>esc(x.t+" "+x.h+" v "+x.a+(x.st==="post"?" · "+x.hs+"–"+x.as:x.st==="in"?" · live":""))).join("<br>");
+  }catch(e){st.textContent="Could not load fixtures.json. This works on your GitHub site, where the file sits next to this page."}
+}
+async function loadSp(){
+  const st=$("spst"),sp=SPORTS[+$("spsel").value][0],lgc=SPLG[sp];
+  if(!lgc){st.textContent="Automatic loading covers Basketball (NBA), Ice hockey (NHL) and Baseball (MLB). For other sports, type the matches.";return}
+  try{
+    const j=await (await fetch("fixtures.json",{cache:"no-store"})).json(),d=keys().d,m=(j.matches||[]).filter(x=>x.lg===lgc&&x.date===d&&x.st!=="off");
+    if(!m.length){st.textContent="No "+sp+" match on "+d+" in the file.";return}
+    $("spin").value=m.map(x=>x.h+" v "+x.a).join("\n");st.textContent=m.length+" matches loaded (Paris time). Tap “Read matches”.";
+  }catch(e){st.textContent="Could not load fixtures.json. This works on your GitHub site."}
+}
+async function checkResults(){
+  const st=$("ckst");st.textContent="Checking…";
+  try{
+    let fx=[],hi=[];
+    try{fx=(await (await fetch("fixtures.json",{cache:"no-store"})).json()).matches||[]}catch(e){}
+    try{hi=await loadHist()}catch(e){}
+    const pool=fx.filter(m=>m.st==="post"&&m.res).map(m=>({d:m.date,h:m.h,a:m.a,res:m.res})).concat(hi.map(r=>({d:r[0],h:r[2],a:r[3],res:r[4]>r[5]?"H":r[4]<r[5]?"A":"D"})));
+    let n=0;
+    LOG.forEach(e=>{if(e.mode!=="f"||e.sport==="Tennis")return;e.items.forEach(i=>{
+      if(i.res)return;
+      const m=pool.find(x=>x.d===e.date&&same(x.h,i.h)&&same(x.a,i.a));
+      if(m){i.res=m.res;n++}
+    })});
+    persist();renderLog();
+    $("ckst").textContent=n?n+" results added from your data.":"No new results found. The matches must be finished and dated like the pick.";
+  }catch(e){$("ckst").textContent="Could not read the data files."}
+}
+async function riFromHist(){
+  const st=$("rvhs"),A=$("rvha").value.trim(),B=$("rvhb").value.trim();
+  if(!A||!B){st.textContent="Type both team names.";return}
+  st.textContent="Loading history…";
+  try{
+    const H=await loadHist(),rows=H.filter(r=>(same(r[2],A)&&same(r[3],B))||(same(r[2],B)&&same(r[3],A)));
+    if(!rows.length){st.textContent="No meeting found in history.json for these names.";return}
+    let aw=0,d=0,bw=0,bA=null,bB=null,hi=null,last=null;const lg={};
+    const txt=r=>r[2]+" "+r[4]+"–"+r[5]+" "+r[3];
+    rows.forEach(r=>{
+      const fa=same(r[2],A),ga=fa?r[4]:r[5],gb=fa?r[5]:r[4],mg=ga-gb,c=lg[r[1]]||(lg[r[1]]=[r[1],0,0,0,0]);
+      c[1]++;
+      if(mg>0){aw++;c[2]++;if(!bA||mg>bA.m)bA={m:mg,r}}else if(mg<0){bw++;c[4]++;if(!bB||-mg>bB.m)bB={m:-mg,r}}else{d++;c[3]++}
+      if(!hi||r[4]+r[5]>hi[4]+hi[5])hi=r;
+      if(!last||r[0]>last[0])last=r;
+    });
+    const facts=[];
+    if(bA)facts.push(["Largest win for "+A,txt(bA.r),bA.r[0]]);
+    if(bB)facts.push(["Largest win for "+B,txt(bB.r),bB.r[0]]);
+    facts.push(["Most goals",txt(hi),hi[0]],["Latest meeting",txt(last),last[0]]);
+    RIVC.push({a:A,b:B,total:rows.length,aw,d,bw,last:last[0],facts,comps:Object.values(lg)});
+    saveRiv();fillRiv(riv().length-1);
+    st.textContent=rows.length+" meetings found in history.json. Scroll down for the readings.";
+  }catch(e){st.textContent="Could not load history.json. This works on your GitHub site."}
+}
+async function backtest(){
+  const out=$("btout");out.textContent="Loading history…";
+  try{
+    const H=await loadHist(),lgv=$("btlg").value,rows=H.filter(r=>!US.includes(r[1])&&(lgv==="all"||r[1]===lgv)),n=rows.length;
+    if(!n){out.innerHTML='<p class="note">No finished match found in history.json for this choice.</p>';return}
+    const res=Object.keys(CIPHERS).map(c=>{let h=0;
+      rows.forEach(r=>{const d=r[0],root=red(dsum(d.replace(/-/g,""))),p=d.split("-").map(Number),set=new Set([root,red(p[2]),red(p[1])]);
+        const hv=val(r[2],c),av=val(r[3],c),hd=Math.abs(red(hv)-root),ad=Math.abs(red(av)-root);
+        const call=set.has(red(hv+av))?"D":hd<ad?"H":ad<hd?"A":"D",act=r[4]>r[5]?"H":r[4]<r[5]?"A":"D";
+        if(call===act)h++});
+      return {c,h}});
+    let hw=0,dw=0;rows.forEach(r=>{if(r[4]>r[5])hw++;else if(r[4]===r[5])dw++});
+    const pc=h=>(100*h/n).toFixed(1)+"%";
+    out.innerHTML='<div class="card top"><div class="vals">'+n.toLocaleString()+' matches tested</div><div class="stat"><span>Always home</span><b>'+pc(hw)+'</b></div><div class="stat"><span>Always draw</span><b>'+pc(dw)+'</b></div><div class="stat"><span>Random guess</span><b>33.3%</b></div></div>'+
+      res.map(x=>'<div class="card"><div class="row"><span class="teams">'+CIPHERS[x.c].n+'</span><b>'+pc(x.h)+'</b></div><div class="why">'+(x.h>hw?"Above":"Below")+' the always-home rate.</div></div>').join("")+
+      '<p class="note">Four ciphers were tested, so the best one looks better than it is. A real edge would beat always-home by several points over thousands of matches.</p>';
+  }catch(e){out.textContent="Could not load history.json. This works on your GitHub site."}
+}
+$("lg").innerHTML=$("btlg").innerHTML=LGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join("");
+$("ldf").onclick=loadFix2;$("ldsp").onclick=loadSp;$("ckres").onclick=checkResults;$("rvhgo").onclick=riFromHist;$("btgo").onclick=backtest;$("ldh").onclick=loadRaces;$("rcsel").onchange=pickRace;
 $("t-s").onclick=()=>tab("s");$("runs").onclick=runSports;
 $("t-n").onclick=()=>tab("n");$("runn").onclick=runTennis;
 $("t-t").onclick=()=>tab("t");
