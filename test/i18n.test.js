@@ -44,6 +44,12 @@ test("static and dynamic app text translate both ways", () => {
   assert.equal(i18n.translateText("Other sport", "fr"), "Autre sport");
   assert.equal(i18n.translateText("Odds trends", "fr"), "Tendances des cotes");
   assert.equal(
+    i18n.translateText("Published source: The Odds API. Last collection:", "fr"),
+    "Source publiée : The Odds API. Dernière collecte :"
+  );
+  assert.equal(i18n.translateText("Stale (last update was over 24 hours ago).", "fr"), "Ancienne (dernière mise à jour datant de plus de 24 heures).");
+  assert.equal(i18n.translateText("No odds returned for:", "fr"), "Aucune cote reçue pour :");
+  assert.equal(
     i18n.translateText("Current consensus average (latest quote per compatible source; decimal odds)", "fr"),
     "Moyenne actuelle du consensus (dernière cote par source compatible; cotes décimales)"
   );
@@ -51,8 +57,8 @@ test("static and dynamic app text translate both ways", () => {
   assert.equal(i18n.translateText("Quote numerology (punctuation ignored; not a prediction)", "fr"), "Numérologie de la cote (ponctuation ignorée; pas une prédiction)");
   assert.equal(i18n.translateText("Numerology for each saved quote", "fr"), "Numérologie de chaque cote enregistrée");
   assert.equal(
-    i18n.translateText("Market context is linked only when the CSV uses Football, the selected date, and the same home/away team names in its Event field. Market data stays separate from numerology.", "fr"),
-    "Le contexte du marché est associé uniquement si le CSV indique Football, la date sélectionnée et les mêmes équipes à domicile/à l’extérieur dans le champ Event. Les données de marché restent distinctes de la numérologie."
+    i18n.translateText("Market context is linked only when the CSV or published feed uses Football, the selected date, and the same home/away team names in its Event field. Market data stays separate from numerology.", "fr"),
+    "Le contexte du marché est associé uniquement si le CSV ou le flux publié indique Football, la date sélectionnée et les mêmes équipes à domicile/à l’extérieur dans le champ Event. Les données de marché restent distinctes de la numérologie."
   );
   assert.equal(i18n.translateText("Odds movement (not a prediction)", "fr"), "Mouvement des cotes (pas une prédiction)");
   assert.equal(i18n.translateText("Market data is older than 24 hours; treat it as stale.", "fr"), "Les données de marché datent de plus de 24 heures; considérez-les comme anciennes.");

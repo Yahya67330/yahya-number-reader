@@ -246,13 +246,18 @@ test("saved odds history is validated and storage failures are reported", () => 
   });
 });
 
-test("Odds trends panel is wired as a separate CSV-only section", () => {
+test("Odds trends panel combines the published feed with the CSV fallback", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   assert.match(html, /id="t-o"[^>]*>Odds trends<\/button>/);
   assert.match(html, /<section id="p-o"[^>]*>[\s\S]*id="odds-csv-template"[\s\S]*id="odds-csv"[\s\S]*id="odds-import"[\s\S]*id="odds-trends-out"/);
   assert.match(html, /parseOddsCsv\(await file\.text\(\)\)/);
   assert.match(html, /safeReadOddsRecords\(localStorage\)/);
-  assert.match(html, /CSV-only: this static GitHub Pages app does not connect to bookmaker or prediction-market APIs/);
+  assert.match(html, /this static site never calls the API or receives its key/);
+  assert.match(html, /id="odds-feed-status"/);
+  assert.match(html, /fetch\("\.\/odds\.json"/);
+  assert.match(html, /Published source: The Odds API/);
+  assert.match(html, /Latest odds are older than 24 hours/);
+  assert.doesNotMatch(html, /https:\/\/api\.the-odds-api\.com/);
   assert.match(html, /data-football-odds-index/);
   assert.match(html, /footballOddsTrendsForMatch\(trends,item\.h,item\.a,lastF\.date\)/);
   assert.match(html, /renderFootballOddsContexts\(\)/);

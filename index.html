@@ -249,14 +249,15 @@ Lyon v Monaco</textarea>
 
   <section id="p-o" class="hide" role="tabpanel" aria-labelledby="t-o">
     <h2>Odds trends and consensus</h2>
-    <p class="note">CSV-only: this static GitHub Pages app does not connect to bookmaker or prediction-market APIs. No live odds are fetched. Import timestamped snapshots you are allowed to use. Decimal, fractional, and American odds are converted to decimal odds; decimal comma is accepted in quoted CSV fields. Each saved quote also gets a separate digit-sum reading from its original text, ignoring punctuation; fractional and American formats use the digits as entered, not the converted decimal value. This number reading is not a probability or prediction. Current consensus averages one latest quote per compatible source; movement compares first/latest observations only where a source has at least two timestamps. A movement of 0.1% or less is labeled stable. These are quote comparisons, not calibrated probabilities or betting advice.</p>
+    <p class="note">Daily snapshots are published from The Odds API by GitHub Actions; this static site never calls the API or receives its key. The feed covers only the eight supported cup competitions listed in the README and one h2h market in the EU region. CSV import remains available as a fallback. Decimal, fractional, and American odds are converted to decimal odds; decimal comma is accepted in quoted CSV fields. Each saved quote also gets a separate digit-sum reading from its original text, ignoring punctuation; fractional and American formats use the digits as entered, not the converted decimal value. This number reading is not a probability or prediction. Current consensus averages one latest quote per compatible source; movement compares first/latest observations only where a source has at least two timestamps. A movement of 0.1% or less is labeled stable. These are quote comparisons, not calibrated probabilities or betting advice.</p>
     <p class="note">Keep the same sport, event, market, and selection text across sources; only exact normalized matches are compared. For horse racing, include the date, track/meeting, and race identity in Event, and the runner in Selection. Rising means the quoted decimal odds increased, not that an outcome became more likely.</p>
     <a id="odds-csv-template" download="odds-trends-template.csv" href="data:text/csv;charset=utf-8,timestamp%2Csource%2Csport%2Cevent%2Cmarket%2Cselection%2Cformat%2Codds%0D%0A">Download CSV template</a>
     <p class="why">Required columns: <code>timestamp,source,sport,event,market,selection,format,odds</code>. Timestamp must be ISO 8601 with a timezone. Format: decimal (dot or comma, for example 2.10 or "2,10"), fractional (for example 5/2), or American (for example +150 or -110). A comma decimal must be wrapped in double quotes because CSV uses commas as separators. Event identity should include the event date; quoted fields may contain commas when wrapped in double quotes.</p>
     <label for="odds-csv">Odds history CSV</label>
     <input id="odds-csv" type="file" accept=".csv,text/csv">
     <button class="ghost" id="odds-import">Validate and import odds history</button>
-    <button class="ghost" id="odds-clear">Clear saved odds history</button>
+    <button class="ghost" id="odds-clear">Clear saved CSV import history</button>
+    <p id="odds-feed-status" class="note" aria-live="polite">Loading published odds data…</p>
     <p id="odds-status" class="note" aria-live="polite"></p>
     <label for="odds-sport-filter">Filter by sport</label>
     <select id="odds-sport-filter"><option value="">All sports</option></select>
@@ -590,7 +591,7 @@ function renderLog(){
 }
 
 const ODDS_STORAGE_KEY="nreader-odds-records",MAX_SAVED_ODDS_RECORDS=10000;
-let oddsRecords=[],oddsReadWarning="";
+let oddsRecords=[],localOddsRecords=[],publishedOddsRecords=[],publishedOddsFeed=null,oddsFeedError="",oddsReadWarning="";
 function translateOddsText(text){
   return window.NumberReaderI18n.translateText(text,document.documentElement.lang);
 }
@@ -603,6 +604,46 @@ function readOddsHistory(){
     oddsReadWarning="Could not read saved odds history: "+(error.message||"storage unavailable");
     return [];
   }
+}
+function refreshOddsRecords(){
+  const merged=new Map(localOddsRecords.map(record=>[oddsIdentity(record),record]));
+  publishedOddsRecords.forEach(record=>merged.set(oddsIdentity(record),record));
+  oddsRecords=[...merged.values()];
+}
+function renderOddsFeedStatus(){
+  const status=$("odds-feed-status");
+  if(oddsFeedError){
+    status.textContent=translateOddsText("Published The Odds API feed is unavailable. CSV imports remain available.")+" "+oddsFeedError;
+    return;
+  }
+  if(!publishedOddsFeed||!publishedOddsFeed.updated){
+    status.textContent=translateOddsText("No published Odds API data yet. CSV import remains available.");
+    return;
+  }
+  const freshness=NumberReaderAnalysis.oddsTrendFreshness({latestObserved:publishedOddsFeed.updated});
+  const freshnessLabel=freshness==="current"?"Fresh (updated within 24 hours).":
+    freshness==="stale"?"Stale (last update was over 24 hours ago).":"Freshness unknown.";
+  const missing=(publishedOddsFeed.sports||[]).filter(sport=>sport.quoteCount===0).map(sport=>sport.name);
+  status.textContent=translateOddsText("Published source: The Odds API. Last collection:")+" "+
+    formatOddsTimestamp(publishedOddsFeed.updated)+" · "+translateOddsText(freshnessLabel)+
+    (missing.length?" "+translateOddsText("No odds returned for:")+ " "+missing.join(", ")+".":"");
+}
+async function loadPublishedOdds(){
+  try{
+    const response=await fetch("./odds.json",{cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const feed=await response.json();
+    if(!feed||feed.source!=="The Odds API"||!Array.isArray(feed.records)||!Array.isArray(feed.sports)||
+      !feed.records.every(NumberReaderAnalysis.validOddsRecord)||
+      !feed.sports.every(sport=>sport&&typeof sport.name==="string"&&Number.isInteger(sport.quoteCount)&&sport.quoteCount>=0)||
+      (feed.updated!==null&&(typeof feed.updated!=="string"||!Number.isFinite(Date.parse(feed.updated)))))
+      throw new Error("published odds data has an invalid format");
+    publishedOddsFeed=feed;
+    publishedOddsRecords=feed.records;
+  }catch(error){
+    oddsFeedError=error.message||"published data could not be read";
+  }
+  refreshOddsRecords();renderOddsFeedStatus();renderOddsSportOptions();renderOddsTrends();renderFootballOddsContexts();
 }
 function oddsIdentity(record){
   return JSON.stringify([
@@ -643,7 +684,7 @@ function renderFootballOddsContexts(){
     const matches=NumberReaderAnalysis.footballOddsTrendsForMatch(trends,item.h,item.a,lastF.date);
     if(!matches.length){
       container.innerHTML='<div class="card"><h4>'+translateOddsText("Market context (not numerology)")+'</h4><p class="note">'+
-        translateOddsText("No saved market data matches this football event and date. Import a Football CSV using the same team names and event date.")+'</p></div>';
+        translateOddsText("No published or imported odds match this football event and date. The Odds API feed covers selected cup competitions; CSV import remains available.")+'</p></div>';
       return;
     }
     container.innerHTML=matches.map(trend=>{
@@ -685,7 +726,7 @@ function renderOddsTrends(){
   const trends=NumberReaderAnalysis.aggregateOddsTrends(oddsRecords)
     .filter(trend=>!filter||NumberReaderAnalysis.normalizeText(trend.sport)===filter);
   if(!trends.length){
-    out.innerHTML='<p class="note">No saved odds history found for this filter. Import a CSV containing at least one valid timestamped quote.</p>';
+    out.innerHTML='<p class="note">'+translateOddsText("No odds data for this filter. Check the published feed status above or import a timestamped CSV.")+'</p>';
     return;
   }
   out.innerHTML=trends.map((trend,index)=>{
@@ -704,13 +745,16 @@ function renderOddsTrends(){
     }).join("");
     const excluded=trend.excludedObservations.length?
       '<div class="why">'+trend.excludedObservations.length+' conflicting quote(s) excluded because the same source recorded different prices at the same timestamp.</div>':"";
+    const freshness=NumberReaderAnalysis.oddsTrendFreshness(trend);
+    const freshnessNote=freshness==="stale"?translateOddsText("Latest odds are older than 24 hours."):
+      freshness==="unknown"?translateOddsText("Latest odds timestamp is unavailable."):translateOddsText("Latest odds are within 24 hours.");
     return '<div class="card top"><h3>'+esc(trend.event)+' · '+esc(trend.selection)+'</h3>'+
       '<div class="vals">'+esc(trend.sport)+' · '+esc(trend.market)+'</div>'+
       '<div class="stat"><span>Current consensus average (latest quote per compatible source; decimal odds)</span><b>'+(trend.currentAverage===null?"—":formatDecimalOdds(trend.currentAverage))+'</b></div>'+
       '<div class="stat"><span>Compatible sources</span><b>'+trend.sourceCount+'</b></div>'+
       '<div class="stat"><span>Observed time span</span><b>'+(trend.spanMs?formatOddsSpan(trend.spanMs):"single timestamp")+'</b></div>'+
       '<div class="why">First quote: '+(trend.firstObserved?formatOddsTimestamp(trend.firstObserved):"—")+' · Latest quote: '+(trend.latestObserved?formatOddsTimestamp(trend.latestObserved):"—")+'</div>'+
-      firstLatest+excluded+'<details><summary>Source details</summary>'+sources+'</details>'+
+      '<div class="why">'+freshnessNote+'</div>'+firstLatest+excluded+'<details><summary>Source details</summary>'+sources+'</details>'+
       '<details data-odds-numerology-index="'+index+'"><summary>'+translateOddsText("Numerology for each saved quote")+' ('+snapshotCount+')</summary>'+
       '<div data-odds-numerology-rows></div></details></div>';
   }).join("");
@@ -733,7 +777,7 @@ async function importOddsHistory(){
     const parsed=NumberReaderAnalysis.parseOddsCsv(await file.text());
     if(parsed.errors.length){status.textContent=parsed.errors.map(translateOddsText).join("\n");return}
     if(!parsed.records.length){status.textContent="The CSV has no odds rows to import.";return}
-    const merged=new Map(oddsRecords.map(record=>[oddsIdentity(record),record]));
+    const merged=new Map(localOddsRecords.map(record=>[oddsIdentity(record),record]));
     let duplicates=0;
     for(const record of parsed.records){
       const identity=oddsIdentity(record),existing=merged.get(identity);
@@ -748,7 +792,7 @@ async function importOddsHistory(){
     if(merged.size>MAX_SAVED_ODDS_RECORDS){status.textContent=translateOddsText("Saved odds history would exceed the 10000-record limit.");return}
     const next=[...merged.values()];
     localStorage.setItem(ODDS_STORAGE_KEY,JSON.stringify(next));
-    oddsRecords=next;renderOddsSportOptions();renderOddsTrends();renderFootballOddsContexts();
+    localOddsRecords=next;refreshOddsRecords();renderOddsSportOptions();renderOddsTrends();renderFootballOddsContexts();
     const imported=parsed.records.length-duplicates,importLabel=imported===1?"new odds row imported":"new odds rows imported";
     const duplicateLabel=duplicates===1?"duplicate skipped":"duplicates skipped";
     status.textContent=imported+" "+importLabel+"; "+duplicates+" "+duplicateLabel+".";
@@ -757,11 +801,11 @@ async function importOddsHistory(){
   }
 }
 function clearOddsHistory(){
-  if(!window.confirm(translateOddsText("Clear all saved odds history from this device?")))return;
+  if(!window.confirm(translateOddsText("Clear saved CSV import history from this device?")))return;
   try{
     localStorage.removeItem(ODDS_STORAGE_KEY);
-    oddsRecords=[];oddsReadWarning="";renderOddsSportOptions();renderOddsTrends();renderFootballOddsContexts();
-    $("odds-status").textContent=translateOddsText("Saved odds history cleared.");
+    localOddsRecords=[];refreshOddsRecords();oddsReadWarning="";renderOddsSportOptions();renderOddsTrends();renderFootballOddsContexts();
+    $("odds-status").textContent=translateOddsText("Saved CSV import history cleared.");
   }catch(error){
     $("odds-status").textContent=translateOddsText("Could not clear saved odds history: ")+(error.message||"storage unavailable");
   }
@@ -1919,8 +1963,9 @@ showKeys();
   $("fa-preset-save").onclick=saveFootballPreset;$("fa-preset-apply").onclick=applyFootballPreset;$("fa-preset-delete").onclick=deleteFootballPreset;
   $("date").addEventListener("change",()=>{if(footballDataLoaded){renderFootballMatches();renderToolsMatchOptions(true)}});
   [...FILTER_IDS,"sigil-remove-vowels"].forEach(id=>$(id).addEventListener("change",saveSettings));
-  oddsRecords=readOddsHistory();renderOddsSportOptions();renderOddsTrends();
+  localOddsRecords=readOddsHistory();refreshOddsRecords();renderOddsSportOptions();renderOddsTrends();
   if(oddsReadWarning)$("odds-status").textContent=oddsReadWarning;
+  loadPublishedOdds();
   renderRecords();renderPresets();renderFootballRoster();renderFootballPresets();
 })();
 </script>
