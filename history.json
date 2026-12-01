@@ -1,4 +1,4 @@
-{"updated":"2026-11-30T22:13:16.237Z","m":[
+{"updated":"2026-12-01T13:13:38.447Z","m":[
 ["2024-11-29","bundesliga2","Magdeburg","Hertha",1,3],
 ["2024-11-29","bundesliga2","Schalke","Kaiserslautern",0,3],
 ["2024-11-29","bundesliga","St. Pauli","Holstein Kiel",3,1],
@@ -18240,5 +18240,17 @@
 ["2026-11-30","seriea","Cagliari","Milan",0,1],
 ["2026-11-30","seriea","Lecce","Atalanta",1,2],
 ["2026-11-30","superlig","Besiktas","Galatasaray",1,1],
-["2026-11-30","superlig","Goztepe","Trabzonspor",0,1]
+["2026-11-30","superlig","Goztepe","Trabzonspor",0,1],
+["2026-12-01","nba","Bucks","Spurs",132,125],
+["2026-12-01","nba","Hornets","Wizards",115,103],
+["2026-12-01","nba","Kings","Pelicans",105,113],
+["2026-12-01","nba","Mavericks","Celtics",101,125],
+["2026-12-01","nba","Nets","Thunder",101,109],
+["2026-12-01","nba","Pistons","Nuggets",112,99],
+["2026-12-01","nba","Rockets","Lakers",110,105],
+["2026-12-01","nhl","Jets","Blackhawks",2,3],
+["2026-12-01","nhl","Mammoth","Canadiens",1,0],
+["2026-12-01","nhl","Maple Leafs","Flyers",3,2],
+["2026-12-01","nhl","Penguins","Blue Jackets",3,5],
+["2026-12-01","nhl","Rangers","Hurricanes",0,5]
 ]}
