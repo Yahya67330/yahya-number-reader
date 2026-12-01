@@ -607,6 +607,7 @@
   const MAX_ODDS_CSV_CHARACTERS = 2000000;
   const MAX_ODDS_CSV_ROWS = 10000;
   const ODDS_STABLE_THRESHOLD_PERCENT = 0.1;
+  const ODDS_STALE_AFTER_MS = 24 * 60 * 60 * 1000;
 
   function parseCsvRows(value) {
     const rows = [];
@@ -925,6 +926,31 @@
     );
   }
 
+  function footballOddsTrendsForMatch(trends, home, away, date) {
+    if (!Array.isArray(trends)) throw new TypeError("Odds trends must be a list.");
+    if (!dateFromParts(date)) return [];
+    const normalizedHome = normalizeText(home), normalizedAway = normalizeText(away);
+    if (!normalizedHome || !normalizedAway) return [];
+    return trends.filter(trend => {
+      if (!trend || normalizeText(trend.sport) !== "football") return false;
+      const event = String(trend.event || "");
+      const eventDates = event.match(/\b\d{4}-\d{2}-\d{2}\b/g) || [];
+      if (!eventDates.includes(date)) return false;
+      const withoutDate = event.replace(/\b\d{4}-\d{2}-\d{2}\b/g, " ")
+        .replace(/^[\s:·,;|()[\]{}-]+|[\s:·,;|()[\]{}-]+$/g, "");
+      const teams = withoutDate.split(/\s+(?:vs?\.?|[-–—])\s+/i);
+      if (teams.length !== 2) return false;
+      return normalizeText(teams[0]) === normalizedHome && normalizeText(teams[1]) === normalizedAway;
+    });
+  }
+
+  function oddsTrendFreshness(trend, now) {
+    const observed = Date.parse(trend && trend.latestObserved || "");
+    const currentTime = now === undefined ? Date.now() : Number(now);
+    if (!Number.isFinite(observed) || !Number.isFinite(currentTime)) return "unknown";
+    return currentTime - observed > ODDS_STALE_AFTER_MS ? "stale" : "current";
+  }
+
   function ageAt(birthday, onDate) {
     const birth = dateFromParts(birthday);
     const at = dateFromParts(onDate);
@@ -986,6 +1012,8 @@
     loShuGrid,
     makeSigilSvg,
     aggregateOddsTrends,
+    footballOddsTrendsForMatch,
+    oddsTrendFreshness,
     analyzeFootballMatch,
     analyzeJerseyNumber,
     normalizeOddsToDecimal,

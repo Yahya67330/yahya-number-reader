@@ -45,6 +45,13 @@ test("static and dynamic app text translate both ways", () => {
     i18n.translateText("Current consensus average (latest quote per compatible source; decimal odds)", "fr"),
     "Moyenne actuelle du consensus (dernière cote par source compatible; cotes décimales)"
   );
+  assert.equal(i18n.translateText("Market context (not numerology)", "fr"), "Contexte du marché (distinct de la numérologie)");
+  assert.equal(
+    i18n.translateText("Market context is linked only when the CSV uses Football, the selected date, and the same home/away team names in its Event field. Market data stays separate from numerology.", "fr"),
+    "Le contexte du marché est associé uniquement si le CSV indique Football, la date sélectionnée et les mêmes équipes à domicile/à l’extérieur dans le champ Event. Les données de marché restent distinctes de la numérologie."
+  );
+  assert.equal(i18n.translateText("Odds movement (not a prediction)", "fr"), "Mouvement des cotes (pas une prédiction)");
+  assert.equal(i18n.translateText("Market data is older than 24 hours; treat it as stale.", "fr"), "Les données de marché datent de plus de 24 heures; considérez-les comme anciennes.");
   assert.equal(
     i18n.translateText("Line 4: timestamp must be ISO 8601 with a timezone.", "fr"),
     "Ligne 4 : l’horodatage doit respecter le format ISO 8601 avec fuseau horaire."

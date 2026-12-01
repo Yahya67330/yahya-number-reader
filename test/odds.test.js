@@ -159,6 +159,31 @@ test("horse-racing consensus stays isolated by race and runner selection", () =>
   assert.equal(silver.trend, "insufficient-history");
 });
 
+test("Football market context matches exact teams, date, and sport", () => {
+  const trends = analysis.aggregateOddsTrends(parsedRecords([
+    csvRow("2026-12-01T10:00:00Z", "Book A", "2.0", { event: "Arsenal v Man City · 2026-12-01" }),
+    csvRow("2026-12-01T11:00:00Z", "Book A", "2.1", { event: "Man City v Arsenal · 2026-12-01" }),
+    csvRow("2026-12-01T11:00:00Z", "Book A", "2.2", { event: "Arsenal v Man City · 2026-12-02" }),
+    csvRow("2026-12-01T11:00:00Z", "Book A", "2.3", { event: "Arsenal v Man City · 2026-12-01", sport: "Basketball" })
+  ]));
+
+  const matched = analysis.footballOddsTrendsForMatch(trends, "Arsenal", "Man City", "2026-12-01");
+  assert.equal(matched.length, 1);
+  assert.equal(matched[0].event, "Arsenal v Man City · 2026-12-01");
+  assert.deepEqual(analysis.footballOddsTrendsForMatch(trends, "Man City", "Arsenal", "2026-12-01"), [
+    trends.find(trend => trend.event === "Man City v Arsenal · 2026-12-01")
+  ]);
+  assert.deepEqual(analysis.footballOddsTrendsForMatch(trends, "Arsenal", "Man City", "2026-12-03"), []);
+  assert.deepEqual(analysis.footballOddsTrendsForMatch([], "Arsenal", "Man City", "invalid-date"), []);
+});
+
+test("odds trend freshness distinguishes current, stale, and unavailable timestamps", () => {
+  const now = Date.parse("2026-12-02T12:00:00Z");
+  assert.equal(analysis.oddsTrendFreshness({ latestObserved: "2026-12-02T11:00:00Z" }, now), "current");
+  assert.equal(analysis.oddsTrendFreshness({ latestObserved: "2026-12-01T11:59:59Z" }, now), "stale");
+  assert.equal(analysis.oddsTrendFreshness({ latestObserved: "invalid" }, now), "unknown");
+});
+
 test("conflicting same-source quotes at one timestamp are excluded rather than averaged", () => {
   const first = parsedRecords([csvRow("2026-12-01T10:00:00Z", "Book A", "2")]);
   const second = parsedRecords([csvRow("2026-12-01T10:00:00Z", "Book A", "3")]);
@@ -194,4 +219,7 @@ test("Odds trends panel is wired as a separate CSV-only section", () => {
   assert.match(html, /parseOddsCsv\(await file\.text\(\)\)/);
   assert.match(html, /safeReadOddsRecords\(localStorage\)/);
   assert.match(html, /CSV-only: this static GitHub Pages app does not connect to bookmaker or prediction-market APIs/);
+  assert.match(html, /data-football-odds-index/);
+  assert.match(html, /footballOddsTrendsForMatch\(trends,item\.h,item\.a,lastF\.date\)/);
+  assert.match(html, /renderFootballOddsContexts\(\)/);
 });
