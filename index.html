@@ -137,6 +137,7 @@ nav button[aria-selected="true"]{
 .hit{color:var(--good);font-weight:700}
 .miss{color:var(--bad);font-weight:700}
 .note{margin-top:18px;padding:14px 16px;color:var(--muted);font-size:13px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px}
+#openligadb-credit a{color:var(--accent-2)}
 #odds-status{white-space:pre-line}
 .note:empty{display:none}
 .hide{display:none!important}
@@ -194,6 +195,7 @@ nav button[aria-selected="true"]{
     <img class="section-art" src="assets/brand/wiki/football.png" alt="" aria-hidden="true">
     <label for="lg">League (optional): load the day’s matches automatically</label>
     <select id="lg"></select>
+    <p class="note" id="openligadb-credit">Match data: <a href="https://www.openligadb.de/" target="_blank" rel="noopener">OpenLigaDB</a>, licensed under <a href="https://www.openligadb.de/lizenz" target="_blank" rel="noopener">ODbL 1.0</a>.</p>
     <button class="ghost" id="ldf">Load matches for the date above</button>
     <p class="note" id="ldfs"></p>
     <label for="fin">One match per line, like “Arsenal v Man City”</label>
@@ -301,7 +303,7 @@ Lyon v Monaco</textarea>
     <div class="analysis-grid">
       <div class="card full">
         <h3>Automated football and player coincidences</h3>
-        <p class="note">Uses the Date field above and local <code>fixtures.json</code>/<code>history.json</code> only. Those files contain team names, dates, and match results—not player names, lineups, shirt numbers, or player statistics. Enter or import player records yourself below. Scores count only the listed coincidences; they are not probabilities, predictions, or betting advice.</p>
+        <p class="note">Uses the Date field above and local ESPN/OpenLigaDB fixture files plus <code>history.json</code>. Those files contain team names, dates, and match results—not player names, lineups, shirt numbers, or player statistics. Enter or import player records yourself below. Scores count only the listed coincidences; they are not probabilities, predictions, or betting advice.</p>
         <label for="fa-league">League</label>
         <select id="fa-league"><option value="all">All leagues</option></select>
         <button class="ghost" id="fa-load">Load local fixtures and history</button>
@@ -433,7 +435,7 @@ Lyon v Monaco</textarea>
     <img class="section-art" src="assets/brand/wiki/rivalries.png" alt="" aria-hidden="true">
     <div class="card top">
       <h3>Rivalry for all local matches</h3>
-      <p class="note">Loads every non-cancelled fixture from <code>fixtures.json</code> for the Date selected above (today by default). These cards analyze current team names only; local fixtures do not provide head-to-head totals, which are not invented or used here.</p>
+      <p class="note">Loads every non-cancelled fixture from the local football data files for the Date selected above (today by default). These cards analyze current team names only; local fixtures do not provide head-to-head totals, which are not invented or used here.</p>
       <button class="ghost" id="rvday-load">Load / refresh matches for selected date</button>
       <p class="note" id="rvday-status" aria-live="polite"></p>
       <div id="rvday-out" aria-live="polite"></div>
@@ -471,6 +473,7 @@ Lyon v Monaco</textarea>
   <p class="note">Rules: the name closest to the day’s root number gets the edge. If the combined total of both names reduces to a date key, the call is a draw. Ties are draws. For horses, ties go to a horse whose number is a date key, then to the lower number. This is a game of patterns, not a betting strategy.</p>
 </main>
 <script src="analysis.js"></script>
+<script src="openligadb.js"></script>
 <script src="i18n.js"></script>
 <script>window.NumberReaderI18n.init();</script>
 <script>
@@ -882,7 +885,7 @@ function renderRivalryDay(){
     out.innerHTML='<p class="note">No local matches are available for this date.</p>';
     return;
   }
-  status.textContent=matches.length+" local matches for "+k.d+" from fixtures.json.";
+  status.textContent=matches.length+" local matches for "+k.d+" from the local football data files.";
   out.innerHTML=matches.map(match=>{
     const state=({pre:"Upcoming",in:"Live",post:"Finished"})[match.status]||match.status;
     const meta=[rivalryLeagueLabel(match.league),match.time,state,match.score?"Fixture result "+match.score:""].filter(Boolean).join(" · ");
@@ -893,21 +896,19 @@ function renderRivalryDay(){
 }
 async function loadRivalryDay(){
   const status=$("rvday-status"),out=$("rvday-out");
-  status.textContent="Loading fixtures.json for "+keys().d+"…";
+  status.textContent="Loading local football fixtures for "+keys().d+"…";
   try{
-    const response=await fetch("fixtures.json",{cache:"no-store"});
-    if(!response.ok)throw new Error("HTTP "+response.status);
-    const data=await response.json();
-    if(!data||!Array.isArray(data.matches))throw new Error("fixtures.json does not contain a matches list.");
-    RIV_FIXTURES=data.matches;
+    const sources=await loadLocalFixtureSources();
+    RIV_FIXTURES=sources.matches;
     RIV_FIXTURES_LOADED=true;
     renderRivalryDay();
+    if(sources.openLigaError)status.textContent+=" OpenLigaDB data could not be loaded: "+sources.openLigaError;
   }catch(error){
     if(RIV_FIXTURES_LOADED){
       renderRivalryDay();
-      status.textContent="Could not refresh fixtures.json ("+(error.message||"read failed")+"). Showing previously loaded local fixtures.";
+      status.textContent="Could not refresh local football fixtures ("+(error.message||"read failed")+"). Showing previously loaded local fixtures.";
     }else{
-      status.textContent="Could not load fixtures.json: "+(error.message||"read failed");
+      status.textContent="Could not load local football fixtures: "+(error.message||"read failed");
       out.innerHTML='<p class="note">Automatic Rivalry is unavailable. You can still use the manual Rivalry controls below.</p>';
     }
   }
@@ -1030,13 +1031,29 @@ async function loadHist(){const r=await fetch("history.json",{cache:"no-store"})
 async function loadFix2(){
   const st=$("ldfs");st.textContent="Loading…";
   try{
-    const r=await fetch("fixtures.json",{cache:"no-store"});if(!r.ok)throw new Error(r.status);
-    const j=await r.json(),d=keys().d,lg=$("lg").value,all=j.matches||[];
+    const sources=await loadLocalFixtureSources(),d=keys().d,lg=$("lg").value,all=sources.matches;
     const m=all.filter(x=>x.date===d&&x.st!=="off"&&!US.includes(x.lg)&&(lg==="all"||x.lg===lg)).sort((x,y)=>x.t.localeCompare(y.t));
-    if(!m.length){st.textContent="No match found for "+d+(lg==="all"?"":" in this league")+". The file holds "+all.length+" matches, updated "+(j.updated||"").slice(0,16).replace("T"," ")+" UTC.";return}
+    if(!m.length){st.textContent="No match found for "+d+(lg==="all"?"":" in this league")+". The local files hold "+all.length+" matches."+(sources.openLigaError?" OpenLigaDB data could not be loaded: "+sources.openLigaError:"");return}
     $("fin").value=m.map(x=>x.h+" v "+x.a).join("\n");
-    st.innerHTML=m.length+" matches loaded (Paris time). Tap “Read matches”.<br>"+m.map(x=>esc(x.t+" "+x.h+" v "+x.a+(x.st==="post"?" · "+x.hs+"–"+x.as:x.st==="in"?" · live":""))).join("<br>");
+    st.innerHTML=m.length+" matches loaded (Paris time). Tap “Read matches”."+(sources.openLigaError?" OpenLigaDB data could not be loaded: "+esc(sources.openLigaError):"")+"<br>"+m.map(x=>esc(x.t+" "+x.h+" v "+x.a+(x.st==="post"?" · "+x.hs+"–"+x.as:x.st==="in"?" · live":""))).join("<br>");
   }catch(e){st.textContent="Could not load fixtures.json. This works on your GitHub site, where the file sits next to this page."}
+}
+async function loadLocalFixtureSources(){
+  const read=async file=>{
+    const response=await fetch(file,{cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    return response.json();
+  };
+  const [espn,openLigaResult]=await Promise.all([
+    read("fixtures.json"),
+    read("openligadb.json").then(data=>({data,error:null}),error=>({data:null,error}))
+  ]);
+  if(!espn||!Array.isArray(espn.matches))throw new Error("fixtures.json does not contain a matches list.");
+  if(openLigaResult.data&&!Array.isArray(openLigaResult.data.matches))openLigaResult.data=null;
+  return {
+    matches:OpenLigaDB.mergeMatches(espn.matches,openLigaResult.data&&openLigaResult.data.matches),
+    openLigaError:openLigaResult.error?openLigaResult.error.message:openLigaResult.data?null:"openligadb.json does not contain a matches list."
+  };
 }
 async function loadSp(){
   const st=$("spst"),sp=SPORTS[+$("spsel").value][0],lgc=SPLG[sp];
@@ -1051,7 +1068,7 @@ async function checkResults(){
   const st=$("ckst");st.textContent="Checking…";
   try{
     let fx=[],hi=[];
-    try{fx=(await (await fetch("fixtures.json",{cache:"no-store"})).json()).matches||[]}catch(e){}
+    try{fx=(await loadLocalFixtureSources()).matches}catch(e){}
     try{hi=await loadHist()}catch(e){}
     const pool=fx.filter(m=>m.st==="post"&&m.res).map(m=>({d:m.date,h:m.h,a:m.a,res:m.res})).concat(hi.map(r=>({d:r[0],h:r[2],a:r[3],res:r[4]>r[5]?"H":r[4]<r[5]?"A":"D"})));
     let n=0;
@@ -1367,12 +1384,11 @@ showKeys();
       try{const response=await fetch(file,{cache:"no-store"});if(!response.ok)throw new Error(response.status);return await response.json()}
       catch(error){failures.push(file);return null}
     }
-    const [fixtures,history,races]=await Promise.all([read("fixtures.json"),read("history.json"),read("races.json")]);
-    if(fixtures){
-      (fixtures.matches||[]).forEach(match=>{
+    const [fixtures,openLiga,history,races]=await Promise.all([read("fixtures.json"),read("openligadb.json"),read("history.json"),read("races.json")]);
+    const fixturesCombined=OpenLigaDB.mergeMatches(fixtures&&fixtures.matches||[],openLiga&&openLiga.matches||[]);
+    fixturesCombined.forEach(match=>{
         ["h","a"].forEach(side=>{if(match[side])result.push({name:String(match[side]),team:String(match.lg||"Sports"),sport:String(match.lg||"Sports"),eventDate:String(match.date||"").slice(0,10),kind:"schedule",url:""})});
-      });
-    }
+    });
     if(history){
       (history.m||[]).forEach(row=>{
         if(!Array.isArray(row))return;
@@ -1569,7 +1585,7 @@ showKeys();
   }
   async function loadFootballData(){
     const status=$("fa-status");
-    status.textContent="Loading local fixtures.json and history.json…";
+    status.textContent="Loading local football fixtures and history…";
     const read=async file=>{
       try{
         const response=await fetch(file,{cache:"no-store"});
@@ -1577,18 +1593,22 @@ showKeys();
         return {data:await response.json(),error:null};
       }catch(error){return {data:null,error};}
     };
-    const [fixtureResult,historyResult]=await Promise.all([read("fixtures.json"),read("history.json")]);
-    if(!fixtureResult.data&&!historyResult.data){
+    const [fixtureResult,openLigaResult,historyResult]=await Promise.all([read("fixtures.json"),read("openligadb.json"),read("history.json")]);
+    if(!fixtureResult.data&&!openLigaResult.data&&!historyResult.data){
       footballDataLoaded=false;
-      status.textContent="Could not load fixtures.json or history.json. Local files work on the GitHub Pages site; no external service was contacted.";
+      status.textContent="Could not load local football fixture/history files. These files work on the GitHub Pages site; no external service was contacted.";
       return;
     }
     const matches=[];
-    if(fixtureResult.data&&Array.isArray(fixtureResult.data.matches)){
-      fixtureResult.data.matches.forEach(item=>{
+    const allFixtures=OpenLigaDB.mergeMatches(
+      fixtureResult.data&&Array.isArray(fixtureResult.data.matches)?fixtureResult.data.matches:[],
+      openLigaResult.data&&Array.isArray(openLigaResult.data.matches)?openLigaResult.data.matches:[]
+    );
+    if(allFixtures.length){
+      allFixtures.forEach(item=>{
         if(!item||typeof item.date!=="string"||!validDate(item.date)||typeof item.h!=="string"||typeof item.a!=="string")return;
         matches.push({date:item.date,league:String(item.lg||"unknown"),home:item.h,away:item.a,
-          score:Number.isFinite(item.hs)&&Number.isFinite(item.as)?item.hs+"–"+item.as:"",source:"fixtures.json"});
+          score:Number.isFinite(item.hs)&&Number.isFinite(item.as)?item.hs+"–"+item.as:"",source:String(item.id||"fixture")});
       });
     }
     if(historyResult.data&&Array.isArray(historyResult.data.m)){
@@ -1610,8 +1630,8 @@ showKeys();
     $("fa-league").value=leagues.includes(league)?league:"all";
     footballDataLoaded=true;
     renderFootballMatches();
-    const failures=[fixtureResult.error&&"fixtures.json",historyResult.error&&"history.json"].filter(Boolean);
-    status.textContent=footballMatches.length+" local matches loaded from "+[fixtureResult.data&&"fixtures.json",historyResult.data&&"history.json"].filter(Boolean).join(" and ")+
+    const failures=[fixtureResult.error&&"fixtures.json",openLigaResult.error&&"openligadb.json",historyResult.error&&"history.json"].filter(Boolean);
+    status.textContent=footballMatches.length+" local matches loaded from "+[fixtureResult.data&&"fixtures.json",openLigaResult.data&&"openligadb.json",historyResult.data&&"history.json"].filter(Boolean).join(", ")+
       (failures.length?". Could not load "+failures.join(" and ")+".":"")+
       ". Player names, lineups, shirt numbers, and player statistics are not included in these files.";
   }
@@ -1637,7 +1657,7 @@ showKeys();
   }
   async function loadToolsMatches(){
     const status=$("tools-match-status");
-    status.textContent="Loading fixtures.json and history.json from this site…";
+    status.textContent="Loading local football fixtures and history from this site…";
     await loadFootballData();
     if(!footballDataLoaded){
       status.textContent="Could not load local fixtures/history. Enter a match manually; no external API was contacted.";

@@ -39,6 +39,8 @@ test("static and dynamic app text translate both ways", () => {
   assert.equal(i18n.translateText("Tennis", "fr"), "Tennis");
   assert.equal(i18n.translateText("American football", "fr"), "Football américain");
   assert.equal(i18n.translateText("Ice hockey", "fr"), "Hockey sur glace");
+  assert.equal(i18n.translateText("Match data:", "fr"), "Données des matchs :");
+  assert.equal(i18n.translateText("licensed under", "fr"), "sous licence");
   assert.equal(i18n.translateText("Other sport", "fr"), "Autre sport");
   assert.equal(i18n.translateText("Odds trends", "fr"), "Tendances des cotes");
   assert.equal(
