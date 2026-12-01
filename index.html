@@ -987,7 +987,7 @@ async function loadRaces(){
   }catch(e){st.textContent="Could not load races.json. This works on your GitHub site, where the file sits next to this page."}
 }
 function pickRace(){const x=RACES[+$("rcsel").value];if(x)$("hin").value=x.runners.map(r=>r.n+" "+r.name).join("\n")}
-const LGS=[["all","All leagues"],["ligue1","Ligue 1"],["pl","Premier League"],["seriea","Serie A"],["bundesliga","Bundesliga"],["laliga","La Liga"],["ligue2","Ligue 2"],["bundesliga2","Bundesliga 2"],["championship","Championship"],["laliga2","La Liga 2"],["superlig","Süper Lig"],["ucl","Champions League"]];
+const LGS=[["all","All leagues"],["ligue1","Ligue 1"],["coupe_de_france","Coupe de France"],["pl","Premier League"],["fa_cup","FA Cup"],["seriea","Serie A"],["coppa_italia","Coppa Italia"],["bundesliga","Bundesliga"],["dfb_pokal","DFB-Pokal"],["laliga","La Liga"],["copa_del_rey","Copa del Rey"],["ligue2","Ligue 2"],["bundesliga2","Bundesliga 2"],["championship","Championship"],["laliga2","La Liga 2"],["superlig","Süper Lig"],["ucl","Champions League"],["uel","Europa League"],["uecl","Conference League"]];
 const US=["nba","nhl","mlb"],SPLG={"Basketball":"nba","Ice hockey":"nhl","Baseball":"mlb"};
 const nrm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const same=(x,y)=>{x=nrm(x);y=nrm(y);return !!x&&!!y&&(x===y||x.includes(y)||y.includes(x))};
@@ -1496,8 +1496,13 @@ showKeys();
     footballRoster=next;renderFootballRoster();$("fa-out").innerHTML="";$("fa-status").textContent="Football player removed from this device.";
   });
   let footballMatches=[],visibleFootballMatches=[],footballDataLoaded=false,toolsVisibleMatches=[],toolsManualEntry=false;
-  const footballLeagueNames={pl:"Premier League",seriea:"Serie A",bundesliga:"Bundesliga",laliga:"La Liga",ligue1:"Ligue 1",ligue2:"Ligue 2",bundesliga2:"Bundesliga 2",championship:"Championship",laliga2:"La Liga 2",superlig:"Süper Lig",ucl:"Champions League"};
+  const footballLeagueNames=Object.fromEntries(LGS.filter(([code])=>code!=="all").map(([code,name])=>[code,name]));
   const leagueLabel=code=>footballLeagueNames[String(code||"").toLowerCase()]||String(code||"Unknown league");
+  const knownLeagueCodes=LGS.map(([code])=>code).filter(code=>code!=="all");
+  function availableFootballLeagueCodes(){
+    const additional=[...new Set(footballMatches.map(match=>match.league))].filter(code=>!knownLeagueCodes.includes(code)).sort();
+    return [...knownLeagueCodes,...additional];
+  }
   function matchTextTeams(value){
     const parts=String(value||"").trim().split(/\s+(?:vs?\.?|-|–|—)\s+/i);
     return parts.length===2&&parts.every(part=>part.trim())?parts.map(part=>part.trim()):null;
@@ -1565,7 +1570,7 @@ showKeys();
     });
     footballMatches=[...unique.values()].sort((first,second)=>first.date.localeCompare(second.date)||first.league.localeCompare(second.league)||first.home.localeCompare(second.home));
     const league=$("fa-league").value||"all";
-    const leagues=[...new Set(footballMatches.map(match=>match.league))].sort();
+    const leagues=availableFootballLeagueCodes();
     $("fa-league").innerHTML='<option value="all">All leagues</option>'+leagues.map(code=>'<option value="'+escapeHtml(code)+'">'+escapeHtml(leagueLabel(code))+'</option>').join("");
     $("fa-league").value=leagues.includes(league)?league:"all";
     footballDataLoaded=true;
@@ -1590,7 +1595,7 @@ showKeys();
   }
   function renderToolsLeagues(){
     const select=$("tools-match-league"),previous=select.value||"all";
-    const leagues=[...new Set(footballMatches.map(match=>match.league))].sort();
+    const leagues=availableFootballLeagueCodes();
     select.innerHTML='<option value="all">All competitions</option>'+leagues.map(league=>'<option value="'+escapeHtml(league)+'">'+escapeHtml(leagueLabel(league))+'</option>').join("");
     select.value=leagues.includes(previous)?previous:"all";
     renderToolsMatchOptions(true);
