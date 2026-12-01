@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Gematria et lettres</title>
+  <desc id="description">Composition abstraite de lettres, de signes et de chiffres romains dans une grille de manuscrit contemporaine.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#121a2d"/><stop offset="1" stop-color="#0b1019"/></linearGradient>
+    <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f2e3c4"/><stop offset="1" stop-color="#9d7950"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#554778" stop-opacity=".35"/><stop offset="1" stop-color="#101525" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="832" cy="329" r="303" fill="url(#glow)"/>
+  <rect x="625" y="135" width="405" height="376" rx="8" fill="#101726" stroke="#bfa673" stroke-opacity=".58"/>
+  <path d="M676 213h302M676 290h302M676 367h302M676 444h302M777 157v335M877 157v335" stroke="#ad9a79" stroke-opacity=".22"/>
+  <path d="M625 213h405M625 290h405M625 367h405M625 444h405" stroke="#89769e" stroke-opacity=".18"/>
+  <text x="726" y="261" text-anchor="middle" fill="#e7d4b0" font-family="Georgia,serif" font-size="46">A</text>
+  <text x="826" y="261" text-anchor="middle" fill="#e7d4b0" font-family="Georgia,serif" font-size="46">B</text>
+  <text x="926" y="261" text-anchor="middle" fill="#e7d4b0" font-family="Georgia,serif" font-size="46">C</text>
+  <text x="726" y="337" text-anchor="middle" fill="#9e8ab6" font-family="Georgia,serif" font-size="39">א</text>
+  <text x="826" y="337" text-anchor="middle" fill="#c9aa75" font-family="Georgia,serif" font-size="39">ב</text>
+  <text x="926" y="337" text-anchor="middle" fill="#9e8ab6" font-family="Georgia,serif" font-size="39">ג</text>
+  <text x="726" y="414" text-anchor="middle" fill="#dcc39a" font-family="Georgia,serif" font-size="37">I</text>
+  <text x="826" y="414" text-anchor="middle" fill="#eee2cc" font-family="Georgia,serif" font-size="37">V</text>
+  <text x="926" y="414" text-anchor="middle" fill="#c4a878" font-family="Georgia,serif" font-size="37">X</text>
+  <text x="827" y="478" text-anchor="middle" fill="#d9c8ac" font-family="Georgia,serif" font-size="20" letter-spacing="6">LETTER  →  VALUE</text>
+  <path d="M78 155h48" stroke="url(#gold)" stroke-width="2"/>
+  <text x="78" y="229" fill="#f0e5d1" font-family="Georgia,serif" font-size="48">Letters &amp;</text>
+  <text x="78" y="284" fill="#f0e5d1" font-family="Georgia,serif" font-size="48">their values</text>
+  <path d="M78 318h379" stroke="#af986c"/>
+  <text x="78" y="364" fill="#c7c0b5" font-family="Arial,sans-serif" font-size="18">A comparative reading of names</text>
+  <text x="78" y="395" fill="#c7c0b5" font-family="Arial,sans-serif" font-size="18">through letter-number systems</text>
+  <text x="78" y="426" fill="#c7c0b5" font-family="Arial,sans-serif" font-size="18">and their written traditions.</text>
+  <text x="78" y="539" fill="#a496b4" font-family="Arial,sans-serif" font-size="12" letter-spacing="4">METHOD  ·  CONTEXT  ·  CURIOSITY</text>
+  <text x="78" y="623" fill="#8e98a8" font-family="Arial,sans-serif" font-size="13" letter-spacing="4">YAHYA NUMBER READER   /   FIELD NOTES  02</text>
+</svg>

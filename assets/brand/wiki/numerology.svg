@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Étude des nombres</title>
+  <desc id="description">Illustration éditoriale d’un nombre et de ses cycles orbitaux, sur fond bleu nuit.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#151d31"/><stop offset="1" stop-color="#090d17"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#645479" stop-opacity=".48"/><stop offset="1" stop-color="#141827" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold"><stop stop-color="#f0dfbc"/><stop offset="1" stop-color="#a27e4d"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="868" cy="331" r="288" fill="url(#halo)"/>
+  <circle cx="868" cy="331" r="205" fill="none" stroke="#d1b987" stroke-opacity=".7"/>
+  <circle cx="868" cy="331" r="178" fill="none" stroke="#817298" stroke-opacity=".68"/>
+  <ellipse cx="868" cy="331" rx="74" ry="196" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <ellipse cx="868" cy="331" rx="195" ry="69" transform="rotate(-35 868 331)" fill="none" stroke="#c6a774" stroke-opacity=".76"/>
+  <path d="m868 127 177 102v204L868 535 691 433V229Z" fill="none" stroke="#ac9cba" stroke-opacity=".58"/>
+  <text x="868" y="368" text-anchor="middle" fill="#f1e8d9" font-family="Georgia,serif" font-size="96">VII</text>
+  <circle cx="868" cy="128" r="6" fill="#f1e1c2"/>
+  <g fill="#e6d9bf" opacity=".65"><circle cx="1052" cy="189" r="3"/><circle cx="669" cy="443" r="2"/><circle cx="1063" cy="460" r="2"/></g>
+  <path d="M84 153h48" stroke="#cfb273" stroke-width="2"/>
+  <text x="84" y="226" fill="#f0e5d1" font-family="Georgia,serif" font-size="45">Patterns in</text>
+  <text x="84" y="280" fill="#f0e5d1" font-family="Georgia,serif" font-size="45">the numbers</text>
+  <path d="M84 312h385" stroke="#af986c"/>
+  <text x="84" y="356" fill="#c7c0b5" font-family="Arial,sans-serif" font-size="18">Cycles, dates and numerical</text>
+  <text x="84" y="386" fill="#c7c0b5" font-family="Arial,sans-serif" font-size="18">correspondences, explored as</text>
+  <text x="84" y="416" fill="#c7c0b5" font-family="Arial,sans-serif" font-size="18">a reflective system of study.</text>
+  <text x="84" y="530" fill="#a496b4" font-family="Arial,sans-serif" font-size="12" letter-spacing="4">OBSERVATION  ·  NOT PREDICTION</text>
+  <text x="86" y="623" fill="#8e98a8" font-family="Arial,sans-serif" font-size="13" letter-spacing="4">YAHYA NUMBER READER   /   FIELD NOTES  01</text>
+</svg>
