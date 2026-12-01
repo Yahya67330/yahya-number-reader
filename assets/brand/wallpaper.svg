@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
+  <title id="title">Yahya Number Reader — fond d’écran</title>
+  <desc id="description">Fond cosmique bleu nuit avec illustration orbitale géométrique, signature champagne et violet discret.</desc>
+  <defs>
+    <radialGradient id="background" cx="70%" cy="47%" r="80%">
+      <stop stop-color="#1b2036"/><stop offset=".47" stop-color="#0d1323"/><stop offset="1" stop-color="#070b13"/>
+    </radialGradient>
+    <radialGradient id="orb">
+      <stop stop-color="#a290b6" stop-opacity=".28"/><stop offset=".7" stop-color="#544974" stop-opacity=".11"/><stop offset="1" stop-color="#111827" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#8d7048"/><stop offset=".5" stop-color="#f1dfb9"/><stop offset="1" stop-color="#a98550"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#background)"/>
+  <g fill="#e8dfd1" opacity=".6">
+    <circle cx="143" cy="167" r="2"/><circle cx="434" cy="828" r="2"/><circle cx="779" cy="223" r="1.5"/>
+    <circle cx="1062" cy="911" r="2"/><circle cx="1495" cy="143" r="2"/><circle cx="1758" cy="774" r="2"/>
+    <circle cx="1831" cy="392" r="1.5"/><circle cx="1274" cy="541" r="1.2"/><circle cx="608" cy="423" r="1"/>
+  </g>
+  <circle cx="1346" cy="519" r="452" fill="url(#orb)"/>
+  <g transform="translate(90 0)">
+    <circle cx="1346" cy="519" r="365" fill="none" stroke="#d4bd94" stroke-opacity=".38" stroke-width="2"/>
+    <circle cx="1346" cy="519" r="330" fill="none" stroke="#9a87af" stroke-opacity=".38"/>
+    <ellipse cx="1346" cy="519" rx="162" ry="328" fill="none" stroke="url(#gold)" stroke-width="2"/>
+    <ellipse cx="1346" cy="519" rx="328" ry="121" transform="rotate(-31 1346 519)" fill="none" stroke="#d4b989" stroke-opacity=".66" stroke-width="2"/>
+    <path d="m1346 188 286 165v332l-286 165-287-165V353Z" fill="none" stroke="#afa0c0" stroke-opacity=".44" stroke-width="2"/>
+    <path d="M1346 188v662M1059 353l574 332M1632 353l-573 332" stroke="#b5a3c2" stroke-opacity=".15"/>
+    <circle cx="1346" cy="188" r="8" fill="#ead9b9"/>
+    <circle cx="1632" cy="354" r="6" fill="#cfb273"/>
+  </g>
+  <text x="175" y="444" fill="#f2e9d8" font-family="Georgia, 'Times New Roman', serif" font-size="64" letter-spacing="4">YAHYA NUMBER READER</text>
+  <path d="M177 483h617" stroke="url(#gold)" stroke-width="2"/>
+  <text x="178" y="539" fill="#d5c7af" font-family="Arial, sans-serif" font-size="27" letter-spacing="1">Numérologie  ·  Gematria  ·  Analyse sportive</text>
+  <text x="178" y="614" fill="#aa9db9" font-family="Arial, sans-serif" font-size="16" letter-spacing="5">UNE ÉTUDE DES NOMBRES ET DE LEURS MOTIFS</text>
+  <text x="178" y="907" fill="#8f99a9" font-family="Georgia, 'Times New Roman', serif" font-size="17" letter-spacing="4">CURIOSITY WITHOUT CERTAINTY</text>
+</svg>

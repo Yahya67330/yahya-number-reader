@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="title description">
+  <title id="title">Yahya Number Reader — logo</title>
+  <desc id="description">Emblème géométrique champagne et indigo sur fond bleu nuit, avec le monogramme YNR.</desc>
+  <defs>
+    <radialGradient id="background">
+      <stop stop-color="#172039"/>
+      <stop offset="1" stop-color="#080c16"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#f2e4c4"/>
+      <stop offset=".48" stop-color="#c5a36d"/>
+      <stop offset="1" stop-color="#826342"/>
+    </linearGradient>
+    <radialGradient id="planet">
+      <stop stop-color="#856eb0" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#242b4a" stop-opacity=".02"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#background)"/>
+  <g fill="#e8dcc5" opacity=".58">
+    <circle cx="182" cy="219" r="2"/><circle cx="804" cy="197" r="3"/><circle cx="757" cy="775" r="2"/>
+    <circle cx="215" cy="748" r="2"/><circle cx="328" cy="155" r="1.5"/><circle cx="850" cy="480" r="1.5"/>
+  </g>
+  <circle cx="500" cy="470" r="329" fill="none" stroke="#a88a5e" stroke-opacity=".22"/>
+  <circle cx="500" cy="470" r="295" fill="none" stroke="#e4d3b1" stroke-opacity=".72" stroke-width="2"/>
+  <circle cx="500" cy="470" r="270" fill="url(#planet)" stroke="#756593" stroke-opacity=".52"/>
+  <ellipse cx="500" cy="470" rx="160" ry="282" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <ellipse cx="500" cy="470" rx="282" ry="111" transform="rotate(-32 500 470)" fill="none" stroke="#c6a875" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M500 193 740 331v278L500 747 260 609V331Z" fill="none" stroke="#cfb580" stroke-opacity=".55" stroke-width="1.5"/>
+  <path d="M500 193v554M260 331l480 278M740 331 260 609" stroke="#9d8bb7" stroke-opacity=".24"/>
+  <circle cx="500" cy="188" r="7" fill="#eee0c2"/>
+  <circle cx="737" cy="333" r="5" fill="#b79b71"/>
+  <circle cx="268" cy="607" r="5" fill="#b79b71"/>
+  <text x="500" y="489" fill="#f3ead8" font-family="Georgia, 'Times New Roman', serif" font-size="118" letter-spacing="9" text-anchor="middle">YNR</text>
+  <path d="M391 531h218" stroke="#cfb273" stroke-width="1.5"/>
+  <text x="500" y="573" fill="#caba9c" font-family="Arial, sans-serif" font-size="19" letter-spacing="7" text-anchor="middle">NUMBER  ·  PATTERN  ·  STUDY</text>
+  <text x="500" y="862" fill="#ddceb1" font-family="Georgia, 'Times New Roman', serif" font-size="25" letter-spacing="8" text-anchor="middle">YAHYA NUMBER READER</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Rivalités et comparaison</title>
+  <desc id="description">Deux écus abstraits opposés par des lignes de comparaison lumineuses, sans référence à des équipes réelles.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#141a2d"/><stop offset="1" stop-color="#0b1019"/></linearGradient>
+    <radialGradient id="violet"><stop stop-color="#625079" stop-opacity=".32"/><stop offset="1" stop-color="#111827" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold"><stop stop-color="#f0e0bd"/><stop offset="1" stop-color="#a38051"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="843" cy="330" r="298" fill="url(#violet)"/>
+  <g fill="#111a28" stroke-width="2">
+    <path d="m682 181 94 29v103c0 64-35 106-94 141-58-35-93-77-93-141V210Z" stroke="#d4bd93"/>
+    <path d="m954 181 94 29v103c0 64-35 106-94 141-58-35-93-77-93-141V210Z" stroke="#9180ab"/>
+  </g>
+  <path d="M589 260h-13v40h13m459-40h13v40h-13" fill="none" stroke="#a79370" stroke-width="2"/>
+  <circle cx="682" cy="281" r="28" fill="none" stroke="#cbb486"/>
+  <path d="M672 281h20M682 271v20" stroke="#ddcda9"/>
+  <circle cx="954" cy="281" r="28" fill="none" stroke="#9b88b1"/>
+  <path d="M944 281h20" stroke="#c1aec9"/>
+  <path d="M724 281h188" stroke="url(#gold)" stroke-width="2"/>
+  <circle cx="818" cy="281" r="5" fill="#e9dcc2"/>
+  <text x="682" y="391" text-anchor="middle" fill="#dfd0b1" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">SIDE A</text>
+  <text x="954" y="391" text-anchor="middle" fill="#b3a5be" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">SIDE B</text>
+  <text x="818" y="469" text-anchor="middle" fill="#c7ba9f" font-family="Georgia,serif" font-size="20" letter-spacing="4">COMPARE  ·  OBSERVE</text>
+  <path d="M78 155h48" stroke="url(#gold)" stroke-width="2"/>
+  <text x="78" y="229" fill="#f0e5d1" font-family="Georgia,serif" font-size="46">Rivalry &amp;</text>
+  <text x="78" y="284" fill="#f0e5d1" font-family="Georgia,serif" font-size="46">comparison</text>
+  <path d="M78 318h388" stroke="#af986c"/>
+  <text x="78" y="364" fill="#c7c0b5" font-family="Arial,sans-serif" font-size="18">A structured look at two teams,</text>
+  <text x="78" y="395" fill="#c7c0b5" font-family="Arial,sans-serif" font-size="18">their names and a shared date;</text>
+  <text x="78" y="426" fill="#c7c0b5" font-family="Arial,sans-serif" font-size="18">history is never assumed.</text>
+  <text x="78" y="539" fill="#a496b4" font-family="Arial,sans-serif" font-size="12" letter-spacing="4">TWO SIDES  ·  ONE CLEAR METHOD</text>
+  <text x="78" y="623" fill="#8e98a8" font-family="Arial,sans-serif" font-size="13" letter-spacing="4">YAHYA NUMBER READER   /   FIELD NOTES  04</text>
+</svg>

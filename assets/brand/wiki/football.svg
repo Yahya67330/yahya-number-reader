@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Football et motifs de match</title>
+  <desc id="description">Terrain de football stylisé, géométrie tactique et données comparatives dans une identité bleu nuit.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#121b2c"/><stop offset="1" stop-color="#0a1018"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#416c68" stop-opacity=".24"/><stop offset="1" stop-color="#101725" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold"><stop stop-color="#f0e1bd"/><stop offset="1" stop-color="#a07c4d"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="841" cy="330" r="296" fill="url(#glow)"/>
+  <rect x="630" y="159" width="410" height="326" rx="5" fill="#101c27" stroke="#a99062" stroke-opacity=".74"/>
+  <path d="M835 159v326M630 229h76v185h-76M1040 229h-76v185h76" fill="none" stroke="#bdc4b4" stroke-opacity=".46"/>
+  <circle cx="835" cy="322" r="66" fill="none" stroke="#bdc4b4" stroke-opacity=".45"/>
+  <circle cx="835" cy="322" r="4" fill="#e3d3b4"/>
+  <path d="M703 272 758 284l77 38 92-54 76 48M695 374l62-34 78-18 83 63 63-35" fill="none" stroke="#c9aa73" stroke-width="2" stroke-opacity=".88"/>
+  <g><circle cx="703" cy="272" r="7" fill="#d8c49f"/><circle cx="758" cy="284" r="6" fill="#819c90"/><circle cx="930" cy="268" r="7" fill="#7e8faf"/><circle cx="1003" cy="316" r="6" fill="#d8c49f"/><circle cx="757" cy="340" r="6" fill="#829a90"/><circle cx="918" cy="385" r="7" fill="#8a78a4"/></g>
+  <g fill="#5b7f70"><rect x="665" y="507" width="66" height="6" rx="3"/><rect x="744" y="490" width="66" height="23" rx="3"/><rect x="823" y="469" width="66" height="44" rx="3"/><rect x="902" y="445" width="66" height="68" rx="3"/><rect x="981" y="420" width="44" height="93" rx="3"/></g>
+  <path d="M78 155h48" stroke="url(#gold)" stroke-width="2"/>
+  <text x="78" y="229" fill="#f0e5d1" font-family="Georgia,serif" font-size="46">Football &amp;</text>
+  <text x="78" y="284" fill="#f0e5d1" font-family="Georgia,serif" font-size="46">match patterns</text>
+  <path d="M78 318h395" stroke="#af986c"/>
+  <text x="78" y="364" fill="#c7c0b5" font-family="Arial,sans-serif" font-size="18">Teams, dates and match context,</text>
+  <text x="78" y="395" fill="#c7c0b5" font-family="Arial,sans-serif" font-size="18">read alongside visible numerical</text>
+  <text x="78" y="426" fill="#c7c0b5" font-family="Arial,sans-serif" font-size="18">signals — never as a forecast.</text>
+  <text x="78" y="539" fill="#b1b898" font-family="Arial,sans-serif" font-size="12" letter-spacing="4">SPORT  ·  CONTEXT  ·  COMPARISON</text>
+  <text x="78" y="623" fill="#8e98a8" font-family="Arial,sans-serif" font-size="13" letter-spacing="4">YAHYA NUMBER READER   /   FIELD NOTES  03</text>
+</svg>

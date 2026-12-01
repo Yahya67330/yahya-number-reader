@@ -3,22 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YAHYA Number reader</title>
+<title>Yahya Number Reader — Numerology &amp; Sports Analysis</title>
+<meta name="theme-color" content="#090d17">
+<link rel="icon" type="image/svg+xml" href="assets/brand/logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <style>
 :root{
-  --bg:#0b1220;
-  --bg-2:#111a2e;
-  --surface:#151f33;
-  --surface-2:#1b2740;
-  --ink:#eef2fa;
-  --muted:#9aa7bf;
-  --line:#2b3a58;
-  --accent:#f2b544;
-  --accent-2:#ffb84d;
-  --on-accent:#101a2c;
-  --good:#5fd29a;
-  --bad:#ff8a7f;
+  --bg:#090d17;
+  --bg-2:#121728;
+  --surface:#141b2a;
+  --surface-2:#1a2335;
+  --ink:#f1e8d8;
+  --muted:#b7ae9e;
+  --line:#343347;
+  --accent:#cfb273;
+  --accent-2:#ead9b9;
+  --on-accent:#171825;
+  --good:#75b699;
+  --bad:#e18a82;
   --radius:16px;
   --shadow:0 18px 45px rgba(0,0,0,.35);
   color-scheme:dark;
@@ -31,39 +33,44 @@ body{
   color:var(--ink);
   font:16px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
   background:
-    radial-gradient(900px 500px at 10% -10%, rgba(242,181,68,.16), transparent 60%),
-    radial-gradient(800px 500px at 95% 0%, rgba(99,102,241,.18), transparent 55%),
+    radial-gradient(900px 500px at 10% -10%, rgba(199,164,105,.10), transparent 60%),
+    radial-gradient(800px 500px at 95% 0%, rgba(81,96,156,.16), transparent 55%),
     linear-gradient(180deg,var(--bg),var(--bg-2));
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
-main{max-width:720px;margin:0 auto;padding:28px 18px 56px}
+main{width:100%;max-width:720px;margin:0 auto;padding:28px 18px 56px}
 .hero{
-  position:relative;display:flex;align-items:center;gap:18px;margin-bottom:22px;padding:20px;
-  border-radius:22px;
-  background:linear-gradient(135deg,rgba(242,181,68,.14),rgba(99,102,241,.10));
-  border:1px solid rgba(242,181,68,.25);
+  display:grid;grid-template-columns:64px minmax(0,1fr) auto;
+  grid-template-areas:"mark copy languages";align-items:center;gap:18px;margin-bottom:22px;padding:20px;
+  border:1px solid rgba(207,178,115,.38);border-radius:20px;
+  background:linear-gradient(90deg,#090d17 0%,#090d17 54%,rgba(9,13,23,.92) 68%,rgba(9,13,23,.50) 100%),url("assets/brand/banner.png") center right/cover no-repeat;
   box-shadow:var(--shadow);
 }
+.brand-emblem{grid-area:mark;position:relative;width:60px;height:60px}
+.brand-mark{display:block;width:60px;height:60px;border:1px solid rgba(207,178,115,.58);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.32)}
 .root{
-  min-width:78px;padding:10px;font-size:64px;line-height:.95;font-weight:800;
-  color:var(--accent);text-align:center;border-radius:18px;
-  background:rgba(242,181,68,.10);border:1px solid rgba(242,181,68,.28);
-  text-shadow:0 0 24px rgba(242,181,68,.35);
+  position:absolute;right:-7px;bottom:-6px;min-width:24px;padding:3px 6px;
+  color:var(--on-accent);font-size:14px;line-height:1;font-weight:800;text-align:center;border:2px solid #111622;border-radius:99px;
+  background:linear-gradient(135deg,var(--accent-2),var(--accent));box-shadow:0 2px 9px rgba(207,178,115,.28);
 }
-.hero h1{margin:0 0 6px;font-size:clamp(22px,5vw,30px);font-weight:800;letter-spacing:-.5px}
-.hero p{margin:0;color:var(--muted);font-size:14px}
-.language-switch{position:absolute;top:12px;right:12px;display:flex;gap:6px}
+.hero-copy{grid-area:copy;min-width:0}
+.hero h1{margin:0 0 4px;color:#f2e9d8;font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;font-size:clamp(22px,3.8vw,32px);font-weight:500;letter-spacing:.7px;line-height:1.16}
+.hero p{margin:0;color:#d0c6b3;font-size:13px}
+.hero .brand-tagline{margin-top:7px;color:#c7ae83;font-size:10px;letter-spacing:1.35px;text-transform:uppercase}
+.language-switch{grid-area:languages;align-self:start;display:flex;gap:6px}
 .language-button{min-width:42px;padding:7px 9px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;cursor:pointer}
-.language-button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px rgba(242,181,68,.18)}
+.language-button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px rgba(207,178,115,.18)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+h2,h3,h4{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;font-weight:500;letter-spacing:.15px}
+.section-art{display:block;width:100%;max-width:100%;height:88px;margin:6px 0 16px;object-fit:cover;object-position:center 70%;border:1px solid rgba(207,178,115,.28);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.22);-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 55%,#000 72%);mask-image:linear-gradient(90deg,transparent 0%,transparent 55%,#000 72%)}
 label{display:block;margin:16px 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
 input,select,textarea{
   width:100%;padding:13px 14px;background:var(--surface);border:1px solid var(--line);
   border-radius:12px;outline:none;transition:border-color .2s, box-shadow .2s, background .2s;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(242,181,68,.16)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(207,178,115,.16)}
 textarea{min-height:140px;resize:vertical;line-height:1.5}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 nav{
@@ -78,7 +85,7 @@ nav button{
 nav button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 nav button[aria-selected="true"]{
   color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));
-  box-shadow:0 6px 18px rgba(242,181,68,.25);
+  box-shadow:0 6px 18px rgba(207,178,115,.24);
 }
 .analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .analysis-grid>.card{margin-top:12px;min-width:0}
@@ -98,10 +105,10 @@ nav button[aria-selected="true"]{
 .go{
   width:100%;margin-top:16px;padding:15px 18px;font-weight:800;letter-spacing:.2px;
   color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));
-  border:0;border-radius:14px;cursor:pointer;box-shadow:0 10px 25px rgba(242,181,68,.22);
+  border:0;border-radius:14px;cursor:pointer;box-shadow:0 10px 25px rgba(207,178,115,.22);
   transition:transform .15s, filter .2s, box-shadow .2s;
 }
-.go:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 14px 30px rgba(242,181,68,.28)}
+.go:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 14px 30px rgba(207,178,115,.26)}
 .go:active{transform:translateY(0)}
 .ghost{
   width:100%;margin-top:10px;padding:12px 16px;font-weight:700;color:var(--ink);
@@ -113,8 +120,8 @@ nav button[aria-selected="true"]{
   border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
 }
 .card.top,.top{
-  border-color:rgba(242,181,68,.55);
-  background:linear-gradient(135deg,rgba(242,181,68,.10),transparent 60%),linear-gradient(180deg,var(--surface),var(--surface-2));
+  border-color:rgba(207,178,115,.52);
+  background:linear-gradient(135deg,rgba(207,178,115,.09),transparent 60%),linear-gradient(180deg,var(--surface),var(--surface-2));
 }
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .teams{font-weight:700}
@@ -123,7 +130,7 @@ nav button[aria-selected="true"]{
 .call span{
   display:inline-block;padding:5px 12px;color:var(--on-accent);
   background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:99px;
-  box-shadow:0 6px 16px rgba(242,181,68,.22);
+  box-shadow:0 6px 16px rgba(207,178,115,.22);
 }
 .why{margin-top:5px;color:var(--muted);font-size:13px}
 .ticket{font-size:clamp(20px,5vw,26px);font-weight:800;letter-spacing:.02em;color:var(--accent)}
@@ -140,27 +147,33 @@ nav button[aria-selected="true"]{
 .lock .bad{color:var(--bad)}
 .sub{margin:14px 0 4px;color:var(--muted);font-size:13px;font-weight:700}
 #outh .card,#outf .card{transition:transform .15s, border-color .2s}
-#outh .card:hover,#outf .card:hover{transform:translateY(-2px);border-color:rgba(242,181,68,.45)}
+#outh .card:hover,#outf .card:hover{transform:translateY(-2px);border-color:rgba(207,178,115,.45)}
 @media (max-width:520px){
   main{padding:20px 14px 44px}
-  .hero{flex-direction:column;text-align:center}
-  .root{min-width:96px;font-size:56px}
+  .hero{grid-template-columns:54px minmax(0,1fr);grid-template-areas:"mark languages" "copy copy";gap:12px;padding:14px}
+  .brand-emblem,.brand-mark{width:54px;height:54px}
+  .hero h1{font-size:clamp(22px,6.2vw,27px);letter-spacing:.25px}
+  .hero .brand-tagline{font-size:9px;letter-spacing:1px}
   nav button{min-width:74px}
   .card{padding:14px}
+  .section-art{height:72px;margin-bottom:14px}
 }
 </style>
 </head>
 <body>
 <main>
-  <div class="hero">
-    <div class="root" id="root" aria-label="Day root number">5</div>
-    <div><h1>Number reader</h1><p id="keys">Set your date and names, then run the reading.</p></div>
+  <header class="hero">
+    <div class="brand-emblem">
+      <img class="brand-mark" src="assets/brand/logo.png" alt="">
+      <div class="root" id="root" aria-label="Day root number">5</div>
+    </div>
+    <div class="hero-copy"><h1>YAHYA NUMBER READER</h1><p id="keys">Set your date and names, then run the reading.</p><p class="brand-tagline">Numérologie <span aria-hidden="true">·</span> Gematria <span aria-hidden="true">·</span> Analyse sportive</p></div>
     <div class="language-switch" role="group" aria-label="Language selector">
       <button class="language-button" id="lang-en" type="button" aria-label="Switch to English" title="Switch to English" aria-pressed="true">🇬🇧<span class="sr-only">English</span></button>
       <button class="language-button" id="lang-fr" type="button" aria-label="Switch to French" title="Switch to French" aria-pressed="false">🇫🇷<span class="sr-only">French</span></button>
     </div>
     <span id="language-status" class="sr-only" aria-live="polite"></span>
-  </div>
+  </header>
   <label for="date">Date</label>
   <input type="date" id="date">
   <label for="cipher">Cipher</label>
@@ -178,6 +191,7 @@ nav button[aria-selected="true"]{
   </nav>
 
   <section id="p-f">
+    <img class="section-art" src="assets/brand/wiki/football.png" alt="" aria-hidden="true">
     <label for="lg">League (optional): load the day’s matches automatically</label>
     <select id="lg"></select>
     <button class="ghost" id="ldf">Load matches for the date above</button>
@@ -193,6 +207,7 @@ Lyon v Monaco</textarea>
   </section>
 
   <section id="p-h" class="hide">
+    <img class="section-art" src="assets/brand/wiki/quinte.png" alt="" aria-hidden="true">
     <button class="ghost" id="ldh">Load today’s races</button>
     <div id="rcbox" class="hide">
       <label for="rnsel">Réunion</label>
@@ -246,6 +261,7 @@ Lyon v Monaco</textarea>
   </section>
 
   <section id="p-t" class="hide">
+    <img class="section-art" src="assets/brand/wiki/gematria.png" alt="" aria-hidden="true">
     <h2>Tools</h2>
     <div class="card">
       <h3>Automated match numerology</h3>
@@ -278,6 +294,7 @@ Lyon v Monaco</textarea>
   </section>
 
   <section id="p-a" class="hide" role="tabpanel" aria-labelledby="t-a">
+    <img class="section-art" src="assets/brand/wiki/numerology.png" alt="" aria-hidden="true">
     <h2>Analysis / Numerology</h2>
     <p class="note">These are optional, general pattern interpretations for entertainment and reflection. They do not predict outcomes or provide betting advice.</p>
     <div class="analysis-grid">
@@ -412,6 +429,7 @@ Lyon v Monaco</textarea>
   </section>
 
   <section id="p-r" class="hide">
+    <img class="section-art" src="assets/brand/wiki/rivalries.png" alt="" aria-hidden="true">
     <div class="card top">
       <h3>Rivalry for all local matches</h3>
       <p class="note">Loads every non-cancelled fixture from <code>fixtures.json</code> for the Date selected above (today by default). These cards analyze current team names only; local fixtures do not provide head-to-head totals, which are not invented or used here.</p>
