@@ -40,6 +40,20 @@ test("static and dynamic app text translate both ways", () => {
   assert.equal(i18n.translateText("American football", "fr"), "Football américain");
   assert.equal(i18n.translateText("Ice hockey", "fr"), "Hockey sur glace");
   assert.equal(i18n.translateText("Other sport", "fr"), "Autre sport");
+  assert.equal(i18n.translateText("Odds trends", "fr"), "Tendances des cotes");
+  assert.equal(
+    i18n.translateText("Current consensus average (latest quote per compatible source; decimal odds)", "fr"),
+    "Moyenne actuelle du consensus (dernière cote par source compatible; cotes décimales)"
+  );
+  assert.equal(
+    i18n.translateText("Line 4: timestamp must be ISO 8601 with a timezone.", "fr"),
+    "Ligne 4 : l’horodatage doit respecter le format ISO 8601 avec fuseau horaire."
+  );
+  assert.equal(i18n.translateText("Insufficient history", "fr"), "Historique insuffisant");
+  assert.equal(
+    i18n.translateText("2 new odds rows imported; 1 duplicate skipped.", "fr"),
+    "2 nouvelles lignes de cotes importées; 1 doublon ignoré."
+  );
   assert.equal(i18n.translateText("Save the picks with a lean to the log", "fr"), "Enregistrer les choix avec une tendance dans le journal");
   assert.equal(
     i18n.translateText("Could not read “invalid line”. Use “Player v Player”.", "fr"),

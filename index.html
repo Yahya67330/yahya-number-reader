@@ -130,6 +130,7 @@ nav button[aria-selected="true"]{
 .hit{color:var(--good);font-weight:700}
 .miss{color:var(--bad);font-weight:700}
 .note{margin-top:18px;padding:14px 16px;color:var(--muted);font-size:13px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px}
+#odds-status{white-space:pre-line}
 .note:empty{display:none}
 .hide{display:none!important}
 .stat{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)}
@@ -169,6 +170,7 @@ nav button[aria-selected="true"]{
     <button role="tab" id="t-f" aria-controls="p-f" aria-selected="true">Football</button>
     <button role="tab" id="t-h" aria-controls="p-h" aria-selected="false">Horses</button>
     <button role="tab" id="t-s" aria-controls="p-s" aria-selected="false">Sports</button>
+    <button role="tab" id="t-o" aria-controls="p-o" aria-selected="false">Odds trends</button>
     <button role="tab" id="t-l" aria-controls="p-l" aria-selected="false">Log</button>
     <button role="tab" id="t-t" aria-controls="p-t" aria-selected="false">Tools</button>
     <button role="tab" id="t-a" aria-selected="false" aria-controls="p-a">Analysis / Numerology</button>
@@ -225,6 +227,22 @@ Lyon v Monaco</textarea>
       <div id="outs"></div>
       <p class="note">Rules: each name earns up to 4 points the closer its reduced value is to the day’s root number, plus 2 points on a date key. If a draw is possible, it earns 3 points when the combined names land on a date key. Every outcome starts with 1 point, then the points become percentages. A gap under 8 points means no clear lean.</p>
     </div>
+  </section>
+
+  <section id="p-o" class="hide" role="tabpanel" aria-labelledby="t-o">
+    <h2>Odds trends and consensus</h2>
+    <p class="note">CSV-only: this static GitHub Pages app does not connect to bookmaker or prediction-market APIs. No live odds are fetched. Import timestamped snapshots you are allowed to use. Decimal, fractional, and American odds are converted to decimal odds; unsupported quote formats are rejected. Current consensus averages one latest quote per compatible source; movement compares first/latest observations only where a source has at least two timestamps. A movement of 0.1% or less is labeled stable. These are quote comparisons, not calibrated probabilities or betting advice.</p>
+    <p class="note">Keep the same sport, event, market, and selection text across sources; only exact normalized matches are compared. For horse racing, include the date, track/meeting, and race identity in Event, and the runner in Selection. Rising means the quoted decimal odds increased, not that an outcome became more likely.</p>
+    <a id="odds-csv-template" download="odds-trends-template.csv" href="data:text/csv;charset=utf-8,timestamp%2Csource%2Csport%2Cevent%2Cmarket%2Cselection%2Cformat%2Codds%0D%0A">Download CSV template</a>
+    <p class="why">Required columns: <code>timestamp,source,sport,event,market,selection,format,odds</code>. Timestamp must be ISO 8601 with a timezone. Format: decimal, fractional (for example 5/2), or American (for example +150 or -110). Event identity should include the event date; quoted fields may contain commas when wrapped in double quotes.</p>
+    <label for="odds-csv">Odds history CSV</label>
+    <input id="odds-csv" type="file" accept=".csv,text/csv">
+    <button class="ghost" id="odds-import">Validate and import odds history</button>
+    <button class="ghost" id="odds-clear">Clear saved odds history</button>
+    <p id="odds-status" class="note" aria-live="polite"></p>
+    <label for="odds-sport-filter">Filter by sport</label>
+    <select id="odds-sport-filter"><option value="">All sports</option></select>
+    <div id="odds-trends-out" aria-live="polite"></div>
   </section>
 
   <section id="p-t" class="hide">
@@ -546,6 +564,124 @@ function renderLog(){
   }).join(""):'<p class="note">No saved picks yet. Run a reading and save it before kickoff.</p>';
 }
 
+const ODDS_STORAGE_KEY="nreader-odds-records",MAX_SAVED_ODDS_RECORDS=10000;
+let oddsRecords=[],oddsReadWarning="";
+function translateOddsText(text){
+  return window.NumberReaderI18n.translateText(text,document.documentElement.lang);
+}
+function readOddsHistory(){
+  try{
+    const result=NumberReaderAnalysis.safeReadOddsRecords(localStorage);
+    if(result.errors.length)oddsReadWarning=result.errors.join(" ");
+    return result.records;
+  }catch(error){
+    oddsReadWarning="Could not read saved odds history: "+(error.message||"storage unavailable");
+    return [];
+  }
+}
+function oddsIdentity(record){
+  return JSON.stringify([
+    NumberReaderAnalysis.normalizeText(record.sport),NumberReaderAnalysis.normalizeText(record.event),
+    NumberReaderAnalysis.normalizeText(record.market),NumberReaderAnalysis.normalizeText(record.selection),
+    NumberReaderAnalysis.normalizeText(record.source),record.timestamp
+  ]);
+}
+function formatDecimalOdds(value){
+  return Number(value).toFixed(3).replace(/\.?0+$/,"");
+}
+function formatOddsTimestamp(value){
+  return new Date(value).toLocaleString(document.documentElement.lang==="fr"?"fr-FR":"en-GB",{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"})+" UTC";
+}
+function formatOddsSpan(milliseconds){
+  if(milliseconds<60000)return "under a minute";
+  if(milliseconds<3600000)return Math.round(milliseconds/60000)+" minutes";
+  if(milliseconds<86400000)return (milliseconds/3600000).toFixed(1)+" hours";
+  return (milliseconds/86400000).toFixed(1)+" days";
+}
+function oddsTrendLabel(trend){
+  return ({rising:"Rising",falling:"Falling",stable:"Stable","insufficient-history":"Insufficient history"})[trend]||"Insufficient history";
+}
+function renderOddsSportOptions(){
+  const select=$("odds-sport-filter"),selected=select.value;
+  const sports=[...new Map(oddsRecords.map(record=>[NumberReaderAnalysis.normalizeText(record.sport),record.sport])).entries()]
+    .sort((first,second)=>first[1].localeCompare(second[1]));
+  select.innerHTML='<option value="">All sports</option>'+sports.map(([key,label])=>'<option value="'+esc(key)+'">'+esc(label)+'</option>').join("");
+  if(sports.some(([key])=>key===selected))select.value=selected;
+}
+function renderOddsTrends(){
+  const out=$("odds-trends-out"),filter=$("odds-sport-filter").value;
+  const trends=NumberReaderAnalysis.aggregateOddsTrends(oddsRecords)
+    .filter(trend=>!filter||NumberReaderAnalysis.normalizeText(trend.sport)===filter);
+  if(!trends.length){
+    out.innerHTML='<p class="note">No saved odds history found for this filter. Import a CSV containing at least one valid timestamped quote.</p>';
+    return;
+  }
+  out.innerHTML=trends.map(trend=>{
+    const firstLatest=trend.movementSourceCount?
+      '<div class="stat"><span>First tracked-source average</span><b>'+formatDecimalOdds(trend.firstAverage)+'</b></div><div class="stat"><span>Latest tracked-source average</span><b>'+formatDecimalOdds(trend.latestMovementAverage)+'</b></div>'+
+      '<div class="stat"><span>Movement</span><b>'+oddsTrendLabel(trend.trend)+' · '+trend.movementPct.toFixed(2)+'%</b></div>'+
+      '<div class="why">Trend movement uses '+trend.movementSourceCount+' source(s) with at least two timestamps; the current consensus below includes every compatible source.</div>':
+      '<div class="why">No movement history yet. Each source needs at least two timestamps before a trend is shown.</div>';
+    const sources=trend.sources.map(source=>{
+      const movement=source.movementPct===null?"Insufficient history":oddsTrendLabel(source.trend)+" · "+source.movementPct.toFixed(2)+"%";
+      return '<div class="card"><div class="row"><b>'+esc(source.source)+'</b><span>'+movement+'</span></div>'+
+        '<div class="why">First: '+formatDecimalOdds(source.firstOdds)+' · '+formatOddsTimestamp(source.firstTimestamp)+
+        '<br>Latest: '+formatDecimalOdds(source.latestOdds)+' · '+formatOddsTimestamp(source.latestTimestamp)+
+        '<br>'+source.observations+' observation(s)</div></div>';
+    }).join("");
+    const excluded=trend.excludedObservations.length?
+      '<div class="why">'+trend.excludedObservations.length+' conflicting quote(s) excluded because the same source recorded different prices at the same timestamp.</div>':"";
+    return '<div class="card top"><h3>'+esc(trend.event)+' · '+esc(trend.selection)+'</h3>'+
+      '<div class="vals">'+esc(trend.sport)+' · '+esc(trend.market)+'</div>'+
+      '<div class="stat"><span>Current consensus average (latest quote per compatible source; decimal odds)</span><b>'+(trend.currentAverage===null?"—":formatDecimalOdds(trend.currentAverage))+'</b></div>'+
+      '<div class="stat"><span>Compatible sources</span><b>'+trend.sourceCount+'</b></div>'+
+      '<div class="stat"><span>Observed time span</span><b>'+(trend.spanMs?formatOddsSpan(trend.spanMs):"single timestamp")+'</b></div>'+
+      '<div class="why">First quote: '+(trend.firstObserved?formatOddsTimestamp(trend.firstObserved):"—")+' · Latest quote: '+(trend.latestObserved?formatOddsTimestamp(trend.latestObserved):"—")+'</div>'+
+      firstLatest+excluded+'<details><summary>Source details</summary>'+sources+'</details></div>';
+  }).join("");
+}
+async function importOddsHistory(){
+  const status=$("odds-status"),file=$("odds-csv").files&&$("odds-csv").files[0];
+  if(!file){status.textContent="Choose an odds CSV file first.";return}
+  if(file.size>2000000){status.textContent="CSV exceeds the 2 MB import limit.";return}
+  try{
+    const parsed=NumberReaderAnalysis.parseOddsCsv(await file.text());
+    if(parsed.errors.length){status.textContent=parsed.errors.map(translateOddsText).join("\n");return}
+    if(!parsed.records.length){status.textContent="The CSV has no odds rows to import.";return}
+    const merged=new Map(oddsRecords.map(record=>[oddsIdentity(record),record]));
+    let duplicates=0;
+    for(const record of parsed.records){
+      const identity=oddsIdentity(record),existing=merged.get(identity);
+      if(existing){
+        if(existing.decimalOdds!==record.decimalOdds){
+          status.textContent=translateOddsText("Conflicting prices from the same source at the same timestamp. Correct the CSV before importing.");
+          return;
+        }
+        duplicates+=1;
+      }else merged.set(identity,record);
+    }
+    if(merged.size>MAX_SAVED_ODDS_RECORDS){status.textContent=translateOddsText("Saved odds history would exceed the 10000-record limit.");return}
+    const next=[...merged.values()];
+    localStorage.setItem(ODDS_STORAGE_KEY,JSON.stringify(next));
+    oddsRecords=next;renderOddsSportOptions();renderOddsTrends();
+    const imported=parsed.records.length-duplicates,importLabel=imported===1?"new odds row imported":"new odds rows imported";
+    const duplicateLabel=duplicates===1?"duplicate skipped":"duplicates skipped";
+    status.textContent=imported+" "+importLabel+"; "+duplicates+" "+duplicateLabel+".";
+  }catch(error){
+    status.textContent=translateOddsText("Could not import odds CSV: ")+(error.message||translateOddsText("file read or local storage failed"));
+  }
+}
+function clearOddsHistory(){
+  if(!window.confirm(translateOddsText("Clear all saved odds history from this device?")))return;
+  try{
+    localStorage.removeItem(ODDS_STORAGE_KEY);
+    oddsRecords=[];oddsReadWarning="";renderOddsSportOptions();renderOddsTrends();
+    $("odds-status").textContent=translateOddsText("Saved odds history cleared.");
+  }catch(error){
+    $("odds-status").textContent=translateOddsText("Could not clear saved odds history: ")+(error.message||"storage unavailable");
+  }
+}
+
 $("log").addEventListener("change",ev=>{
   const t=ev.target,e=LOG.find(x=>String(x.id)===(t.dataset.id||t.dataset.arr));if(!e)return;
   if(t.dataset.i!==undefined)e.items[+t.dataset.i].res=t.value;
@@ -558,7 +694,7 @@ $("log").addEventListener("click",ev=>{
 });
 
 function tab(w){
-  ["f","h","s","l","t","a","r"].forEach(k=>{
+  ["f","h","s","o","l","t","a","r"].forEach(k=>{
     $("p-"+k).classList.toggle("hide",k!==w);
     $("t-"+k).setAttribute("aria-selected",k===w);
     $("t-"+k).tabIndex=k===w?0:-1;
@@ -1006,6 +1142,8 @@ function pickC3(){
 }
 $("ldh").onclick=loadRaces3;$("rnsel").onchange=fillC3;$("rcsel").onchange=pickC3;
 $("t-s").onclick=()=>tab("s");$("runs").onclick=runSports;
+$("t-o").onclick=()=>tab("o");$("odds-import").onclick=importOddsHistory;$("odds-clear").onclick=clearOddsHistory;
+$("odds-sport-filter").onchange=renderOddsTrends;
 $("runn").onclick=runTennis;
 $("t-t").onclick=()=>tab("t");
 $("t-a").onclick=()=>tab("a");
@@ -1674,6 +1812,8 @@ showKeys();
   $("fa-preset-save").onclick=saveFootballPreset;$("fa-preset-apply").onclick=applyFootballPreset;$("fa-preset-delete").onclick=deleteFootballPreset;
   $("date").addEventListener("change",()=>{if(footballDataLoaded){renderFootballMatches();renderToolsMatchOptions(true)}});
   [...FILTER_IDS,"sigil-remove-vowels"].forEach(id=>$(id).addEventListener("change",saveSettings));
+  oddsRecords=readOddsHistory();renderOddsSportOptions();renderOddsTrends();
+  if(oddsReadWarning)$("odds-status").textContent=oddsReadWarning;
   renderRecords();renderPresets();renderFootballRoster();renderFootballPresets();
 })();
 </script>
