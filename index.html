@@ -249,10 +249,10 @@ Lyon v Monaco</textarea>
 
   <section id="p-o" class="hide" role="tabpanel" aria-labelledby="t-o">
     <h2>Odds trends and consensus</h2>
-    <p class="note">CSV-only: this static GitHub Pages app does not connect to bookmaker or prediction-market APIs. No live odds are fetched. Import timestamped snapshots you are allowed to use. Decimal, fractional, and American odds are converted to decimal odds; unsupported quote formats are rejected. Current consensus averages one latest quote per compatible source; movement compares first/latest observations only where a source has at least two timestamps. A movement of 0.1% or less is labeled stable. These are quote comparisons, not calibrated probabilities or betting advice.</p>
+    <p class="note">CSV-only: this static GitHub Pages app does not connect to bookmaker or prediction-market APIs. No live odds are fetched. Import timestamped snapshots you are allowed to use. Decimal, fractional, and American odds are converted to decimal odds; decimal comma is accepted in quoted CSV fields. Each saved quote also gets a separate digit-sum reading from its original text, ignoring punctuation; fractional and American formats use the digits as entered, not the converted decimal value. This number reading is not a probability or prediction. Current consensus averages one latest quote per compatible source; movement compares first/latest observations only where a source has at least two timestamps. A movement of 0.1% or less is labeled stable. These are quote comparisons, not calibrated probabilities or betting advice.</p>
     <p class="note">Keep the same sport, event, market, and selection text across sources; only exact normalized matches are compared. For horse racing, include the date, track/meeting, and race identity in Event, and the runner in Selection. Rising means the quoted decimal odds increased, not that an outcome became more likely.</p>
     <a id="odds-csv-template" download="odds-trends-template.csv" href="data:text/csv;charset=utf-8,timestamp%2Csource%2Csport%2Cevent%2Cmarket%2Cselection%2Cformat%2Codds%0D%0A">Download CSV template</a>
-    <p class="why">Required columns: <code>timestamp,source,sport,event,market,selection,format,odds</code>. Timestamp must be ISO 8601 with a timezone. Format: decimal, fractional (for example 5/2), or American (for example +150 or -110). Event identity should include the event date; quoted fields may contain commas when wrapped in double quotes.</p>
+    <p class="why">Required columns: <code>timestamp,source,sport,event,market,selection,format,odds</code>. Timestamp must be ISO 8601 with a timezone. Format: decimal (dot or comma, for example 2.10 or "2,10"), fractional (for example 5/2), or American (for example +150 or -110). A comma decimal must be wrapped in double quotes because CSV uses commas as separators. Event identity should include the event date; quoted fields may contain commas when wrapped in double quotes.</p>
     <label for="odds-csv">Odds history CSV</label>
     <input id="odds-csv" type="file" accept=".csv,text/csv">
     <button class="ghost" id="odds-import">Validate and import odds history</button>
@@ -626,6 +626,14 @@ function formatOddsSpan(milliseconds){
 function oddsTrendLabel(trend){
   return ({rising:"Rising",falling:"Falling",stable:"Stable","insufficient-history":"Insufficient history"})[trend]||"Insufficient history";
 }
+function oddsQuoteNumerologyHtml(snapshot){
+  return '<div class="why"><b>'+translateOddsText("Quote numerology (punctuation ignored; not a prediction)")+'</b><br>'+
+    translateOddsText("Source: ") +esc(snapshot.source)+' · '+translateOddsText("Timestamp: ")+formatOddsTimestamp(snapshot.timestamp)+
+    '<br>'+translateOddsText("Imported quote: ")+'<code>'+esc(snapshot.rawOdds)+'</code> ('+esc(snapshot.format)+') · '+
+    translateOddsText("Normalized decimal odds: ")+formatDecimalOdds(snapshot.decimalOdds)+
+    '<br>'+translateOddsText("Digits: ")+'<code>'+esc(snapshot.digits)+'</code> · '+
+    translateOddsText("Digit sum and reduction: ")+esc(snapshot.reductionSteps.join(" → "))+'</div>';
+}
 function renderFootballOddsContexts(){
   if(!lastF)return;
   const trends=NumberReaderAnalysis.aggregateOddsTrends(oddsRecords);
@@ -639,6 +647,12 @@ function renderFootballOddsContexts(){
       return;
     }
     container.innerHTML=matches.map(trend=>{
+      const snapshots=NumberReaderAnalysis.oddsSnapshotsForTrend(oddsRecords,trend);
+      const latestBySource=new Map();
+      snapshots.forEach(snapshot=>{
+        const key=NumberReaderAnalysis.normalizeText(snapshot.source),previous=latestBySource.get(key);
+        if(!previous||snapshot.timestamp>previous.timestamp)latestBySource.set(key,snapshot);
+      });
       const freshness=NumberReaderAnalysis.oddsTrendFreshness(trend);
       const freshnessNote=freshness==="stale"?
         '<p class="note">'+translateOddsText("Market data is older than 24 hours; treat it as stale.")+'</p>':
@@ -653,7 +667,9 @@ function renderFootballOddsContexts(){
         (trend.currentAverage===null?"—":formatDecimalOdds(trend.currentAverage))+'</b></div>'+
         '<div class="stat"><span>'+translateOddsText("Odds movement (not a prediction)")+'</span><b>'+movement+'</b></div>'+
         '<div class="why">'+translateOddsText("Latest snapshot: ")+(trend.latestObserved?formatOddsTimestamp(trend.latestObserved):"—")+
-        ' · '+translateOddsText("Compatible sources")+": "+trend.sourceCount+'</div>'+sources+freshnessNote+'</div>';
+        ' · '+translateOddsText("Compatible sources")+": "+trend.sourceCount+'</div>'+sources+freshnessNote+
+        '<details><summary>'+translateOddsText("Numerology of latest quotes")+'</summary>'+
+        [...latestBySource.values()].map(oddsQuoteNumerologyHtml).join("")+'</details></div>';
     }).join("");
   });
 }
@@ -672,12 +688,13 @@ function renderOddsTrends(){
     out.innerHTML='<p class="note">No saved odds history found for this filter. Import a CSV containing at least one valid timestamped quote.</p>';
     return;
   }
-  out.innerHTML=trends.map(trend=>{
+  out.innerHTML=trends.map((trend,index)=>{
     const firstLatest=trend.movementSourceCount?
       '<div class="stat"><span>First tracked-source average</span><b>'+formatDecimalOdds(trend.firstAverage)+'</b></div><div class="stat"><span>Latest tracked-source average</span><b>'+formatDecimalOdds(trend.latestMovementAverage)+'</b></div>'+
       '<div class="stat"><span>Movement</span><b>'+oddsTrendLabel(trend.trend)+' · '+trend.movementPct.toFixed(2)+'%</b></div>'+
       '<div class="why">Trend movement uses '+trend.movementSourceCount+' source(s) with at least two timestamps; the current consensus below includes every compatible source.</div>':
       '<div class="why">No movement history yet. Each source needs at least two timestamps before a trend is shown.</div>';
+    const snapshotCount=trend.sources.reduce((count,source)=>count+source.observations,0);
     const sources=trend.sources.map(source=>{
       const movement=source.movementPct===null?"Insufficient history":oddsTrendLabel(source.trend)+" · "+source.movementPct.toFixed(2)+"%";
       return '<div class="card"><div class="row"><b>'+esc(source.source)+'</b><span>'+movement+'</span></div>'+
@@ -693,8 +710,20 @@ function renderOddsTrends(){
       '<div class="stat"><span>Compatible sources</span><b>'+trend.sourceCount+'</b></div>'+
       '<div class="stat"><span>Observed time span</span><b>'+(trend.spanMs?formatOddsSpan(trend.spanMs):"single timestamp")+'</b></div>'+
       '<div class="why">First quote: '+(trend.firstObserved?formatOddsTimestamp(trend.firstObserved):"—")+' · Latest quote: '+(trend.latestObserved?formatOddsTimestamp(trend.latestObserved):"—")+'</div>'+
-      firstLatest+excluded+'<details><summary>Source details</summary>'+sources+'</details></div>';
+      firstLatest+excluded+'<details><summary>Source details</summary>'+sources+'</details>'+
+      '<details data-odds-numerology-index="'+index+'"><summary>'+translateOddsText("Numerology for each saved quote")+' ('+snapshotCount+')</summary>'+
+      '<div data-odds-numerology-rows></div></details></div>';
   }).join("");
+  out.querySelectorAll("[data-odds-numerology-index]").forEach(details=>{
+    details.addEventListener("toggle",()=>{
+      if(!details.open||details.dataset.loaded)return;
+      const trend=trends[Number(details.dataset.oddsNumerologyIndex)];
+      const snapshots=NumberReaderAnalysis.oddsSnapshotsForTrend(oddsRecords,trend);
+      details.querySelector("[data-odds-numerology-rows]").innerHTML=snapshots.length?
+        snapshots.map(oddsQuoteNumerologyHtml).join(""):'<p class="note">'+translateOddsText("No saved quotes.")+'</p>';
+      details.dataset.loaded="true";
+    });
+  });
 }
 async function importOddsHistory(){
   const status=$("odds-status"),file=$("odds-csv").files&&$("odds-csv").files[0];

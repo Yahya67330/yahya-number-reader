@@ -48,6 +48,8 @@ test("static and dynamic app text translate both ways", () => {
     "Moyenne actuelle du consensus (dernière cote par source compatible; cotes décimales)"
   );
   assert.equal(i18n.translateText("Market context (not numerology)", "fr"), "Contexte du marché (distinct de la numérologie)");
+  assert.equal(i18n.translateText("Quote numerology (punctuation ignored; not a prediction)", "fr"), "Numérologie de la cote (ponctuation ignorée; pas une prédiction)");
+  assert.equal(i18n.translateText("Numerology for each saved quote", "fr"), "Numérologie de chaque cote enregistrée");
   assert.equal(
     i18n.translateText("Market context is linked only when the CSV uses Football, the selected date, and the same home/away team names in its Event field. Market data stays separate from numerology.", "fr"),
     "Le contexte du marché est associé uniquement si le CSV indique Football, la date sélectionnée et les mêmes équipes à domicile/à l’extérieur dans le champ Event. Les données de marché restent distinctes de la numérologie."
