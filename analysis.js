@@ -681,7 +681,12 @@
     let decimal;
     if (!kind) throw new TypeError("Odds format must be decimal, fractional, or American.");
     if (kind === "decimal") {
-      decimal = Number(text);
+      if (text.includes(",")) {
+        if (!/^\+?\d+(?:,\d+)?$/.test(text)) throw new TypeError("Decimal odds must use a dot or comma decimal separator.");
+        decimal = Number(text.replace(",", "."));
+      } else {
+        decimal = Number(text);
+      }
     } else if (kind === "fractional") {
       const match = text.match(/^(\d+)\/(\d+)$/);
       if (!match || Number(match[2]) === 0) throw new TypeError("Fractional odds must use numerator/denominator form.");
@@ -697,6 +702,14 @@
       throw new TypeError("Odds must normalize to a finite decimal value greater than 1 and at most 1000000.");
     }
     return decimal;
+  }
+
+  function oddsDigitNumerology(value) {
+    const digits = String(value == null ? "" : value).replace(/\D/g, "");
+    if (!digits) throw new TypeError("Odds quote must contain at least one digit.");
+    const digitSum = [...digits].reduce((sum, digit) => sum + Number(digit), 0);
+    const reduction = reduceNumber(digitSum, false);
+    return { digits, digitSum, reductionSteps: reduction.steps, reduced: reduction.value };
   }
 
   function validOddsTimestamp(value) {
@@ -926,6 +939,31 @@
     );
   }
 
+  function oddsSnapshotsForTrend(records, trend) {
+    if (!Array.isArray(records) || !records.every(validOddsRecord)) {
+      throw new TypeError("Odds history must contain validated odds records.");
+    }
+    if (!trend || typeof trend !== "object" ||
+      !["sport", "event", "market", "selection"].every(key => typeof trend[key] === "string")) {
+      throw new TypeError("An odds trend identity is required.");
+    }
+    return records.filter(record =>
+      normalizeText(record.sport) === normalizeText(trend.sport) &&
+      normalizeText(record.event) === normalizeText(trend.event) &&
+      normalizeText(record.market) === normalizeText(trend.market) &&
+      normalizeText(record.selection) === normalizeText(trend.selection)
+    ).map(record => ({
+      source: record.source,
+      timestamp: record.timestamp,
+      format: record.format,
+      rawOdds: record.rawOdds,
+      decimalOdds: record.decimalOdds,
+      ...oddsDigitNumerology(record.rawOdds)
+    })).sort((first, second) =>
+      first.timestamp.localeCompare(second.timestamp) || first.source.localeCompare(second.source)
+    );
+  }
+
   function footballOddsTrendsForMatch(trends, home, away, date) {
     if (!Array.isArray(trends)) throw new TypeError("Odds trends must be a list.");
     if (!dateFromParts(date)) return [];
@@ -1012,6 +1050,8 @@
     loShuGrid,
     makeSigilSvg,
     aggregateOddsTrends,
+    oddsDigitNumerology,
+    oddsSnapshotsForTrend,
     footballOddsTrendsForMatch,
     oddsTrendFreshness,
     analyzeFootballMatch,

@@ -74,6 +74,8 @@ test("odds CSV rejects malformed, incomplete, duplicate, and invalid rows atomic
 
 test("decimal, fractional, and American odds normalize only to comparable decimal odds", () => {
   assert.equal(analysis.normalizeOddsToDecimal("2.50", "decimal"), 2.5);
+  assert.equal(analysis.normalizeOddsToDecimal("2,10", "decimal"), 2.1);
+  assert.throws(() => analysis.normalizeOddsToDecimal("2,1.0", "decimal"), /dot or comma decimal separator/);
   assert.equal(analysis.normalizeOddsToDecimal("3/2", "fractional"), 2.5);
   assert.equal(analysis.normalizeOddsToDecimal("+150", "american"), 2.5);
   assert.equal(analysis.normalizeOddsToDecimal("-200", "american"), 1.5);
@@ -81,6 +83,38 @@ test("decimal, fractional, and American odds normalize only to comparable decima
   assert.throws(() => analysis.normalizeOddsToDecimal("1/0", "fractional"), /Fractional odds/);
   assert.throws(() => analysis.normalizeOddsToDecimal("0", "american"), /non-zero/);
   assert.throws(() => analysis.normalizeOddsToDecimal("0.5", "probability"), /Odds format/);
+});
+
+test("each odds snapshot gets digit numerology from its original CSV text", () => {
+  const records = parsedRecords([
+    csvRow("2026-12-01T10:00:00Z", "Book A", "2,10"),
+    csvRow("2026-12-01T11:00:00Z", "Book A", "2.20"),
+    csvRow("2026-12-01T12:00:00Z", "Book B", "1.90"),
+    csvRow("2026-12-01T12:00:00Z", "Book A", "1.80", { market: "Correct score" })
+  ]);
+  const trend = analysis.aggregateOddsTrends(records).find(item => item.market === "Match winner");
+  const snapshots = analysis.oddsSnapshotsForTrend(records, trend);
+
+  assert.deepEqual(snapshots.map(snapshot => ({
+    source: snapshot.source,
+    rawOdds: snapshot.rawOdds,
+    decimalOdds: snapshot.decimalOdds,
+    digits: snapshot.digits,
+    digitSum: snapshot.digitSum,
+    reductionSteps: snapshot.reductionSteps,
+    reduced: snapshot.reduced
+  })), [
+    { source: "Book A", rawOdds: "2,10", decimalOdds: 2.1, digits: "210", digitSum: 3, reductionSteps: [3], reduced: 3 },
+    { source: "Book A", rawOdds: "2.20", decimalOdds: 2.2, digits: "220", digitSum: 4, reductionSteps: [4], reduced: 4 },
+    { source: "Book B", rawOdds: "1.90", decimalOdds: 1.9, digits: "190", digitSum: 10, reductionSteps: [10, 1], reduced: 1 }
+  ]);
+  assert.deepEqual(analysis.oddsDigitNumerology("5/2"), {
+    digits: "52", digitSum: 7, reductionSteps: [7], reduced: 7
+  });
+  assert.deepEqual(analysis.oddsDigitNumerology("-110"), {
+    digits: "110", digitSum: 2, reductionSteps: [2], reduced: 2
+  });
+  assert.throws(() => analysis.oddsDigitNumerology("—"), /at least one digit/);
 });
 
 test("consensus isolates event, market, selection, and sport while including current sources", () => {
@@ -222,4 +256,7 @@ test("Odds trends panel is wired as a separate CSV-only section", () => {
   assert.match(html, /data-football-odds-index/);
   assert.match(html, /footballOddsTrendsForMatch\(trends,item\.h,item\.a,lastF\.date\)/);
   assert.match(html, /renderFootballOddsContexts\(\)/);
+  assert.match(html, /Numerology for each saved quote/);
+  assert.match(html, /oddsSnapshotsForTrend\(oddsRecords,trend\)/);
+  assert.match(html, /oddsQuoteNumerologyHtml/);
 });
