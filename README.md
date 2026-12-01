@@ -13,12 +13,15 @@ https://yahya67330.github.io/yahya-number-reader/
 - Analyse / Numerology : valeurs des noms Pythagoriciennes et Chaldéennes, motifs numériques et outils de dates.
 - Tools : sélection automatique des matchs locaux par date/compétition, analyse d'un match ou de tous les matchs affichés, et saisie manuelle si nécessaire. Les scores combinent les six systèmes (ordinal, réduction, ordinal inversé, sumérien, Pythagoricien et Chaldéen) selon les règles Sports existantes; le détail par système est consultable.
 - Les pourcentages Tools sont des parts normalisées des points de correspondance numérologique, pas des probabilités réelles ou prédictives.
+- Odds trends : import CSV horodaté des cotes par source pour le football, le basket, le hockey, le tennis et les courses lorsqu’un événement et un cheval sont identifiés exactement. La moyenne actuelle compte chaque source compatible une fois; la tendance compare la première et la dernière observation des sources ayant un historique réel. Les marchés, événements et sélections différents restent séparés.
+- Le CSV des cotes accepte les formats decimal, fractional et American, convertis en cotes décimales par les formules standard. Les relevés sont validés puis conservés dans le stockage local de cet appareil. La page GitHub Pages n’interroge aucune API de bookmakers ou de marchés prédictifs et n’expose aucune clé; aucun fournisseur automatique n’est déclaré compatible. Importez uniquement des données que vous êtes autorisé à utiliser.
+- Les tendances de cotes affichent les sources, la période, la première/dernière cote et le mouvement en pourcentage. Une variation absolue inférieure ou égale à 0,1 % est dite stable. Une hausse correspond à une cote décimale plus élevée, pas à une probabilité accrue. Ces moyennes ne sont ni des probabilités calibrées ni des conseils de paris; les historiques manquants ne sont jamais inventés.
 - Rivalry : charge automatiquement toutes les rencontres locales de la date sélectionnée et affiche une carte d'analyse pour chacune. Ces cartes comparent les noms des équipes avec la date; aucun historique de confrontations directes n'est inventé. Les rivalités manuelles existantes restent disponibles.
 - Analyse football : choisir une date, une ligue et un match local, ou saisir les équipes manuellement; les scores de coïncidence affichent chaque signal utilisé et ne sont ni des prédictions ni des conseils de paris.
 - Effectifs football saisis manuellement ou importés depuis le modèle CSV téléchargeable (équipe, nom, numéro); les lignes invalides empêchent l'import complet. Les effectifs restent enregistrés sur cet appareil et alimentent les filtres et l'analyse existants.
 - Analyse des joueurs : score de coïncidence existant conservé, plus une lecture de nom séparée sur les six ciphers (points relatifs sur 36). Les maillots qui correspondent à une clé ou se réduisent à la racine de la date, par exemple 51 → 6 quand la racine vaut 6, sont explicitement signalés; 16 → 7 ne correspond pas à 6.
 - `fixtures.json` et `history.json` contiennent les équipes, dates et résultats, mais pas les joueurs, compositions, numéros de maillot ni statistiques individuelles. Ces informations doivent être saisies manuellement.
-- Aucune API externe ni clé secrète n'est requise. Les données saisies et préréglages sont conservés dans le stockage local du navigateur.
+- Aucune API externe ni clé secrète n'est requise. Les données saisies, historiques de cotes CSV et préréglages sont conservés dans le stockage local du navigateur.
 
 ## Technologies utilisées
 
@@ -38,8 +41,9 @@ https://yahya67330.github.io/yahya-number-reader/
 8. Ajoute les joueurs manuellement ou télécharge le modèle CSV et importe l'équipe, le nom et le numéro de maillot. L'import valide toutes les lignes avant d'enregistrer quoi que ce soit. Les anniversaires, débuts et âges manuels restent facultatifs.
 9. Lance l'analyse pour voir les valeurs, les coïncidences et le score additif existant expliqué, ainsi qu'une lecture séparée du nom sur les six ciphers. Les maillots sont marqués s'ils correspondent à une clé de date ou se réduisent à sa racine.
 10. Utilise les filtres de correspondance et les préréglages pour rechercher des noms, dates, âges et numéros connus.
+11. Dans « Odds trends », télécharge le modèle et importe un CSV contenant `timestamp,source,sport,event,market,selection,format,odds`. Utilise un horodatage ISO 8601 avec fuseau, un identifiant d’événement incluant sa date, un marché et une sélection stables entre sources, et des cotes decimal, fractional ou American. Les lignes invalides empêchent l’import complet; les relevés sont enregistrés sur cet appareil. Chaque source doit avoir au moins deux horodatages pour afficher un mouvement.
 
-Les interprétations de numérologie sont facultatives et ne garantissent aucun résultat. Pour lancer les tests disponibles : `node --test test\analysis.test.js test\i18n.test.js`.
+Les interprétations de numérologie sont facultatives et ne garantissent aucun résultat. Pour lancer les tests disponibles : `node --test test\analysis.test.js test\i18n.test.js test\odds.test.js`.
 
 ## Auteur
 

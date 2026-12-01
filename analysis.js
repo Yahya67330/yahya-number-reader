@@ -604,6 +604,327 @@
     return { players, errors };
   }
 
+  const MAX_ODDS_CSV_CHARACTERS = 2000000;
+  const MAX_ODDS_CSV_ROWS = 10000;
+  const ODDS_STABLE_THRESHOLD_PERCENT = 0.1;
+
+  function parseCsvRows(value) {
+    const rows = [];
+    let cells = [], field = "", line = 1, rowLine = 1, inQuotes = false, afterQuote = false, hasContent = false;
+    const pushField = () => { cells.push(field); field = ""; };
+    const pushRow = () => {
+      pushField();
+      rows.push({ cells, line: rowLine });
+      cells = [];
+      hasContent = false;
+    };
+    const syntaxError = message => ({ rows: [], error: "Line " + line + ": " + message });
+
+    for (let index = 0; index < value.length; index += 1) {
+      const character = value[index];
+      if (inQuotes) {
+        if (character === '"') {
+          if (value[index + 1] === '"') { field += '"'; index += 1; }
+          else { inQuotes = false; afterQuote = true; }
+        } else if (character === "\r" || character === "\n") {
+          if (character === "\r" && value[index + 1] === "\n") index += 1;
+          field += "\n";
+          line += 1;
+        } else field += character;
+        continue;
+      }
+      if (afterQuote) {
+        if (character === ",") { pushField(); afterQuote = false; hasContent = true; }
+        else if (character === "\r" || character === "\n") {
+          pushRow();
+          afterQuote = false;
+          if (character === "\r" && value[index + 1] === "\n") index += 1;
+          line += 1;
+          rowLine = line;
+        } else if (character !== " " && character !== "\t") {
+          return syntaxError("Unexpected character after a quoted CSV field.");
+        }
+        continue;
+      }
+      if (character === ",") { pushField(); hasContent = true; }
+      else if (character === "\r" || character === "\n") {
+        pushRow();
+        if (character === "\r" && value[index + 1] === "\n") index += 1;
+        line += 1;
+        rowLine = line;
+      } else if (character === '"') {
+        if (field.length) return syntaxError("Unexpected quote in an unquoted CSV field.");
+        inQuotes = true;
+        hasContent = true;
+      } else {
+        field += character;
+        if (character.trim()) hasContent = true;
+      }
+    }
+    if (inQuotes) return { rows: [], error: "Line " + rowLine + ": Unclosed quoted CSV field." };
+    if (field.length || cells.length || afterQuote || hasContent) pushRow();
+    return { rows, error: "" };
+  }
+
+  function oddsFormat(value) {
+    const format = normalizeText(value);
+    if (format === "decimal" || format === "decimalodds" || format === "cotedecimale") return "decimal";
+    if (format === "fractional" || format === "fractionalodds" || format === "fractionnaire") return "fractional";
+    if (format === "american" || format === "americanodds" || format === "moneyline" || format === "coteamericaine") return "american";
+    return "";
+  }
+
+  function normalizeOddsToDecimal(value, format) {
+    const kind = oddsFormat(format);
+    const text = String(value == null ? "" : value).trim();
+    let decimal;
+    if (!kind) throw new TypeError("Odds format must be decimal, fractional, or American.");
+    if (kind === "decimal") {
+      decimal = Number(text);
+    } else if (kind === "fractional") {
+      const match = text.match(/^(\d+)\/(\d+)$/);
+      if (!match || Number(match[2]) === 0) throw new TypeError("Fractional odds must use numerator/denominator form.");
+      decimal = 1 + Number(match[1]) / Number(match[2]);
+    } else {
+      if (!/^[+-]?\d+$/.test(text) || Number(text) === 0) {
+        throw new TypeError("American odds must be a non-zero signed or unsigned integer.");
+      }
+      const american = Number(text);
+      decimal = american > 0 ? 1 + american / 100 : 1 + 100 / Math.abs(american);
+    }
+    if (!Number.isFinite(decimal) || decimal <= 1 || decimal > 1000000) {
+      throw new TypeError("Odds must normalize to a finite decimal value greater than 1 and at most 1000000.");
+    }
+    return decimal;
+  }
+
+  function validOddsTimestamp(value) {
+    if (typeof value !== "string") return false;
+    const match = value.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(?:Z|[+-](\d{2}):(\d{2}))$/i);
+    if (!match) return false;
+    const [, yearText, monthText, dayText, hourText, minuteText, secondText, offsetHourText, offsetMinuteText] = match;
+    const year = Number(yearText), month = Number(monthText), day = Number(dayText);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day ||
+      Number(hourText) > 23 || Number(minuteText) > 59 || Number(secondText || 0) > 59 ||
+      Number(offsetHourText || 0) > 23 || Number(offsetMinuteText || 0) > 59) return false;
+    const time = Date.parse(value);
+    return Number.isFinite(time);
+  }
+
+  function validOddsRecord(record) {
+    if (!record || typeof record !== "object" || Array.isArray(record) ||
+      !validOddsTimestamp(record.timestamp) ||
+      !["source", "sport", "event", "market", "selection", "rawOdds"].every(key =>
+        typeof record[key] === "string" && record[key].trim().length > 0 && record[key].trim() === record[key]) ||
+      record.source.length > 100 || record.sport.length > 60 || record.event.length > 200 ||
+      record.market.length > 120 || record.selection.length > 160 || record.rawOdds.length > 40 ||
+      oddsFormat(record.format) !== record.format ||
+      !Number.isFinite(record.decimalOdds) || record.decimalOdds <= 1 || record.decimalOdds > 1000000) return false;
+    try {
+      return new Date(record.timestamp).toISOString() === record.timestamp &&
+        normalizeOddsToDecimal(record.rawOdds, record.format) === record.decimalOdds;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function safeReadOddsRecords(storage) {
+    try {
+      const store = storage || root.localStorage;
+      const value = JSON.parse(store.getItem("nreader-odds-records") || "[]");
+      if (!Array.isArray(value)) return { records: [], errors: ["Saved odds history is not a list."] };
+      const records = value.filter(validOddsRecord);
+      const ignored = value.length - records.length;
+      return {
+        records,
+        errors: ignored ? [ignored + " invalid saved odds record(s) were ignored."] : []
+      };
+    } catch (error) {
+      return { records: [], errors: ["Could not read saved odds history: " + (error.message || "storage unavailable")] };
+    }
+  }
+
+  function parseOddsCsv(value) {
+    if (typeof value !== "string") return { records: [], errors: ["CSV content must be text."] };
+    if (value.length > MAX_ODDS_CSV_CHARACTERS) return { records: [], errors: ["CSV exceeds the 2 MB import limit."] };
+    const input = value.replace(/^\uFEFF/, "");
+    const parsed = parseCsvRows(input);
+    if (parsed.error) return { records: [], errors: [parsed.error] };
+    const rows = parsed.rows;
+    if (rows.length > MAX_ODDS_CSV_ROWS + 1) {
+      return { records: [], errors: ["CSV exceeds the 10000-row import limit."] };
+    }
+    const headerIndex = rows.findIndex(row => row.cells.some(cell => cell.trim()));
+    if (headerIndex < 0) return { records: [], errors: ["CSV is empty."] };
+    const aliases = {
+      timestamp: new Set(["timestamp", "time", "capturedat", "horodatage", "dateheure"]),
+      source: new Set(["source", "bookmaker", "sportsbook", "provider", "operateur"]),
+      sport: new Set(["sport", "discipline"]),
+      event: new Set(["event", "match", "eventid", "race", "evenement", "rencontre"]),
+      market: new Set(["market", "bettingmarket", "marche"]),
+      selection: new Set(["selection", "outcome", "runner", "issue", "participant"]),
+      format: new Set(["format", "oddsformat", "priceformat", "formatdecote"]),
+      odds: new Set(["odds", "price", "cote", "prix"])
+    };
+    const columns = {};
+    const header = rows[headerIndex];
+    for (const key of Object.keys(aliases)) {
+      const matches = [];
+      header.cells.forEach((cell, index) => {
+        if (aliases[key].has(normalizeText(cell))) matches.push(index);
+      });
+      if (matches.length > 1) {
+        return { records: [], errors: ["Line " + header.line + ": multiple " + key + " columns found."] };
+      }
+      if (matches.length) columns[key] = matches[0];
+    }
+    const missing = Object.keys(aliases).filter(key => columns[key] === undefined);
+    if (missing.length) {
+      return { records: [], errors: ["Line " + header.line + ": required columns missing: " + missing.join(", ") + "."] };
+    }
+
+    const fieldLimits = { source: 100, sport: 60, event: 200, market: 120, selection: 160 };
+    const records = [], errors = [], seen = new Set();
+    rows.slice(headerIndex + 1).forEach(row => {
+      if (!row.cells.some(cell => cell.trim())) return;
+      const get = key => (row.cells[columns[key]] || "").trim();
+      const record = {
+        timestamp: get("timestamp"),
+        source: get("source"),
+        sport: get("sport"),
+        event: get("event"),
+        market: get("market"),
+        selection: get("selection"),
+        format: oddsFormat(get("format")),
+        rawOdds: get("odds")
+      };
+      const rowErrors = [];
+      if (!validOddsTimestamp(record.timestamp)) rowErrors.push("timestamp must be ISO 8601 with a timezone");
+      ["source", "sport", "event", "market", "selection"].forEach(key => {
+        if (!record[key]) rowErrors.push(key + " is required");
+        else if (record[key].length > fieldLimits[key]) rowErrors.push(key + " is too long");
+      });
+      if (!record.format) rowErrors.push("format must be decimal, fractional, or American");
+      if (record.rawOdds.length > 40) rowErrors.push("odds text is too long");
+      if (record.format) {
+        try {
+          record.decimalOdds = normalizeOddsToDecimal(record.rawOdds, record.format);
+        } catch (error) {
+          rowErrors.push(error.message);
+        }
+      }
+      if (rowErrors.length) {
+        errors.push("Line " + row.line + ": " + rowErrors.join("; ") + ".");
+        return;
+      }
+      record.timestamp = new Date(record.timestamp).toISOString();
+      const identity = oddsRecordIdentity(record);
+      if (seen.has(identity)) {
+        errors.push("Line " + row.line + ": duplicate source, event, market, selection, and timestamp.");
+        return;
+      }
+      seen.add(identity);
+      records.push(record);
+    });
+    return errors.length ? { records: [], errors } : { records, errors: [] };
+  }
+
+  function oddsRecordIdentity(record) {
+    return JSON.stringify([
+      normalizeText(record.sport), normalizeText(record.event), normalizeText(record.market),
+      normalizeText(record.selection), normalizeText(record.source), record.timestamp
+    ]);
+  }
+
+  function oddsMovement(first, latest) {
+    const movementPct = (latest - first) / first * 100;
+    return {
+      movementPct,
+      trend: Math.abs(movementPct) <= ODDS_STABLE_THRESHOLD_PERCENT ? "stable" : movementPct > 0 ? "rising" : "falling"
+    };
+  }
+
+  function aggregateOddsTrends(records) {
+    if (!Array.isArray(records) || !records.every(validOddsRecord)) {
+      throw new TypeError("Odds history must contain validated odds records.");
+    }
+    const groups = new Map();
+    records.forEach(record => {
+      const identity = JSON.stringify([
+        normalizeText(record.sport), normalizeText(record.event),
+        normalizeText(record.market), normalizeText(record.selection)
+      ]);
+      if (!groups.has(identity)) {
+        groups.set(identity, {
+          sport: record.sport, event: record.event, market: record.market, selection: record.selection,
+          sourceQuotes: new Map()
+        });
+      }
+      const group = groups.get(identity);
+      const sourceKey = normalizeText(record.source);
+      if (!group.sourceQuotes.has(sourceKey)) {
+        group.sourceQuotes.set(sourceKey, { source: record.source, byTimestamp: new Map() });
+      }
+      const source = group.sourceQuotes.get(sourceKey);
+      const quotes = source.byTimestamp.get(record.timestamp) || new Set();
+      quotes.add(record.decimalOdds);
+      source.byTimestamp.set(record.timestamp, quotes);
+    });
+
+    return [...groups.values()].map(group => {
+      const sources = [], excludedObservations = [];
+      for (const source of group.sourceQuotes.values()) {
+        const quotes = [];
+        source.byTimestamp.forEach((values, timestamp) => {
+          if (values.size !== 1) {
+            excludedObservations.push({ source: source.source, timestamp, reason: "conflicting quotes at the same timestamp" });
+          } else {
+            quotes.push({ timestamp, decimalOdds: [...values][0] });
+          }
+        });
+        quotes.sort((first, second) => Date.parse(first.timestamp) - Date.parse(second.timestamp));
+        if (!quotes.length) continue;
+        const first = quotes[0], latest = quotes[quotes.length - 1];
+        const movement = quotes.length > 1 ? oddsMovement(first.decimalOdds, latest.decimalOdds) : null;
+        sources.push({
+          source: source.source, observations: quotes.length,
+          firstTimestamp: first.timestamp, latestTimestamp: latest.timestamp,
+          firstOdds: first.decimalOdds, latestOdds: latest.decimalOdds,
+          movementPct: movement ? movement.movementPct : null,
+          trend: movement ? movement.trend : "insufficient-history"
+        });
+      }
+      sources.sort((first, second) => first.source.localeCompare(second.source));
+      const observations = sources.flatMap(source => [source.firstTimestamp, source.latestTimestamp]).sort();
+      const movementSources = sources.filter(source => source.observations > 1);
+      const currentOdds = sources.map(source => source.latestOdds);
+      const firstMovementAverage = movementSources.length
+        ? movementSources.reduce((sum, source) => sum + source.firstOdds, 0) / movementSources.length : null;
+      const latestMovementAverage = movementSources.length
+        ? movementSources.reduce((sum, source) => sum + source.latestOdds, 0) / movementSources.length : null;
+      const consensusMovement = movementSources.length ? oddsMovement(firstMovementAverage, latestMovementAverage) : null;
+      return {
+        sport: group.sport, event: group.event, market: group.market, selection: group.selection,
+        sourceCount: sources.length,
+        firstObserved: observations[0] || "",
+        latestObserved: observations[observations.length - 1] || "",
+        spanMs: observations.length > 1 ? Date.parse(observations[observations.length - 1]) - Date.parse(observations[0]) : 0,
+        currentAverage: currentOdds.length ? currentOdds.reduce((sum, value) => sum + value, 0) / currentOdds.length : null,
+        movementSourceCount: movementSources.length,
+        firstAverage: firstMovementAverage,
+        latestMovementAverage,
+        movementPct: consensusMovement ? consensusMovement.movementPct : null,
+        trend: consensusMovement ? consensusMovement.trend : "insufficient-history",
+        sources,
+        excludedObservations
+      };
+    }).sort((first, second) =>
+      first.sport.localeCompare(second.sport) || first.event.localeCompare(second.event) ||
+      first.market.localeCompare(second.market) || first.selection.localeCompare(second.selection)
+    );
+  }
+
   function ageAt(birthday, onDate) {
     const birth = dateFromParts(birthday);
     const at = dateFromParts(onDate);
@@ -664,8 +985,11 @@
     gcd,
     loShuGrid,
     makeSigilSvg,
+    aggregateOddsTrends,
     analyzeFootballMatch,
     analyzeJerseyNumber,
+    normalizeOddsToDecimal,
+    parseOddsCsv,
     parseFootballRosterCsv,
     footballDateKeys,
     nameNumerology,
@@ -680,7 +1004,9 @@
     phraseMatches,
     primeAnalysis,
     reduceNumber,
-    safeReadArray
+    safeReadArray,
+    safeReadOddsRecords,
+    validOddsRecord
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.NumberReaderAnalysis = api;
