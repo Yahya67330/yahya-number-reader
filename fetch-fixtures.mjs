@@ -4,6 +4,7 @@
 // Run by the GitHub workflows. No API key needed.
 import fs from "node:fs";
 import path from "node:path";
+import OpenLigaDB from "./openligadb.js";
 
 const FEEDS = [
   { lg: "ligue1",     p: "soccer/fra.1" },
@@ -35,6 +36,7 @@ const YEARS = Math.max(1, Math.min(6, parseInt(args[1], 10) || 3));
 const DIR = process.env.NR_DIR || ".";
 const OUT = path.join(DIR, "fixtures.json");
 const HIST_OUT = path.join(DIR, "history.json");
+const OPENLIGA_OUT = path.join(DIR, "openligadb.json");
 const KEEP_DAYS = 14;
 const DAY = 86400000;
 const now = Date.now();
@@ -160,6 +162,8 @@ try { old = JSON.parse(fs.readFileSync(OUT, "utf8")); } catch (e) { /* first run
 const byId = new Map((old.matches || []).map(m => [m.id, m]));
 
 const days = [-2, -1, 0, 1].map(o => ymd(new Date(now + o * DAY)));
+const cutoff = dateFmt.format(new Date(now - KEEP_DAYS * DAY));
+const endDate = dateFmt.format(new Date(now + 14 * DAY));
 let okFeeds = 0;
 for (const feed of FEEDS) {
   let got = false;
@@ -175,9 +179,8 @@ for (const feed of FEEDS) {
   if (got) okFeeds++;
   else console.error("No data for", feed.lg);
 }
-if (!okFeeds) { console.error("All feeds failed, keeping the old file."); process.exit(1); }
+if (!okFeeds) { console.error("All ESPN feeds failed, keeping the old file."); process.exit(1); }
 
-const cutoff = dateFmt.format(new Date(now - KEEP_DAYS * DAY));
 const matches = [...byId.values()]
   .filter(m => m.date >= cutoff)
   .sort((x, y) => (x.date + x.t + x.lg + x.h).localeCompare(y.date + y.t + y.lg + y.h));
@@ -189,3 +192,42 @@ if (JSON.stringify(matches) === JSON.stringify(old.matches || [])) {
   console.log("Wrote", matches.length, "matches from", okFeeds, "of", FEEDS.length, "feeds.");
 }
 console.log("History: added", addHist(matches), "finished matches.");
+
+let oldOpenLiga = { matches: [] };
+try { oldOpenLiga = JSON.parse(fs.readFileSync(OPENLIGA_OUT, "utf8")); } catch (e) { /* first run */ }
+const openLigaById = new Map((oldOpenLiga.matches || []).map(match => [match.id, match]));
+let openLigaSuccesses = 0;
+const season = OpenLigaDB.seasonForDate(new Date(now));
+const openLigaFeeds = OpenLigaDB.feedsForSeason(season);
+for (const feed of openLigaFeeds) {
+  const data = await get(`https://api.openligadb.de/getmatchdata/${feed.shortcut}/${feed.season}`);
+  if (!Array.isArray(data)) {
+    console.error("Could not load OpenLigaDB data for", feed.league, feed.season, "- keeping cached matches.");
+    continue;
+  }
+  openLigaSuccesses++;
+  for (const [id, match] of openLigaById) {
+    if (match.lg === feed.league) openLigaById.delete(id);
+  }
+  data.forEach(item => {
+    const match = OpenLigaDB.parseMatch(item, feed.league);
+    if (match && match.date >= cutoff && match.date <= endDate) openLigaById.set(match.id, match);
+  });
+}
+const openLigaMatches = [...openLigaById.values()]
+  .filter(match => match.date >= cutoff && match.date <= endDate)
+  .sort((x, y) => (x.date + x.t + x.lg + x.h).localeCompare(y.date + y.t + y.lg + y.h));
+const openLigaChanged = JSON.stringify(openLigaMatches) !== JSON.stringify(oldOpenLiga.matches || []);
+const openLigaData = {
+  source: "OpenLigaDB (https://www.openligadb.de)",
+  license: "ODbL 1.0",
+  licenseUrl: "https://www.openligadb.de/lizenz",
+  updated: openLigaChanged ? new Date(now).toISOString() : oldOpenLiga.updated || null,
+  matches: openLigaMatches
+};
+if (openLigaChanged || openLigaSuccesses === 0 && !fs.existsSync(OPENLIGA_OUT)) {
+  fs.writeFileSync(OPENLIGA_OUT, JSON.stringify(openLigaData, null, 1) + "\n");
+  console.log("Wrote", openLigaMatches.length, "OpenLigaDB matches from", openLigaSuccesses, "of", openLigaFeeds.length, "feeds.");
+} else {
+  console.log("OpenLigaDB:", openLigaMatches.length, "cached matches from", openLigaSuccesses, "of", openLigaFeeds.length, "feeds.");
+}
