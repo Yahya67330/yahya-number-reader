@@ -1,0 +1,29 @@
+name: Update odds
+on:
+  schedule:
+    - cron: "35 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: odds-collection-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch daily odds
+        run: node fetch-odds.mjs
+        env:
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+      - name: Commit changed odds history
+        run: |
+          git config user.name fixtures-bot
+          git config user.email fixtures-bot@users.noreply.github.com
+          git add odds.json
+          git diff --cached --quiet || (git commit -m 'Update daily odds history' && git pull --rebase && git push)
