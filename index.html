@@ -202,6 +202,7 @@ Deportivo v Barcelona
 Como v Juventus
 Dortmund v Leverkusen
 Lyon v Monaco</textarea>
+    <p class="note">Market context is linked only when the CSV uses Football, the selected date, and the same home/away team names in its Event field. Market data stays separate from numerology.</p>
     <button class="go" id="runf">Read matches</button>
     <div id="outf"></div>
   </section>
@@ -524,13 +525,16 @@ function runFootball(){
     items.push({h,a,hv,av,hr,ar,call,why});
   });
   lastF={date:k.d,items:items.filter(i=>!i.err)};
+  let marketIndex=0;
   $("outf").innerHTML=items.length?items.map(i=>i.err?
     '<div class="card"><div class="why">Could not read “'+esc(i.line)+'”. Use “Home v Away”.</div></div>':
     '<div class="card"><div class="row"><span class="teams">'+esc(i.h)+" v "+esc(i.a)+'</span></div>'+
     '<div class="vals">'+esc(i.h)+" "+i.hv+" → "+i.hr+" · "+esc(i.a)+" "+i.av+" → "+i.ar+'</div>'+
-    '<div class="call"><span>'+(i.call==="H"?esc(i.h):i.call==="A"?esc(i.a):"Draw")+'</span></div><div class="why">'+i.why+'</div></div>'
+    '<div class="call"><span>'+(i.call==="H"?esc(i.h):i.call==="A"?esc(i.a):"Draw")+'</span></div><div class="why">'+i.why+'</div>'+
+    '<div data-football-odds-index="'+marketIndex+++'"></div></div>'
   ).join("")+'<button class="ghost" id="savef">Save these picks to the log</button>':
   '<p class="note">Add at least one match.</p>';
+  renderFootballOddsContexts();
   const b=$("savef");if(b)b.onclick=()=>saveF(b);
 }
 function saveF(b){
@@ -619,6 +623,37 @@ function formatOddsSpan(milliseconds){
 function oddsTrendLabel(trend){
   return ({rising:"Rising",falling:"Falling",stable:"Stable","insufficient-history":"Insufficient history"})[trend]||"Insufficient history";
 }
+function renderFootballOddsContexts(){
+  if(!lastF)return;
+  const trends=NumberReaderAnalysis.aggregateOddsTrends(oddsRecords);
+  document.querySelectorAll("#outf [data-football-odds-index]").forEach(container=>{
+    const item=lastF.items[Number(container.dataset.footballOddsIndex)];
+    if(!item)return;
+    const matches=NumberReaderAnalysis.footballOddsTrendsForMatch(trends,item.h,item.a,lastF.date);
+    if(!matches.length){
+      container.innerHTML='<div class="card"><h4>'+translateOddsText("Market context (not numerology)")+'</h4><p class="note">'+
+        translateOddsText("No saved market data matches this football event and date. Import a Football CSV using the same team names and event date.")+'</p></div>';
+      return;
+    }
+    container.innerHTML=matches.map(trend=>{
+      const freshness=NumberReaderAnalysis.oddsTrendFreshness(trend);
+      const freshnessNote=freshness==="stale"?
+        '<p class="note">'+translateOddsText("Market data is older than 24 hours; treat it as stale.")+'</p>':
+        freshness==="unknown"?'<p class="note">'+translateOddsText("Market timestamp unavailable; freshness cannot be confirmed.")+'</p>':"";
+      const movement=trend.movementPct===null?translateOddsText("Insufficient history"):
+        translateOddsText(oddsTrendLabel(trend.trend))+" · "+trend.movementPct.toFixed(2)+"%";
+      const sources=trend.sources.map(source=>'<div class="why">'+esc(source.source)+': '+
+        translateOddsText("Latest quote: ") +formatDecimalOdds(source.latestOdds)+' · '+formatOddsTimestamp(source.latestTimestamp)+'</div>').join("");
+      return '<div class="card"><h4>'+translateOddsText("Market context (not numerology)")+'</h4>'+
+        '<div class="vals">'+esc(trend.market)+' · '+esc(trend.selection)+'</div>'+
+        '<div class="stat"><span>'+translateOddsText("Latest average (decimal odds)")+'</span><b>'+
+        (trend.currentAverage===null?"—":formatDecimalOdds(trend.currentAverage))+'</b></div>'+
+        '<div class="stat"><span>'+translateOddsText("Odds movement (not a prediction)")+'</span><b>'+movement+'</b></div>'+
+        '<div class="why">'+translateOddsText("Latest snapshot: ")+(trend.latestObserved?formatOddsTimestamp(trend.latestObserved):"—")+
+        ' · '+translateOddsText("Compatible sources")+": "+trend.sourceCount+'</div>'+sources+freshnessNote+'</div>';
+    }).join("");
+  });
+}
 function renderOddsSportOptions(){
   const select=$("odds-sport-filter"),selected=select.value;
   const sports=[...new Map(oddsRecords.map(record=>[NumberReaderAnalysis.normalizeText(record.sport),record.sport])).entries()]
@@ -681,7 +716,7 @@ async function importOddsHistory(){
     if(merged.size>MAX_SAVED_ODDS_RECORDS){status.textContent=translateOddsText("Saved odds history would exceed the 10000-record limit.");return}
     const next=[...merged.values()];
     localStorage.setItem(ODDS_STORAGE_KEY,JSON.stringify(next));
-    oddsRecords=next;renderOddsSportOptions();renderOddsTrends();
+    oddsRecords=next;renderOddsSportOptions();renderOddsTrends();renderFootballOddsContexts();
     const imported=parsed.records.length-duplicates,importLabel=imported===1?"new odds row imported":"new odds rows imported";
     const duplicateLabel=duplicates===1?"duplicate skipped":"duplicates skipped";
     status.textContent=imported+" "+importLabel+"; "+duplicates+" "+duplicateLabel+".";
@@ -693,7 +728,7 @@ function clearOddsHistory(){
   if(!window.confirm(translateOddsText("Clear all saved odds history from this device?")))return;
   try{
     localStorage.removeItem(ODDS_STORAGE_KEY);
-    oddsRecords=[];oddsReadWarning="";renderOddsSportOptions();renderOddsTrends();
+    oddsRecords=[];oddsReadWarning="";renderOddsSportOptions();renderOddsTrends();renderFootballOddsContexts();
     $("odds-status").textContent=translateOddsText("Saved odds history cleared.");
   }catch(error){
     $("odds-status").textContent=translateOddsText("Could not clear saved odds history: ")+(error.message||"storage unavailable");
