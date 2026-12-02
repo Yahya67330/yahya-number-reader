@@ -2,13 +2,14 @@
 (function(){
 const html=`<div class="card full" id="dc-card">
   <h3>Match decoder sheet</h3>
-  <p class="note">Pattern sheet for entertainment. Pick any game of the selected date: the sheet builds itself. It compares the links found with random numbers; it does not predict outcomes or give betting advice.</p>
-  <label for="dc-match">Game of the day</label>
-  <select id="dc-match"><option value="">Loading…</option></select>
+  <p class="note">Pattern sheet for entertainment. Every game of the selected date (today by default) is decoded automatically: just open one. It compares the links found with random numbers; it does not predict outcomes or give betting advice.</p>
+  <label for="dc-match" hidden>Game of the day</label>
+  <select id="dc-match" hidden><option value="">Loading…</option></select>
   <p class="note" id="dc-status" aria-live="polite"></p>
-  <pre id="dc-out" class="why" style="white-space:pre-wrap;margin-top:12px;font:13px/1.55 ui-monospace,monospace" aria-live="polite"></pre>
-  <button class="ghost" id="dc-copy" type="button">Copy the sheet</button>
-  <details style="margin-top:12px"><summary>Edit details (coach, referee, dates, target score…)</summary>
+  <div id="dc-all"></div>
+  <pre id="dc-out" hidden class="why" style="white-space:pre-wrap;margin-top:12px;font:13px/1.55 ui-monospace,monospace" aria-live="polite"></pre>
+  <button class="ghost" id="dc-copy" type="button">Copy all sheets</button>
+  <details style="margin-top:12px"><summary>Settings (target score, extra words, coach, referee…)</summary>
   <div class="analysis-grid">
     <div><label for="dc-home">Home team</label><input id="dc-home" autocomplete="off"></div>
     <div><label for="dc-away">Away team</label><input id="dc-away" autocomplete="off"></div>
@@ -23,7 +24,7 @@ const html=`<div class="card full" id="dc-card">
     <div class="full"><label for="dc-targets">Extra target numbers (comma separated)</label><input id="dc-targets" placeholder="26, 33"></div>
   </div>
   <label class="inline-field"><input type="checkbox" id="dc-world" checked> Include world dates (pandemic, election, Queen, Pope)</label>
-  <button class="go" id="dc-run" type="button">Rebuild the sheet</button>
+  <button class="go" id="dc-run" type="button">Rebuild all games</button>
   </details>
 </div>
 `;
@@ -68,10 +69,14 @@ if(dt.slice(0,4)!==String(y)){const ga=gap(y+"-"+dt.slice(5),date);if(ga)add(lb+
 const refs=lines("dc-dates").filter(r=>okd(r[1]));
 if(refs.length){o.push("",L("GAPS","ÉCARTS"));refs.forEach(([l,dt])=>ref(l,dt))}
 if(g("dc-world").checked){o.push("",L("WORLD DATES","DATES MONDIALES"));ANCH.forEach(([l,dt])=>ref(l,dt))}
-const cb=g("dc-cb").value;saveCoach();
-if(okd(cb)){const age=gap(cb,date),bd=doy(cb);let nx=y+"-"+cb.slice(5);if(U(nx)<U(date))nx=(y+1)+"-"+cb.slice(5);const to=gap(date,nx);
-o.push("",L("COACH","ENTRAÎNEUR"),"  "+age+L(" days · born on day "," jours · né le jour ")+bd+L(" · birthday in "," · anniversaire dans ")+to+L(" d"," j")+" · "+ymd(cb,date));
-add("coach age (days)",age);add("coach birth day",bd);add("days to birthday",to)}
+saveCoach();
+const COL=coachList();
+if(COL.length){o.push("",L("COACHES","ENTRAÎNEURS"));COL.forEach(c=>{
+let ln="  "+c.coach+" ("+c.team+")";
+if(okd(c.birth)){const age=gap(c.birth,date),bd=doy(c.birth);let nx=y+"-"+c.birth.slice(5);if(U(nx)<U(date))nx=(y+1)+"-"+c.birth.slice(5);const to=gap(date,nx);
+ln+=" : "+age+L(" days · born on day "," jours · né le jour ")+bd+L(" · birthday in "," · anniversaire dans ")+to+L(" d"," j")+" · "+ymd(c.birth,date);
+add(c.coach+" age (days)",age);add(c.coach+" birth day",bd);add(c.coach+" days to birthday",to)}
+o.push(ln)})}
 const rec=lines("dc-rec");
 if(rec.length){o.push("",L("RECORDS","BILANS"));rec.forEach(([l,s])=>{const n=s.split(/\D+/).filter(Boolean);if(n.length<2)return;
 const cc=+n.join(""),pts=n.length===3?3*n[0]+ +n[1]:null,dd=[];
@@ -79,7 +84,7 @@ for(let i=1;i<n.length;i++){const mo=+n.slice(0,i).join(""),da=+n.slice(i).join(
 o.push("  "+l+" "+s+" : "+cc+(pts!==null?" · "+L("points ","points ")+pts:"")+(dd.length?" · "+L("date: ","date : ")+dd.join(" / "):""));
 add(l+" (concat)",cc);if(pts!==null)add(l+" (points)",pts)})}
 // Gématrie : réutilise val() et CIPHERS du site
-const names=[["",g("dc-home").value],["",g("dc-away").value],["",g("dc-coach").value],["",g("dc-ref").value]];
+const names=[["",g("dc-home").value],["",g("dc-away").value],...coachList().map(c=>["",c.coach]),["",g("dc-ref").value]];
 const words=["Queen","Satan","War","Draw","Time","Covid",...g("dc-words").value.split("\n").map(x=>x.trim()).filter(Boolean)].map(w=>["",w]);
 o.push("",L("GEMATRIA","GÉMATRIE"));
 [...names,...words].forEach(([,n])=>{if(!letters(n))return;
@@ -136,6 +141,56 @@ g("dc-cteam").value=ch||!ca?"h":"a";g("dc-coach").value=c?c.coach:"";g("dc-cb").
 g("dc-status").textContent=MS.length+L(" match(es) found. Sheet built from local data: "+h2h.length+" past meetings. Coach and referee are not in the local files: type them once, the coach is remembered."," match(s) trouvé(s). Fiche construite avec les données locales : "+h2h.length+" rencontres passées. Entraîneur et arbitre ne sont pas dans les fichiers locaux : saisissez-les une fois, l'entraîneur est mémorisé.");
 run();
 }
+// ===== Entraîneurs automatiques (Wikidata) =====
+let CO={};
+const WK="nreader-coaches-wd";
+const wdc=()=>{try{return JSON.parse(localStorage.getItem(WK)||"{}")||{}}catch(e){return {}}};
+const wj=async q=>{const r=await fetch("https://www.wikidata.org/w/api.php?"+q+"&format=json&origin=*");if(!r.ok)throw new Error(r.status);return r.json()};
+async function wdCoach(team){
+const k=nk(team),C=wdc(),hit=C[k];
+if(hit&&Date.now()-hit.t<(hit.coach?6048e5:216e5))return hit.coach?hit:null;
+let rec={coach:"",birth:"",t:Date.now()};
+try{
+const sr=(await wj("action=wbsearchentities&type=item&language=en&limit=8&search="+encodeURIComponent(team))).search||[];
+const cand=sr.find(x=>/(football|soccer|basketball|hockey|baseball)\s+(club|team)/i.test(x.description||""))||sr.find(x=>/\b(club|team)\b/i.test(x.description||""));
+if(cand){
+const e=(await wj("action=wbgetentities&props=claims&ids="+cand.id)).entities||{},P=((e[cand.id]||{}).claims||{}).P286||[];
+const st=c=>{const q=c.qualifiers&&c.qualifiers.P580;return q&&q[0]&&q[0].datavalue?q[0].datavalue.value.time:""};
+const cur=P.filter(c=>!(c.qualifiers&&c.qualifiers.P582)&&c.mainsnak&&c.mainsnak.datavalue).sort((x,y)=>st(y).localeCompare(st(x)));
+if(cur.length){
+const id=cur[0].mainsnak.datavalue.value.id,en=((await wj("action=wbgetentities&props=labels|claims&languages=en&ids="+id)).entities||{})[id]||{};
+const b=(((en.claims||{}).P569||[])[0]||{}).mainsnak,bt=b&&b.datavalue?b.datavalue.value.time:"",m=String(bt).match(/^\+?(\d{4})-(\d{2})-(\d{2})/);
+rec={coach:en.labels&&en.labels.en?en.labels.en.value:"",birth:m&&m[2]!=="00"&&m[3]!=="00"?m[1]+"-"+m[2]+"-"+m[3]:"",t:Date.now()}}}
+}catch(e){}
+try{const W=wdc();W[k]=rec;localStorage.setItem(WK,JSON.stringify(W))}catch(e){}
+return rec.coach?rec:null}
+function coachList(){const out=[],seen=new Set();
+[[g("dc-home").value,"h"],[g("dc-away").value,"a"]].forEach(([t,sd])=>{if(!t)return;const k=nk(t),w=wdc()[k];let c=null;
+if(g("dc-cteam").value===sd&&g("dc-coach").value.trim())c={coach:g("dc-coach").value.trim(),birth:g("dc-cb").value};
+else c=mem()[k]||CO[k]||(w&&w.coach?w:null);
+if(c&&c.coach&&!seen.has(c.coach)){seen.add(c.coach);out.push({team:t,coach:c.coach,birth:c.birth||""})}});return out}
+async function prefetch(){
+const fresh=t=>{const w=wdc()[nk(t)];return w&&Date.now()-w.t<(w.coach?6048e5:216e5)};
+const teams=[...new Set(MS.flatMap(m=>[m.h,m.a]))].filter(t=>t&&!mem()[nk(t)]&&!fresh(t)).slice(0,40);
+if(!teams.length)return;
+let found=0,i=0;
+const w=async()=>{while(i<teams.length){const t=teams[i++],r=await wdCoach(t);if(r&&r.coach){CO[nk(t)]=r;found++}}};
+await Promise.all([w(),w(),w(),w()]);
+if(found){await batch();g("dc-status").textContent+=" "+found+L(" coaches loaded automatically (Wikidata)."," entraîneurs chargés automatiquement (Wikidata).")}
+}
+const lgnA=c=>(LGS.find(l=>l[0]===c)||[])[1]||({nba:"NBA",nhl:"NHL",mlb:"MLB"})[c]||String(c||"").toUpperCase();
+let ALLTXT="";
+async function batch(){
+const box=g("dc-all"),st=g("dc-status");box.innerHTML="";ALLTXT="";
+for(let i=0;i<MS.length;i++){
+g("dc-match").value=String(i);autofill();
+const m=MS[i],txt=g("dc-out").textContent;
+ALLTXT+="=== "+m.h+" v "+m.a+" ===\n"+txt+"\n\n";
+const top=(txt.split("\n").filter(l=>/×\d+ ←/.test(l))[0]||"").trim();
+box.insertAdjacentHTML("beforeend",'<details class="card"><summary><b>'+esc((m.t?m.t+" ":"")+m.h+" v "+m.a)+'</b> <span class="vals">'+esc(lgnA(m.lg))+'</span></summary><div class="why">'+esc(top)+'</div><pre class="why" style="white-space:pre-wrap;font:13px/1.55 ui-monospace,monospace">'+esc(txt)+'</pre></details>');
+await new Promise(r=>setTimeout(r,0));}
+st.textContent=MS.length+L(" games decoded automatically for "," matchs décodés automatiquement pour ")+keys().d+L(". Tap a game to open its sheet.",". Touchez un match pour ouvrir sa fiche.");
+}
 async function loadMatches(){
 const st=g("dc-status"),d=keys().d;st.textContent=L("Loading local matches…","Chargement des matchs locaux…");
 let fx=[],hi=[];
@@ -145,14 +200,14 @@ POOL=fx.filter(m=>m.st==="post"&&Number.isFinite(m.hs)&&Number.isFinite(m.as)).m
 const lgn=c=>(LGS.find(l=>l[0]===c)||[])[1]||({nba:"NBA",nhl:"NHL",mlb:"MLB"})[c]||String(c||"").toUpperCase();
 MS=fx.filter(m=>m.date===d&&m.st!=="off").sort((x,y)=>lgn(x.lg).localeCompare(lgn(y.lg))||String(x.t||"").localeCompare(String(y.t||"")));
 g("dc-match").innerHTML=MS.length?MS.map((m,i)=>(i===0||m.lg!==MS[i-1].lg?(i?'</optgroup>':'')+'<optgroup label="'+esc(lgn(m.lg))+'">':'')+'<option value="'+i+'">'+esc((m.t?m.t+" ":"")+m.h+" v "+m.a+(m.st==="post"&&Number.isFinite(m.hs)?" · "+m.hs+"–"+m.as:""))+'</option>').join("")+'</optgroup>':'<option value="">'+L("No local match on this date","Aucun match local à cette date")+'</option>';
-if(!MS.length){st.textContent=L("No local match for "+d+". Pick another date above, or fill the fields by hand.","Aucun match local pour "+d+". Changez la date ci-dessus ou remplissez à la main.");return}
+if(!MS.length){g("dc-all").innerHTML="";st.textContent=L("No local match for "+d+". Pick another date above, or fill the fields by hand.","Aucun match local pour "+d+". Changez la date ci-dessus ou remplissez à la main.");return}
 const p=g("fin").value.split("\n")[0].split(/\s+(?:vs?\.?|-|–|—)\s+/i),k=MS.findIndex(m=>p.length>1&&same(m.h,p[0])&&same(m.a,p[1]));
-g("dc-match").value=String(k>=0?k:0);autofill();
+await batch();prefetch();
 }
 g("dc-match").onchange=autofill;
 document.getElementById("date").addEventListener("change",loadMatches);
 document.getElementById("t-a").addEventListener("click",()=>{if(!MS.length)loadMatches()});
 loadMatches();
-g("dc-run").onclick=run;
-g("dc-copy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(g("dc-out").textContent);
+g("dc-run").onclick=()=>MS.length?batch():loadMatches();
+g("dc-copy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(ALLTXT||g("dc-out").textContent);
 })();
