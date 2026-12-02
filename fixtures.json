@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T15:55:34.432Z",
+ "updated": "2026-12-02T10:22:41.940Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -2037,10 +2037,10 @@
    "t": "18:00",
    "h": "Holstein Kiel",
    "a": "Cologne",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "dfb_pokal-401932937",
@@ -2049,10 +2049,10 @@
    "t": "18:00",
    "h": "Stuttgart",
    "a": "D Dresden",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "copa_del_rey-401936411",
@@ -2061,10 +2061,10 @@
    "t": "19:00",
    "h": "Antequera CF",
    "a": "Levante",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "copa_del_rey-401936401",
@@ -2073,10 +2073,10 @@
    "t": "19:00",
    "h": "Reus FCR",
    "a": "Racing",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "copa_del_rey-401936417",
@@ -2085,10 +2085,10 @@
    "t": "19:30",
    "h": "Huesca",
    "a": "Girona",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936424",
@@ -2097,10 +2097,10 @@
    "t": "20:00",
    "h": "Albacete",
    "a": "Las Palmas",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "copa_del_rey-401936422",
@@ -2109,10 +2109,10 @@
    "t": "20:00",
    "h": "Ponferradina",
    "a": "FC Andorra",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "dfb_pokal-401932935",
@@ -2121,10 +2121,10 @@
    "t": "20:45",
    "h": "Bayern",
    "a": "Hertha",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 6,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "dfb_pokal-401932915",
@@ -2133,10 +2133,10 @@
    "t": "20:45",
    "h": "Gladbach",
    "a": "Darmstadt",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936400",
@@ -2145,10 +2145,10 @@
    "t": "21:00",
    "h": "Europa",
    "a": "Rayo",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 4,
+   "res": "D"
   },
   {
    "id": "copa_del_rey-401936406",
@@ -2157,10 +2157,10 @@
    "t": "21:00",
    "h": "Extremadura",
    "a": "Betis",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936408",
@@ -2169,10 +2169,10 @@
    "t": "21:00",
    "h": "FC Cartagena",
    "a": "Elche",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 3,
+   "res": "H"
   },
   {
    "id": "copa_del_rey-401936397",
@@ -2181,10 +2181,10 @@
    "t": "21:00",
    "h": "Gim. Torrelavega",
    "a": "Alavés",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936399",
@@ -2193,10 +2193,10 @@
    "t": "21:00",
    "h": "Numancia",
    "a": "Athletic",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "coppa_italia-401912257",
@@ -2205,10 +2205,10 @@
    "t": "21:00",
    "h": "Inter Milan",
    "a": "Genoa",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "pl-401879221",
@@ -2217,10 +2217,10 @@
    "t": "21:00",
    "h": "Coventry",
    "a": "Ipswich",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "nba-401910069",
@@ -2229,10 +2229,10 @@
    "t": "01:00",
    "h": "76ers",
    "a": "Grizzlies",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 103,
+   "as": 97,
+   "res": "H"
   },
   {
    "id": "nba-401910068",
@@ -2241,10 +2241,10 @@
    "t": "01:00",
    "h": "Cavaliers",
    "a": "Pacers",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 107,
+   "as": 124,
+   "res": "A"
   },
   {
    "id": "nhl-401892834",
@@ -2253,10 +2253,10 @@
    "t": "01:00",
    "h": "Capitals",
    "a": "Canucks",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "nhl-401892833",
@@ -2265,10 +2265,10 @@
    "t": "01:00",
    "h": "Islanders",
    "a": "Panthers",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 6,
+   "res": "A"
   },
   {
    "id": "nhl-401892831",
@@ -2277,10 +2277,10 @@
    "t": "01:00",
    "h": "Red Wings",
    "a": "Flames",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "nba-401910070",
@@ -2289,10 +2289,10 @@
    "t": "01:30",
    "h": "Heat",
    "a": "Hawks",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 105,
+   "as": 100,
+   "res": "H"
   },
   {
    "id": "nhl-401892832",
@@ -2301,10 +2301,10 @@
    "t": "01:30",
    "h": "Devils",
    "a": "Sharks",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "nba-401910071",
@@ -2313,10 +2313,10 @@
    "t": "02:00",
    "h": "Bulls",
    "a": "Knicks",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 123,
+   "as": 117,
+   "res": "H"
   },
   {
    "id": "nhl-401892835",
@@ -2325,10 +2325,10 @@
    "t": "02:00",
    "h": "Bruins",
    "a": "Avalanche",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 6,
+   "res": "A"
   },
   {
    "id": "nhl-401892836",
@@ -2337,10 +2337,10 @@
    "t": "02:00",
    "h": "Oilers",
    "a": "Sabres",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "nba-401910072",
@@ -2349,10 +2349,10 @@
    "t": "02:30",
    "h": "Rockets",
    "a": "Raptors",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 119,
+   "as": 114,
+   "res": "H"
   },
   {
    "id": "nba-401910073",
@@ -2361,10 +2361,10 @@
    "t": "03:00",
    "h": "Suns",
    "a": "Clippers",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 94,
+   "as": 104,
+   "res": "A"
   },
   {
    "id": "nhl-401892837",
@@ -2373,10 +2373,10 @@
    "t": "03:40",
    "h": "Kraken",
    "a": "Stars",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "nba-401910075",
@@ -2385,10 +2385,10 @@
    "t": "04:00",
    "h": "Warriors",
    "a": "Jazz",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 110,
+   "as": 114,
+   "res": "A"
   },
   {
    "id": "nhl-401892838",
@@ -2397,10 +2397,10 @@
    "t": "04:00",
    "h": "Ducks",
    "a": "Wild",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 5,
+   "res": "A"
   },
   {
    "id": "nhl-401892839",
@@ -2409,10 +2409,10 @@
    "t": "04:00",
    "h": "Kings",
    "a": "Golden Knights",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 3,
+   "res": "H"
   },
   {
    "id": "nba-401910074",
@@ -2421,10 +2421,10 @@
    "t": "05:00",
    "h": "Trail Blazers",
    "a": "Timberwolves",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 104,
+   "as": 113,
+   "res": "A"
   },
   {
    "id": "dfb_pokal-401932917",
@@ -2913,6 +2913,282 @@
    "t": "04:30",
    "h": "Clippers",
    "a": "Timberwolves",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "copa_del_rey-401936409",
+   "lg": "copa_del_rey",
+   "date": "2026-12-03",
+   "t": "19:00",
+   "h": "Atl Paso",
+   "a": "Sevilla",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "copa_del_rey-401936420",
+   "lg": "copa_del_rey",
+   "date": "2026-12-03",
+   "t": "19:00",
+   "h": "Real Ávila",
+   "a": "Getafe",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "copa_del_rey-401936418",
+   "lg": "copa_del_rey",
+   "date": "2026-12-03",
+   "t": "21:00",
+   "h": "Amorebieta",
+   "a": "Osasuna",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "copa_del_rey-401936407",
+   "lg": "copa_del_rey",
+   "date": "2026-12-03",
+   "t": "21:00",
+   "h": "Coria",
+   "a": "Málaga",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "copa_del_rey-401936410",
+   "lg": "copa_del_rey",
+   "date": "2026-12-03",
+   "t": "21:00",
+   "h": "Real Jaen CF",
+   "a": "Valencia",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "copa_del_rey-401936419",
+   "lg": "copa_del_rey",
+   "date": "2026-12-03",
+   "t": "21:00",
+   "h": "Real Zaragoza",
+   "a": "Burgos",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "coppa_italia-401912261",
+   "lg": "coppa_italia",
+   "date": "2026-12-03",
+   "t": "21:00",
+   "h": "Juventus",
+   "a": "Sassuolo",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "pl-401878749",
+   "lg": "pl",
+   "date": "2026-12-03",
+   "t": "21:00",
+   "h": "Spurs",
+   "a": "Fulham",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892848",
+   "lg": "nhl",
+   "date": "2026-12-04",
+   "t": "01:00",
+   "h": "Hurricanes",
+   "a": "Blue Jackets",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892843",
+   "lg": "nhl",
+   "date": "2026-12-04",
+   "t": "01:00",
+   "h": "Maple Leafs",
+   "a": "Panthers",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892846",
+   "lg": "nhl",
+   "date": "2026-12-04",
+   "t": "01:00",
+   "h": "Rangers",
+   "a": "Sharks",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892845",
+   "lg": "nhl",
+   "date": "2026-12-04",
+   "t": "01:00",
+   "h": "Red Wings",
+   "a": "Avalanche",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892844",
+   "lg": "nhl",
+   "date": "2026-12-04",
+   "t": "01:00",
+   "h": "Senators",
+   "a": "Devils",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nba-401910086",
+   "lg": "nba",
+   "date": "2026-12-04",
+   "t": "01:30",
+   "h": "Heat",
+   "a": "Wizards",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892847",
+   "lg": "nhl",
+   "date": "2026-12-04",
+   "t": "01:30",
+   "h": "Flyers",
+   "a": "Islanders",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nba-401910087",
+   "lg": "nba",
+   "date": "2026-12-04",
+   "t": "02:00",
+   "h": "Bulls",
+   "a": "Cavaliers",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892850",
+   "lg": "nhl",
+   "date": "2026-12-04",
+   "t": "02:00",
+   "h": "Flames",
+   "a": "Sabres",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892851",
+   "lg": "nhl",
+   "date": "2026-12-04",
+   "t": "02:00",
+   "h": "Oilers",
+   "a": "Capitals",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892849",
+   "lg": "nhl",
+   "date": "2026-12-04",
+   "t": "02:00",
+   "h": "Predators",
+   "a": "Blackhawks",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nba-401910089",
+   "lg": "nba",
+   "date": "2026-12-04",
+   "t": "04:00",
+   "h": "Trail Blazers",
+   "a": "Jazz",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892853",
+   "lg": "nhl",
+   "date": "2026-12-04",
+   "t": "04:00",
+   "h": "Golden Knights",
+   "a": "Mammoth",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892854",
+   "lg": "nhl",
+   "date": "2026-12-04",
+   "t": "04:00",
+   "h": "Kings",
+   "a": "Wild",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892852",
+   "lg": "nhl",
+   "date": "2026-12-04",
+   "t": "04:00",
+   "h": "Kraken",
+   "a": "Stars",
    "st": "pre",
    "hs": null,
    "as": null,
