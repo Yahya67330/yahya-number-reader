@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T10:22:41.940Z",
+ "updated": "2026-12-02T23:15:28.110Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -2433,10 +2433,10 @@
    "t": "18:00",
    "h": "Kaiserslautern",
    "a": "Freiburg",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "dfb_pokal-401932936",
@@ -2445,10 +2445,10 @@
    "t": "18:00",
    "h": "Leverkusen",
    "a": "RB Leipzig",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 5,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936412",
@@ -2457,10 +2457,10 @@
    "t": "18:30",
    "h": "Ceuta",
    "a": "Cádiz",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936415",
@@ -2469,10 +2469,10 @@
    "t": "19:00",
    "h": "Portugalete",
    "a": "Deportivo",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936423",
@@ -2481,10 +2481,10 @@
    "t": "19:00",
    "h": "Sant Andreu",
    "a": "Eibar",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "laliga-401882698",
@@ -2493,10 +2493,10 @@
    "t": "19:00",
    "h": "Real Sociedad",
    "a": "Real Madrid",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936425",
@@ -2505,10 +2505,10 @@
    "t": "20:00",
    "h": "Almería",
    "a": "Granada",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936402",
@@ -2517,10 +2517,10 @@
    "t": "20:00",
    "h": "CD Sabadell",
    "a": "Gijón",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936433",
@@ -2529,10 +2529,10 @@
    "t": "20:00",
    "h": "Eldense",
    "a": "Tenerife",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936405",
@@ -2541,10 +2541,10 @@
    "t": "20:00",
    "h": "Leonesa",
    "a": "Castellón",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936403",
@@ -2553,10 +2553,10 @@
    "t": "20:00",
    "h": "Mirandés",
    "a": "Leganés",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 4,
+   "res": "H"
   },
   {
    "id": "copa_del_rey-401936404",
@@ -2565,10 +2565,10 @@
    "t": "20:00",
    "h": "Zamora CF",
    "a": "Valladolid",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "pl-401879222",
@@ -2577,10 +2577,10 @@
    "t": "20:30",
    "h": "Chelsea",
    "a": "C Palace",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "pl-401879220",
@@ -2589,10 +2589,10 @@
    "t": "20:30",
    "h": "Hull",
    "a": "Nottm Forest",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "pl-401879219",
@@ -2601,10 +2601,10 @@
    "t": "20:30",
    "h": "Liverpool",
    "a": "Sunderland",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "pl-401879218",
@@ -2613,10 +2613,10 @@
    "t": "20:30",
    "h": "Man City",
    "a": "Leeds",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "dfb_pokal-401932918",
@@ -2625,10 +2625,10 @@
    "t": "20:45",
    "h": "Bochum",
    "a": "Augsburg",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "dfb_pokal-401932916",
@@ -2637,10 +2637,10 @@
    "t": "20:45",
    "h": "Frankfurt",
    "a": "Dortmund",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "copa_del_rey-401936416",
@@ -2649,10 +2649,10 @@
    "t": "21:00",
    "h": "Arosa",
    "a": "Celta Vigo",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "copa_del_rey-401936421",
@@ -2661,10 +2661,10 @@
    "t": "21:00",
    "h": "Rayo Majadahonda",
    "a": "Mallorca",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "copa_del_rey-401936398",
@@ -2673,10 +2673,10 @@
    "t": "21:00",
    "h": "Sestao",
    "a": "Villarreal",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "coppa_italia-401912495",
@@ -2685,10 +2685,10 @@
    "t": "21:00",
    "h": "Como",
    "a": "Cremonese",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "pl-401878751",
@@ -2697,10 +2697,10 @@
    "t": "21:15",
    "h": "Aston Villa",
    "a": "Everton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "pl-401879223",
@@ -2709,10 +2709,10 @@
    "t": "21:15",
    "h": "Bournemouth",
    "a": "Brighton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "pl-401878750",
@@ -2721,10 +2721,10 @@
    "t": "21:15",
    "h": "Brentford",
    "a": "Arsenal",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "pl-401879217",
@@ -2733,10 +2733,10 @@
    "t": "21:15",
    "h": "Newcastle",
    "a": "Man Utd",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "laliga-401882700",
@@ -2745,10 +2745,10 @@
    "t": "21:30",
    "h": "Barcelona",
    "a": "Atlético",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "nba-401910077",
