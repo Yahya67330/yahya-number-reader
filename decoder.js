@@ -1,3 +1,9 @@
+/* diagnostic visible sur téléphone : affiche un message si decoder.js ou oddspicks.js plante */
+(function(){const note=t=>{const m=document.querySelector("main")||document.body,p=document.createElement("p");p.className="note";p.textContent=t;m.appendChild(p);return p};
+const bad=(msg,f,l)=>note("Decoder error: "+msg+(f?" ("+String(f).split("/").pop()+":"+(l||"?")+")":""));
+window.addEventListener("error",e=>{if(/decoder\.js|oddspicks\.js/.test(e.filename||""))bad(e.message,e.filename,e.lineno)});
+window.addEventListener("unhandledrejection",e=>{const m=e.reason&&e.reason.message?e.reason.message:String(e.reason);if(/decoder|oddspicks/.test(String(e.reason&&e.reason.stack||"")))bad(m)});
+const ok=note("decoder.js v3 loaded. Decoder card: Analysis tab. Odds picks: new tab after Odds trends.");setTimeout(()=>ok.remove(),10000)})();
 /* decoder.js : fiche de décodage de match (s'insère toute seule dans Analysis / Numerology) */
 (function(){
 const html=`<div class="card full" id="dc-card">
@@ -211,3 +217,7 @@ loadMatches();
 g("dc-run").onclick=()=>MS.length?batch():loadMatches();
 g("dc-copy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(ALLTXT||g("dc-out").textContent);
 })();
+
+/* charge aussi l'onglet Odds picks (pas besoin de modifier index.html) */
+(function(){if(document.getElementById("t-p")||document.querySelector('script[src="oddspicks.js"]'))return;
+const s=document.createElement("script");s.src="oddspicks.js";document.body.appendChild(s)})();
