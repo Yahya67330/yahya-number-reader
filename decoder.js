@@ -218,6 +218,6 @@ g("dc-run").onclick=()=>MS.length?batch():loadMatches();
 g("dc-copy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(ALLTXT||g("dc-out").textContent);
 })();
 
-/* charge aussi l'onglet Odds picks (pas besoin de modifier index.html) */
-(function(){if(document.getElementById("t-p")||document.querySelector('script[src="oddspicks.js"]'))return;
-const s=document.createElement("script");s.src="oddspicks.js";document.body.appendChild(s)})();
+/* charge aussi l'onglet Odds picks et la Rivalité automatique (pas besoin de modifier index.html) */
+(function(){["oddspicks.js","rivalry-auto.js"].forEach(f=>{if(document.querySelector('script[src="'+f+'"]'))return;
+const s=document.createElement("script");s.src=f;document.body.appendChild(s)})})();
