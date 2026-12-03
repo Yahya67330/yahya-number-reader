@@ -2,6 +2,7 @@
 (function(){
 const $=id=>document.getElementById(id);
 if(!$("t-o")||!$("p-o")||!window.NumberReaderAnalysis)return;
+if($("t-p"))return;
 const FR=()=>document.documentElement.lang==="fr";
 const L=(en,fr)=>FR()?fr:en;
 const btn=document.createElement("button");
