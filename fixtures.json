@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T17:13:31.604Z",
+ "updated": "2026-12-03T23:32:54.311Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -2925,10 +2925,10 @@
    "t": "19:00",
    "h": "Atl Paso",
    "a": "Sevilla",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 8,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936420",
@@ -2937,10 +2937,10 @@
    "t": "19:00",
    "h": "Real Ávila",
    "a": "Getafe",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "copa_del_rey-401936418",
@@ -2949,10 +2949,10 @@
    "t": "21:00",
    "h": "Amorebieta",
    "a": "Osasuna",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936407",
@@ -2961,10 +2961,10 @@
    "t": "21:00",
    "h": "Coria",
    "a": "Málaga",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936410",
@@ -2973,10 +2973,10 @@
    "t": "21:00",
    "h": "Real Jaen CF",
    "a": "Valencia",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401936419",
@@ -2985,10 +2985,10 @@
    "t": "21:00",
    "h": "Real Zaragoza",
    "a": "Burgos",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "coppa_italia-401912261",
@@ -2997,10 +2997,10 @@
    "t": "21:00",
    "h": "Juventus",
    "a": "Sassuolo",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "pl-401878749",
@@ -3009,10 +3009,10 @@
    "t": "21:00",
    "h": "Spurs",
    "a": "Fulham",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "nhl-401892848",
