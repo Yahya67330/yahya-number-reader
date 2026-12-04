@@ -1,4 +1,4 @@
-{"updated":"2026-12-03T23:42:46.294Z","m":[
+{"updated":"2026-12-04T08:23:54.137Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -29549,5 +29549,20 @@
 ["2026-12-03","nhl","Blues","Penguins",2,3],
 ["2026-12-03","nhl","Canadiens","Lightning",1,2],
 ["2026-12-03","nhl","Mammoth","Jets",6,5],
-["2026-12-03","pl","Spurs","Fulham",1,1]
+["2026-12-03","pl","Spurs","Fulham",1,1],
+["2026-12-04","nba","Bulls","Cavaliers",104,116],
+["2026-12-04","nba","Heat","Wizards",125,121],
+["2026-12-04","nba","Trail Blazers","Jazz",118,109],
+["2026-12-04","nhl","Flames","Sabres",0,4],
+["2026-12-04","nhl","Flyers","Islanders",2,3],
+["2026-12-04","nhl","Golden Knights","Mammoth",6,1],
+["2026-12-04","nhl","Hurricanes","Blue Jackets",2,3],
+["2026-12-04","nhl","Kings","Wild",3,5],
+["2026-12-04","nhl","Kraken","Stars",4,3],
+["2026-12-04","nhl","Maple Leafs","Panthers",1,2],
+["2026-12-04","nhl","Oilers","Capitals",4,2],
+["2026-12-04","nhl","Predators","Blackhawks",6,0],
+["2026-12-04","nhl","Rangers","Sharks",10,3],
+["2026-12-04","nhl","Red Wings","Avalanche",0,4],
+["2026-12-04","nhl","Senators","Devils",1,5]
 ]}
