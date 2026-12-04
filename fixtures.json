@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T08:23:54.096Z",
+ "updated": "2026-12-04T20:42:32.887Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -3201,10 +3201,10 @@
    "t": "18:00",
    "h": "Galatasaray",
    "a": "Caykur Rizespor",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "bundesliga2-401885031",
@@ -3213,10 +3213,10 @@
    "t": "18:30",
    "h": "Bielefeld",
    "a": "D Dresden",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "bundesliga2-401885030",
@@ -3225,10 +3225,10 @@
    "t": "18:30",
    "h": "Cottbus",
    "a": "Osnabruck",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "ligue2-401876682",
@@ -3237,7 +3237,7 @@
    "t": "20:00",
    "h": "Annecy",
    "a": "Stade Laval",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -3249,7 +3249,7 @@
    "t": "20:00",
    "h": "Boulogne",
    "a": "Pau",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -3261,7 +3261,7 @@
    "t": "20:00",
    "h": "Clermont Foot",
    "a": "Metz",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -3273,7 +3273,7 @@
    "t": "20:00",
    "h": "Dijon FCO",
    "a": "Sochaux",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -3285,7 +3285,7 @@
    "t": "20:00",
    "h": "Grenoble",
    "a": "Guingamp",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -3297,7 +3297,7 @@
    "t": "20:00",
    "h": "Montpellier",
    "a": "Nantes",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -3309,7 +3309,7 @@
    "t": "20:30",
    "h": "Bayern",
    "a": "Paderborn",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -3321,7 +3321,7 @@
    "t": "20:30",
    "h": "Wimborne",
    "a": "Bradford",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -3333,7 +3333,7 @@
    "t": "20:45",
    "h": "Wycombe",
    "a": "MK Dons",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -3345,7 +3345,7 @@
    "t": "20:45",
    "h": "Toulouse",
    "a": "PSG",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -3357,7 +3357,7 @@
    "t": "20:45",
    "h": "Bologna",
    "a": "AS Roma",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -3369,7 +3369,7 @@
    "t": "21:00",
    "h": "Sheffield Utd",
    "a": "West Ham",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -3381,7 +3381,7 @@
    "t": "21:00",
    "h": "Alavés",
    "a": "Espanyol",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
