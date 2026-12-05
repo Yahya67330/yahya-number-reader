@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T02:52:35.930Z",
+ "updated": "2026-12-05T11:46:11.352Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -3417,10 +3417,10 @@
    "t": "02:00",
    "h": "Blues",
    "a": "Blackhawks",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "nhl-401892857",
@@ -3429,10 +3429,10 @@
    "t": "03:00",
    "h": "Canucks",
    "a": "Sabres",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 6,
+   "res": "A"
   },
   {
    "id": "nba-401909451",
@@ -3441,10 +3441,10 @@
    "t": "03:30",
    "h": "Mavericks",
    "a": "Spurs",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 122,
+   "as": 129,
+   "res": "A"
   },
   {
    "id": "nhl-401892858",
@@ -3453,10 +3453,10 @@
    "t": "04:00",
    "h": "Ducks",
    "a": "Kraken",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 7,
+   "as": 4,
+   "res": "H"
   },
   {
    "id": "superlig-401888232",
@@ -3465,7 +3465,7 @@
    "t": "11:30",
    "h": "Konyaspor",
    "a": "Gaziantep",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
