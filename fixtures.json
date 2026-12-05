@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T19:38:06.431Z",
+ "updated": "2026-12-05T20:21:08.664Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -4113,7 +4113,7 @@
    "t": "20:45",
    "h": "Lens",
    "a": "Le Havre AC",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4125,7 +4125,7 @@
    "t": "20:45",
    "h": "Monaco",
    "a": "Angers",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4137,7 +4137,7 @@
    "t": "20:45",
    "h": "Paris FC",
    "a": "Le Mans",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4149,7 +4149,7 @@
    "t": "20:45",
    "h": "Strasbourg",
    "a": "Lorient",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4161,7 +4161,7 @@
    "t": "20:45",
    "h": "St. Étienne",
    "a": "Nancy",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4173,7 +4173,7 @@
    "t": "20:45",
    "h": "Napoli",
    "a": "Lecce",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4185,7 +4185,7 @@
    "t": "21:00",
    "h": "Barrow",
    "a": "Kid'minster",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4197,7 +4197,7 @@
    "t": "21:00",
    "h": "Tenerife",
    "a": "Eldense",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4209,7 +4209,7 @@
    "t": "21:00",
    "h": "Barcelona",
    "a": "Celta Vigo",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4221,7 +4221,7 @@
    "t": "21:00",
    "h": "Penguins",
    "a": "Devils",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4233,7 +4233,7 @@
    "t": "21:00",
    "h": "Brentford",
    "a": "Man City",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
