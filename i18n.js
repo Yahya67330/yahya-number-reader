@@ -337,10 +337,29 @@
     ["Exactly the root number.", "Exactement le nombre racine."],
     [" away from ", " d’écart avec "],
     ["Save these picks to the log", "Enregistrer ces choix dans le journal"],
+    ["Data: fixtures and results from ESPN public scoreboards and", "Données : calendriers et résultats issus des tableaux de scores publics d’ESPN et d’"],
+    ["(ODbL 1.0); odds from", "(ODbL 1.0) ; cotes issues de"],
+    [", collected daily.", ", collectées chaque jour."],
+    ["Numerology scores are relative pattern readings, not probabilities. Odds picks are market estimates, not certainties. Nothing on this site is betting advice. 18+ only; play responsibly.", "Les scores de numérologie sont des lectures relatives de motifs, pas des probabilités. Les picks cotes sont des estimations du marché, pas des certitudes. Rien sur ce site n’est un conseil de pari. Réservé aux 18 ans et plus ; jouez avec modération."],
+    ["Source code", "Code source"],
+    ["Install the app on this device", "Installer l’application sur cet appareil"],
+    ["On iPhone: tap Share, then “Add to Home Screen”.", "Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil »."],
     ["Save this ticket to the log", "Enregistrer ce ticket dans le journal"],
     ["Saved. Add results in the Log tab.", "Enregistré. Ajoutez les résultats dans la rubrique Journal."],
     ["Saved. Add the arrival in the Log tab.", "Enregistré. Ajoutez l’arrivée dans la rubrique Journal."],
     ["Football hit rate", "Taux de réussite au football"],
+    ["Odds picks hit rate", "Taux de réussite des picks cotes"],
+    ["Model predictions hit rate", "Taux de réussite des prédictions du modèle"],
+    ["Benter: winner hit", "Benter : gagnant trouvé"],
+    ["Benter: horses in top 5, average", "Benter : moyenne de chevaux dans le top 5"],
+    ["Automated football and player coincidences", "Coïncidences automatisées en football et pour les joueurs"],
+    ["Every match of the selected date is analysed automatically. The prediction comes from the bookmaker consensus when odds exist, otherwise from an Elo rating model trained on the match history; its measured accuracy is shown. Numerology coincidences are listed separately: they do not change the prediction. Not betting advice.", "Chaque match de la date choisie est analysé automatiquement. La prédiction vient du consensus des bookmakers quand des cotes existent, sinon d’un modèle de classement Elo appris sur l’historique des matchs ; sa précision mesurée est affichée. Les coïncidences numérologiques sont listées à part : elles ne changent pas la prédiction. Ce n’est pas un conseil de pari."],
+    ["Analyse one match in detail (manual entry)", "Analyser un match en détail (saisie manuelle)"],
+    ["Players: roster used for player coincidences", "Joueurs : effectif utilisé pour les coïncidences joueurs"],
+    ["Runs automatically for the selected date: teams playing that day, players from your roster and manual records whose birthday or debut falls on that day. Open the filters to refine the search.", "Lancée automatiquement pour la date choisie : équipes qui jouent ce jour-là, joueurs de votre effectif et fiches manuelles. Ouvrez les filtres pour affiner la recherche."],
+    ["Search filters and saved presets", "Filtres de recherche et préréglages"],
+    ["Manual participant records (birthdays, debuts, numbers)", "Fiches manuelles des participants (anniversaires, débuts, numéros)"],
+    ["Every game of the selected date is listed with its prediction (bookmaker consensus or Elo model). Open a game to build its numerology sheet: gaps between dates, gematria, ranks and a test against random numbers. The numerology part does not change the prediction.", "Chaque match de la date choisie est listé avec sa prédiction (consensus des bookmakers ou modèle Elo). Ouvrez un match pour calculer sa fiche numérologique : écarts entre dates, gématrie, rangs et test contre des nombres aléatoires. La partie numérologique ne change pas la prédiction."],
     ["Random guessing", "Choix aléatoire"],
     ["Tennis and other sports hit rate", "Taux de réussite au tennis et autres sports"],
     ["Horses: winner hit", "Courses : gagnant trouvé"],
@@ -1031,7 +1050,7 @@
     const apply = nextLanguage => {
       language = normalizeLanguage(nextLanguage);
       doc.documentElement.lang = language;
-      doc.title = translateText("YAHYA Number reader", language);
+      doc.title = language === "fr" ? "Yahya Number Reader — Numérologie et analyse sportive" : "Yahya Number Reader — Numerology & Sports Analysis";
       Object.keys(buttons).forEach(code => {
         if (buttons[code]) buttons[code].setAttribute("aria-pressed", String(code === language));
       });

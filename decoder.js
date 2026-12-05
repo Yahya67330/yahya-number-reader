@@ -3,12 +3,12 @@
 const bad=(msg,f,l)=>note("Decoder error: "+msg+(f?" ("+String(f).split("/").pop()+":"+(l||"?")+")":""));
 window.addEventListener("error",e=>{if(/decoder\.js|oddspicks\.js/.test(e.filename||""))bad(e.message,e.filename,e.lineno)});
 window.addEventListener("unhandledrejection",e=>{const m=e.reason&&e.reason.message?e.reason.message:String(e.reason);if(/decoder|oddspicks/.test(String(e.reason&&e.reason.stack||"")))bad(m)});
-const ok=note("decoder.js v3 loaded. Decoder card: Analysis tab. Odds picks: new tab after Odds trends.");setTimeout(()=>ok.remove(),10000)})();
+})();
 /* decoder.js : fiche de décodage de match (s'insère toute seule dans Analysis / Numerology) */
 (function(){
 const html=`<div class="card full" id="dc-card">
   <h3>Match decoder sheet</h3>
-  <p class="note">Pattern sheet for entertainment. Every game of the selected date (today by default) is decoded automatically: just open one. It compares the links found with random numbers; it does not predict outcomes or give betting advice.</p>
+  <p class="note">Every game of the selected date is listed with its prediction (bookmaker consensus or Elo model). Open a game to build its numerology sheet: gaps between dates, gematria, ranks and a test against random numbers. The numerology part does not change the prediction.</p>
   <label for="dc-match" hidden>Game of the day</label>
   <select id="dc-match" hidden><option value="">Loading…</option></select>
   <p class="note" id="dc-status" aria-live="polite"></p>
@@ -56,7 +56,7 @@ function ranks(n){const r=[];if(n<2||n>3e5)return r;const p=primes();let lo=0,hi
 if(p[lo]===n)r.push([lo+1,L("prime","premier")]);else if(n>3)r.push([n-1-lo,L("composite","composé")]);
 const k=Math.floor((Math.sqrt(8*n+1)-1)/2);if(k>0&&k*(k+1)/2===n)r.push([k,L("triangular","triangulaire")]);return r}
 const W=["zero","one","two","three","four","five","six","seven","eight","nine","ten"];
-const ANCH=[["Pandemic declared","2020-03-11"],["US election 2024","2024-11-05"],["Queen's death","2022-09-08"],["Queen's birth","1926-04-21"],["Pope Francis's death","2025-04-21"],["Hitler's birth","1889-04-20"]];
+const ANCH=[["Pandemic declared","2020-03-11"],["US election 2024","2024-11-05"],["Queen's death","2022-09-08"],["Queen's birth","1926-04-21"],["Pope Francis's death","2025-04-21"]];
 function count(vs,T,cb){let t=0,m=0;vs.forEach(({v,l})=>{const c=[[v,"="],[dr(v),"root"],...ranks(v).map(([i,k])=>[i,"rank "+k])];
 T.forEach((tl,x)=>c.forEach(([y,kind])=>{if(kind==="root"&&x>9)return;t++;if(y===x){m++;cb&&cb(v,x,tl,kind,l)}}))});return{t,m}}
 function run(){
@@ -116,14 +116,14 @@ for(let i=0;i<100;i++){const r=base.map(x=>({v:1+Math.floor(Math.random()*2*x.v)
 o.push("  "+a+"-"+b+" : "+ob.m+L(" links / "," liens / ")+ob.t+L(" tests · random sets as good: "," tests · tirages aussi bons : ")+q+"%")});
 o.push("  "+L("Every score finds links: the method cannot tell them apart.","Chaque score trouve des liens : la méthode ne les distingue pas."));
 let ge=0;const N=300;for(let i=0;i<N;i++){const r=vals.map(x=>({v:1+Math.floor(Math.random()*2*x.v),l:""}));if(count(r,T).m>=obs.m)ge++}
-const pc=Math.round(ge/N*100);
+const pc=Math.round(ge/N*100);LASTRUN={m:obs.m,t:obs.t,pc};
 o.push("",L("CONCLUSION","CONCLUSION"),"  "+vals.length+L(" numbers, "," nombres, ")+obs.t+L(" comparisons, "," comparaisons, ")+obs.m+L(" links."," liens."),
 "  "+L("Random sets of the same size: "+pc+"% do as well or better.","Tirages aléatoires de même taille : "+pc+" % font autant ou plus."),
 pc>20?"  "+L("This number of links is common: no usable signal.","Ce nombre de liens est courant : aucun signal exploitable."):"  "+L("Above average, but numbers and rules are picked after the fact: not proof, and nothing about the result.","Au-dessus de la moyenne, mais nombres et règles sont choisis après coup : ce n'est pas une preuve et cela ne dit rien du résultat."));
 g("dc-out").textContent=o.join("\n")}
 
 // ===== Remplissage automatique =====
-let MS=[],POOL=[],EXTRA=[];
+let MS=[],POOL=[],EXTRA=[],LASTRUN=null,SCORE_DIRTY=false;
 const CK="nreader-coaches",nk=x=>nrm(x||"");
 const mem=()=>{try{return JSON.parse(localStorage.getItem(CK)||"{}")||{}}catch(e){return {}}};
 function saveCoach(){const c=g("dc-coach").value.trim();if(!c)return;const t=g("dc-cteam").value==="h"?g("dc-home").value:g("dc-away").value;if(!t)return;
@@ -186,17 +186,61 @@ if(found){await batch();g("dc-status").textContent+=" "+found+L(" coaches loaded
 }
 const lgnA=c=>(LGS.find(l=>l[0]===c)||[])[1]||({nba:"NBA",nhl:"NHL",mlb:"MLB"})[c]||String(c||"").toUpperCase();
 let ALLTXT="";
+/* Fiches calculées à la demande : la liste s'affiche tout de suite (avec la prédiction),
+   chaque fiche n'est calculée qu'à l'ouverture. Avant, tout était calculé d'un coup et la page se figeait. */
+let SHEETS=new Map(),PRED=null;
 async function batch(){
-const box=g("dc-all"),st=g("dc-status");box.innerHTML="";ALLTXT="";
-for(let i=0;i<MS.length;i++){
-g("dc-match").value=String(i);autofill();
-const m=MS[i],txt=g("dc-out").textContent;
-ALLTXT+="=== "+m.h+" v "+m.a+" ===\n"+txt+"\n\n";
-const top=(txt.split("\n").filter(l=>/×\d+ ←/.test(l))[0]||"").trim();
-box.insertAdjacentHTML("beforeend",'<details class="card"><summary><b>'+esc((m.t?m.t+" ":"")+m.h+" v "+m.a)+'</b> <span class="vals">'+esc(lgnA(m.lg))+'</span></summary><div class="why">'+esc(top)+'</div><pre class="why" style="white-space:pre-wrap;font:13px/1.55 ui-monospace,monospace">'+esc(txt)+'</pre></details>');
-await new Promise(r=>setTimeout(r,0));}
-st.textContent=MS.length+L(" games decoded automatically for "," matchs décodés automatiquement pour ")+keys().d+L(". Tap a game to open its sheet.",". Touchez un match pour ouvrir sa fiche.");
+const box=g("dc-all"),st=g("dc-status"),d=keys().d;SHEETS=new Map();ALLTXT="";
+PRED=null;try{if(window.NumberReaderPredict)PRED=await window.NumberReaderPredict.predictor(d)}catch(e){}
+box.innerHTML=MS.map((m,i)=>{const pr=PRED?PRED(m.h,m.a,d,m.lg):null;
+const lab=[m.h,L("Draw","Nul"),m.a],k=pr?pr.probs.indexOf(Math.max(...pr.probs)):-1;
+const tip=pr?' <span class="pred-src">'+esc(lab[k]+" "+Math.round(pr.probs[k]*100)+"%")+'</span>':"";
+return '<details class="card" data-i="'+i+'"><summary><b>'+esc((m.t?m.t+" ":"")+m.h+" v "+m.a)+'</b> <span class="vals">'+esc(lgnA(m.lg))+'</span>'+tip+'</summary>'+
+(pr&&window.NumberReaderPredict.markup?window.NumberReaderPredict.markup(pr,m):"")+
+'<div class="why dc-top"></div><pre class="why dc-pre" style="white-space:pre-wrap;font:13px/1.55 ui-monospace,monospace">'+esc(L("Building the sheet…","Calcul de la fiche…"))+'</pre></details>'}).join("");
+box.querySelectorAll("details[data-i]").forEach(el=>el.addEventListener("toggle",()=>{if(el.open)setTimeout(()=>sheet(+el.dataset.i),0)}));
+st.textContent=MS.length+L(" games for "," matchs pour le ")+d+L(". Sheets are built automatically in the background; tap a game to open it.",". Les fiches se calculent automatiquement en arrière-plan ; touchez un match pour l’ouvrir.");
+background();
 }
+/* Calcul automatique de toutes les fiches, une à une, quand la page est libre.
+   S'interrompt si la liste est reconstruite, et attend tant que les réglages sont ouverts. */
+let BG=0;
+function background(){
+const run=++BG,d=keys().d;let i=0;
+const step=()=>{if(run!==BG||keys().d!==d)return;
+const set=document.querySelector("#dc-card details:not([data-i])");if(set&&set.open){setTimeout(step,1500);return}
+while(i<MS.length&&SHEETS.has(i))i++;
+if(i>=MS.length){g("dc-status").textContent=MS.length+L(" sheets ready for "," fiches prêtes pour le ")+d+L(". Tap a game to open it.",". Touchez un match pour l’ouvrir.");return}
+sheet(i);i++;
+g("dc-status").textContent=L("Building sheets automatically: ","Calcul automatique des fiches : ")+SHEETS.size+"/"+MS.length;
+(window.requestIdleCallback||(f=>setTimeout(f,40)))(()=>setTimeout(step,20))};
+setTimeout(step,300)}
+function sheet(i){
+if(SHEETS.has(i))return SHEETS.get(i);
+const m=MS[i];if(!m)return "";
+const st=g("dc-status"),keep=st.textContent;
+const pr=PRED?PRED(m.h,m.a,keys().d,m.lg):null;
+// score cible automatique = score le plus probable du match (sauf si l'utilisateur a saisi le sien)
+if(!SCORE_DIRTY)g("dc-score").value=pr&&pr.score?pr.score.top[0].h+"-"+pr.score.top[0].a:"1-1";
+g("dc-match").value=String(i);autofill();
+let txt=g("dc-out").textContent;
+if(pr){const lab=[m.h,L("Draw","Nul"),m.a];
+txt=L("PREDICTION","PRÉDICTION")+" ("+(pr.source==="market"?L("bookmaker consensus","consensus des bookmakers"):L("Elo model","modèle Elo"))+")\n  "+lab.map((l,j)=>l+" "+Math.round(pr.probs[j]*100)+"%").join(" · ")+
+(pr.score?"\n  "+L("Most likely score: ","Score le plus probable : ")+pr.score.top.map(s=>s.h+"-"+s.a+" ("+Math.round(s.p*100)+"%)").join(" · ")+L(" → used as the target score"," → utilisé comme score cible"):"")+
+(pr.elo?"\n  Elo "+pr.elo.ratings[0]+" v "+pr.elo.ratings[1]:"")+"\n\n"+txt}
+SHEETS.set(i,txt);st.textContent=keep;
+const el=g("dc-all").querySelector('details[data-i="'+i+'"]');
+if(el){el.querySelector(".dc-pre").textContent=txt;
+const top=(txt.split("\n").filter(l=>/×\d+ ←/.test(l))[0]||"").trim();
+const r=LASTRUN,sc=g("dc-score").value;
+el.querySelector(".dc-top").textContent=(r?L("Target "+sc+": "+r.m+" links / "+r.t+" tests · random sets as good: "+r.pc+"%","Cible "+sc+" : "+r.m+" liens / "+r.t+" tests · tirages aussi bons : "+r.pc+" %"):"")+(top?" · "+L("most repeated ","plus répété ")+top:"");
+const sm=el.querySelector("summary");
+if(sm&&!sm.querySelector(".dc-done"))sm.insertAdjacentHTML("beforeend",' <span class="pred-src dc-done">'+esc(L("score ","score ")+sc+(r?" · "+r.m+L(" links"," liens"):""))+'</span>')}
+return txt}
+async function allSheets(){
+let out="";
+for(let i=0;i<MS.length;i++){const m=MS[i];out+="=== "+m.h+" v "+m.a+" ===\n"+sheet(i)+"\n\n";if(i%3===2)await new Promise(r=>setTimeout(r,0))}
+return out}
 async function loadMatches(){
 const st=g("dc-status"),d=keys().d;st.textContent=L("Loading local matches…","Chargement des matchs locaux…");
 let fx=[],hi=[];
@@ -210,12 +254,14 @@ if(!MS.length){g("dc-all").innerHTML="";st.textContent=L("No local match for "+d
 const p=g("fin").value.split("\n")[0].split(/\s+(?:vs?\.?|-|–|—)\s+/i),k=MS.findIndex(m=>p.length>1&&same(m.h,p[0])&&same(m.a,p[1]));
 await batch();prefetch();
 }
-g("dc-match").onchange=autofill;
+g("dc-match").onchange=autofill;g("dc-score").addEventListener("input",()=>{SCORE_DIRTY=!!g("dc-score").value.trim()});["lang-en","lang-fr"].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener("click",()=>{if(MS.length)batch()})});
 document.getElementById("date").addEventListener("change",loadMatches);
 document.getElementById("t-a").addEventListener("click",()=>{if(!MS.length)loadMatches()});
 loadMatches();
 g("dc-run").onclick=()=>MS.length?batch():loadMatches();
-g("dc-copy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(ALLTXT||g("dc-out").textContent);
+g("dc-copy").onclick=async()=>{const b=g("dc-copy"),t=b.textContent;b.textContent=L("Building all sheets…","Calcul de toutes les fiches…");b.disabled=true;
+try{const txt=MS.length?await allSheets():g("dc-out").textContent;if(navigator.clipboard)await navigator.clipboard.writeText(txt);b.textContent=L("Copied ✓","Copié ✓")}catch(e){b.textContent=L("Copy failed","Échec de la copie")}
+setTimeout(()=>{b.textContent=t;b.disabled=false},2500)};
 })();
 
 /* charge aussi l'onglet Odds picks et la Rivalité automatique (pas besoin de modifier index.html) */

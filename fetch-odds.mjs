@@ -5,11 +5,13 @@ import { pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
 const { validOddsRecord } = require("./analysis.js");
+const { consensusFromRecords } = require("./picks-math.js");
 
 export const SOURCE = "The Odds API";
 export const REGION = "eu";
 export const MARKET = "h2h";
 export const MAX_RECORDS = 10000;
+export const CLOSING_KEEP_DAYS = 730;
 export const SPORTS = [
   { key: "soccer_france_coupe_de_france", name: "Coupe de France" },
   { key: "soccer_spain_copa_del_rey", name: "Copa del Rey" },
@@ -126,7 +128,32 @@ export async function collectOdds({ apiKey, fetchImpl = fetch, now = new Date() 
   };
 }
 
-export async function run({ apiKey = process.env.THE_ODDS_API_KEY, outputPath = path.join(process.env.NR_DIR || ".", "odds.json"), fetchImpl = fetch } = {}) {
+/* Probabilités de clôture : le dernier consensus connu de chaque match est conservé dans closing.json,
+   même après que ses relevés ont quitté la fenêtre de MAX_RECORDS. Le site s'en sert pour mesurer la précision. */
+export function updateClosing(previous, records, now = new Date()) {
+  const byKey = new Map();
+  for (const entry of Array.isArray(previous && previous.events) ? previous.events : []) {
+    if (entry && entry.event) byKey.set([entry.sport, entry.event, entry.market].join("|"), entry);
+  }
+  for (const c of consensusFromRecords(records)) {
+    byKey.set([c.sport, c.event, c.market].join("|"), {
+      sport: c.sport, event: c.event, market: c.market, date: c.date, home: c.home, away: c.away,
+      selections: c.selections, probs: c.probs.map(p => Math.round(p * 10000) / 10000),
+      books: c.books, updated: c.updated
+    });
+  }
+  const cutoff = new Date(now.getTime() - CLOSING_KEEP_DAYS * 864e5).toISOString().slice(0, 10);
+  const events = [...byKey.values()].filter(e => !e.date || e.date >= cutoff)
+    .sort((a, b) => (a.date || "").localeCompare(b.date || "") || a.event.localeCompare(b.event));
+  return {
+    source: SOURCE,
+    method: "Power-method margin removal per bookmaker, median across bookmakers, latest complete quote per bookmaker",
+    updated: new Date(now).toISOString(),
+    events
+  };
+}
+
+export async function run({ apiKey = process.env.THE_ODDS_API_KEY, outputPath = path.join(process.env.NR_DIR || ".", "odds.json"), closingPath = path.join(path.dirname(outputPath), "closing.json"), fetchImpl = fetch } = {}) {
   let previous = [];
   try {
     const saved = JSON.parse(await fs.readFile(outputPath, "utf8"));
@@ -138,8 +165,16 @@ export async function run({ apiKey = process.env.THE_ODDS_API_KEY, outputPath = 
     if (error.code !== "ENOENT") throw error;
   }
   const data = await collectOdds({ apiKey, fetchImpl });
+  const freshRecords = data.records;
   data.records = mergeHistory(previous, data.records);
   await fs.writeFile(outputPath, JSON.stringify(data) + "\n", "utf8");
+  let closing = null;
+  try {
+    closing = JSON.parse(await fs.readFile(closingPath, "utf8"));
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  await fs.writeFile(closingPath, JSON.stringify(updateClosing(closing, freshRecords)) + "\n", "utf8");
   console.log(`Collected ${data.records.length} quotes across ${data.sports.length} competitions.`);
   for (const sport of data.sports) {
     if (!sport.quoteCount) console.log(`No odds available for ${sport.name}.`);

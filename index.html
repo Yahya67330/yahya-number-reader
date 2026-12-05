@@ -6,6 +6,19 @@
 <title>Yahya Number Reader — Numerology &amp; Sports Analysis</title>
 <meta name="theme-color" content="#090d17">
 <link rel="icon" type="image/svg+xml" href="assets/brand/logo.svg">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YNR">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Football, horse racing and sports reader: bookmaker consensus probabilities with margin removed, fair odds, a measured track record, plus numerology and gematria tools.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yahya Number Reader">
+<meta property="og:description" content="Market consensus probabilities, fair odds and a measured track record, plus numerology and gematria tools.">
+<meta property="og:image" content="https://yahya67330.github.io/yahya-number-reader/assets/brand/banner.png">
+<meta property="og:url" content="https://yahya67330.github.io/yahya-number-reader/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <style>
 :root{
@@ -149,7 +162,41 @@ nav button[aria-selected="true"]{
 .sub{margin:14px 0 4px;color:var(--muted);font-size:13px;font-weight:700}
 #outh .card,#outf .card{transition:transform .15s, border-color .2s}
 #outh .card:hover,#outf .card:hover{transform:translateY(-2px);border-color:rgba(207,178,115,.45)}
+/* Odds picks : indicateurs, jauge et bilan de précision */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.kpi{padding:10px 8px;text-align:center;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px}
+.kpi b{display:block;font-size:20px;color:var(--accent-2);font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:2px;color:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.calib{width:100%;margin-top:10px;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.calib th,.calib td{padding:7px 8px;text-align:right;border-bottom:1px solid rgba(255,255,255,.06)}
+.calib th:first-child,.calib td:first-child{text-align:left}
+.calib th{color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.track-list{margin:8px 0 0;padding-left:0;list-style:none;font-size:13px;color:var(--muted)}
+.track-list li{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.meter{height:6px;margin-top:10px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:99px}
+.pick-odds{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+.pick-odds b{color:var(--ink)}
+.pick-odds small{color:var(--muted)}
+details>summary{cursor:pointer;color:var(--accent-2);font-weight:600;margin-top:10px}
+.op-adv{margin-top:6px}
+.fa-manual{margin-top:14px;padding-top:4px;border-top:1px solid rgba(255,255,255,.06)}
+.pred-bar{display:flex;height:8px;margin-top:10px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.06)}
+.pred-bar i{display:block;height:100%}
+.pred-bar .ph{background:var(--accent)}.pred-bar .pd{background:#6f7896}.pred-bar .pa{background:#8fb4d9}
+.pred-legend{display:flex;justify-content:space-between;gap:8px;margin-top:4px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.pred-src{display:inline-block;margin-left:6px;padding:2px 8px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:11px;font-weight:600;vertical-align:middle}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.toolbar>div{flex:1 1 180px}
+.bk-table-wrap{overflow-x:auto;margin-top:10px}
+.bk-table{min-width:620px}
+.bk-table td .why{margin-top:2px;font-size:11px}
+.bk-table tr.bk-bet td{background:rgba(117,182,153,.08)}
+.site-footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.6}
+.site-footer a{color:var(--accent-2)}
+.site-footer p{margin:4px 0}
 @media (max-width:520px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   main{padding:20px 14px 44px}
   .hero{grid-template-columns:54px minmax(0,1fr);grid-template-areas:"mark languages" "copy copy";gap:12px;padding:14px}
   .brand-emblem,.brand-mark{width:54px;height:54px}
@@ -300,11 +347,12 @@ Lyon v Monaco</textarea>
   <section id="p-a" class="hide" role="tabpanel" aria-labelledby="t-a">
     <img class="section-art" src="assets/brand/wiki/numerology.png" alt="" aria-hidden="true">
     <h2>Analysis / Numerology</h2>
-    <p class="note">These are optional, general pattern interpretations for entertainment and reflection. They do not predict outcomes or provide betting advice.</p>
     <div class="analysis-grid">
       <div class="card full">
         <h3>Automated football and player coincidences</h3>
-        <p class="note">Uses the Date field above and local ESPN/OpenLigaDB fixture files plus <code>history.json</code>. Those files contain team names, dates, and match results—not player names, lineups, shirt numbers, or player statistics. Enter or import player records yourself below. Scores count only the listed coincidences; they are not probabilities, predictions, or betting advice.</p>
+        <p class="note">Every match of the selected date is analysed automatically. The prediction comes from the bookmaker consensus when odds exist, otherwise from an Elo rating model trained on the match history; its measured accuracy is shown. Numerology coincidences are listed separately: they do not change the prediction. Not betting advice.</p>
+        <div id="fa-auto" aria-live="polite"></div>
+        <details class="fa-manual"><summary>Analyse one match in detail (manual entry)</summary>
         <label for="fa-league">League</label>
         <select id="fa-league"><option value="all">All leagues</option></select>
         <button class="ghost" id="fa-load">Load local fixtures and history</button>
@@ -315,6 +363,8 @@ Lyon v Monaco</textarea>
         <button class="go" id="fa-analyze">Analyze match and roster</button>
         <p id="fa-status" class="note" aria-live="polite"></p>
         <div id="fa-out" aria-live="polite"></div>
+        </details>
+        <details class="fa-manual"><summary>Players: roster used for player coincidences</summary>
         <h4>Manual football roster</h4>
         <p class="note">Enter a player's team exactly as it appears in the match. Birthday, debut date, and age are optional; they are used by the sports matching filters below.</p>
         <div class="analysis-grid">
@@ -340,56 +390,13 @@ Lyon v Monaco</textarea>
         <button class="ghost" id="fa-preset-save">Save current match setup</button>
         <button class="ghost" id="fa-preset-apply">Apply selected match preset</button>
         <button class="ghost" id="fa-preset-delete">Delete selected match preset</button>
-      </div>
-      <div class="card">
-        <h3>Name numerology</h3>
-        <label for="nm-name">Name or phrase</label>
-        <input id="nm-name" autocomplete="off" placeholder="Enter a name">
-        <label for="nm-system">System</label>
-        <select id="nm-system"><option value="pythagorean">Pythagorean (A=1…I=9, repeating)</option><option value="chaldean">Chaldean (standard 1–8 mapping)</option></select>
-        <button class="go" id="nm-run">Calculate name values</button>
-        <div id="nm-out" aria-live="polite"></div>
-      </div>
-      <div class="card">
-        <h3>Angel-number patterns</h3>
-        <label for="angel-number">Number</label>
-        <input id="angel-number" inputmode="numeric" autocomplete="off" placeholder="111, 121, 1122">
-        <button class="go" id="angel-run">Analyze number</button>
-        <div id="angel-out" aria-live="polite"></div>
-      </div>
-      <div class="card">
-        <h3>Lo Shu birth grid</h3>
-        <label for="birth-date">Birth date</label>
-        <input id="birth-date" type="date">
-        <button class="go" id="birth-run">Build birth grid</button>
-        <div id="birth-out" aria-live="polite"></div>
-      </div>
-      <div class="card">
-        <h3>Sigil maker</h3>
-        <label for="sigil-phrase">Custom phrase</label>
-        <textarea id="sigil-phrase" rows="3" placeholder="Enter a phrase"></textarea>
-        <label class="inline-field"><input type="checkbox" id="sigil-remove-vowels" checked> Remove vowels before generating</label>
-        <button class="go" id="sigil-create">Generate sigil</button>
-        <button class="ghost" id="sigil-export" disabled>Download SVG</button>
-        <button class="ghost" id="sigil-reset">Reset</button>
-        <div id="sigil-preview" class="sigil-preview" role="img" aria-label="Sigil preview will appear here">Preview</div>
-        <p id="sigil-letters" class="note" aria-live="polite"></p>
-      </div>
-      <div class="card">
-        <h3>Prime-number analysis</h3>
-        <label for="prime-value">Integer</label>
-        <input id="prime-value" type="number" step="1" inputmode="numeric" placeholder="97">
-        <button class="go" id="prime-run">Analyze integer</button>
-        <div id="prime-out" aria-live="polite"></div>
-        <h3>GCD / coprime helper</h3>
-        <label for="gcd-first">First integer</label><input id="gcd-first" type="number" step="1" inputmode="numeric">
-        <label for="gcd-second">Second integer</label><input id="gcd-second" type="number" step="1" inputmode="numeric">
-        <button class="ghost" id="gcd-run">Calculate GCD</button>
-        <div id="gcd-out" aria-live="polite"></div>
+        </details>
       </div>
       <div class="card full">
         <h3>Reusable sports matching</h3>
-        <p class="note">Match entered participants and local app schedules/results. Add manual records for player age, birthdays, debut dates, numbers, and stat-page links that are not included in local files.</p>
+        <p class="note">Runs automatically for the selected date: teams playing that day, players from your roster and manual records whose birthday or debut falls on that day. Open the filters to refine the search.</p>
+        <div id="match-auto" aria-live="polite"></div>
+        <details class="fa-manual"><summary>Search filters and saved presets</summary>
         <label for="match-source">Data source</label>
         <select id="match-source"><option value="all">All available data</option><option value="entered">Current match and race entries</option><option value="local">Local schedules / history / races</option><option value="manual">Manual participant records</option></select>
         <label for="match-query">Player, team, or participant phrase</label>
@@ -408,13 +415,15 @@ Lyon v Monaco</textarea>
         </div>
         <label class="inline-field"><input type="checkbox" id="match-zero-insensitive"> Ignore zeroes when comparing numbers</label>
         <button class="go" id="match-run">Find matches</button>
-        <div id="match-out" aria-live="polite"></div>
         <h4>Saved sports filter presets</h4>
         <label for="preset-name">Preset name</label><input id="preset-name" placeholder="Weekend fixtures">
         <label for="preset-select">Saved presets</label><select id="preset-select"><option value="">No presets saved</option></select>
         <button class="ghost" id="preset-save">Save current filters</button>
         <button class="ghost" id="preset-apply">Apply selected preset</button>
         <button class="ghost" id="preset-delete">Delete selected preset</button>
+        </details>
+        <div id="match-out" aria-live="polite"></div>
+        <details class="fa-manual"><summary>Manual participant records (birthdays, debuts, numbers)</summary>
         <h4>Manual participant records</h4>
         <div class="analysis-grid">
           <div><label for="record-name">Name</label><input id="record-name"></div>
@@ -427,6 +436,7 @@ Lyon v Monaco</textarea>
         </div>
         <button class="ghost" id="record-add">Save participant record</button>
         <div id="record-list" class="record-list" aria-live="polite"></div>
+        </details>
         <p id="match-data-status" class="note"></p>
       </div>
     </div>
@@ -472,6 +482,13 @@ Lyon v Monaco</textarea>
   </section>
 
   <p class="note">Rules: the name closest to the day’s root number gets the edge. If the combined total of both names reduces to a date key, the call is a draw. Ties are draws. For horses, ties go to a horse whose number is a date key, then to the lower number. This is a game of patterns, not a betting strategy.</p>
+  <footer class="site-footer">
+    <p>Data: fixtures and results from ESPN public scoreboards and <a href="https://www.openligadb.de/" target="_blank" rel="noopener">OpenLigaDB</a> (ODbL 1.0); odds from <a href="https://the-odds-api.com/" target="_blank" rel="noopener">The Odds API</a>, collected daily.</p>
+    <p>Numerology scores are relative pattern readings, not probabilities. Odds picks are market estimates, not certainties. Nothing on this site is betting advice. 18+ only; play responsibly.</p>
+    <p>© Yahya67330 · <a href="https://github.com/Yahya67330/yahya-number-reader" target="_blank" rel="noopener">Source code</a></p>
+    <button class="ghost hide" id="install-app" type="button">Install the app on this device</button>
+    <p class="hide" id="install-ios">On iPhone: tap Share, then “Add to Home Screen”.</p>
+  </footer>
 </main>
 <script src="analysis.js"></script>
 <script src="openligadb.js"></script>
@@ -562,29 +579,35 @@ function runHorses(){
     (hs.length>=5?'<button class="ghost" id="saveh">Save this ticket to the log</button>':'<p class="note">Add at least 5 horses for a full Quinté+ order.</p>'):
     '<p class="note">Add at least one horse.</p>';
   const b=$("saveh");if(b)b.onclick=()=>{
-    LOG.unshift({id:Date.now(),mode:"h",date:k.d,cipher:c,ticket:t,runners:hs.length,arrival:[]});
+    // la course est mémorisée si la liste correspond à une course chargée : l'arrivée pourra être remplie automatiquement
+    let race=null;try{const u=RU[+$("rnsel").value],cc=u&&u.courses[+$("rcsel").value];if(cc&&$("hin").value.trim()===cc.runners.filter(x=>!x.np).map(x=>x.n+" "+x.name).join("\n"))race={d:k.d,r:u.num,c:cc.n}}catch(err){}
+    LOG.unshift({id:Date.now(),mode:"h",date:k.d,cipher:c,ticket:t,runners:hs.length,arrival:[],race});
     persist();b.textContent="Saved. Add the arrival in the Log tab.";b.disabled=true;renderLog();
   };
 }
 
 function renderLog(){
-  let fh=0,fn=0,hn=0,hw=0,ov=0,ex=0,tn=0,th=0,tb=0;
+  let bn=0,bw=0,bov=0,bex=0,fh=0,fn=0,hn=0,hw=0,ov=0,ex=0,tn=0,th=0,tb=0,on=0,oh=0,op=0,opn=0,pn=0,ph=0,pp=0,ppn=0;
   LOG.forEach(e=>{
-    if(e.mode==="f")e.items.forEach(i=>{if(i.res){if(e.sport){tn++;tb+=e.twoWay?.5:1/3;if(i.res===i.call)th++}else{fn++;if(i.res===i.call)fh++}}});
-    else if(e.arrival&&e.arrival.length){hn++;const a=e.arrival.slice(0,5);if(a[0]===e.ticket[0])hw++;ov+=e.ticket.filter(x=>a.includes(x)).length;ex+=25/e.runners}
+    if(e.mode==="f")e.items.forEach(i=>{if(i.res){if(e.sport==="Odds picks"){on++;if(i.res===i.call)oh++;if(i.p>0){op+=i.p;opn++}}else if(e.sport==="Predictions"){pn++;if(i.res===i.call)ph++;if(i.p>0){pp+=i.p;ppn++}}else if(e.sport){tn++;tb+=e.twoWay?.5:1/3;if(i.res===i.call)th++}else{fn++;if(i.res===i.call)fh++}}});
+    else if(e.arrival&&e.arrival.length){const a=e.arrival.slice(0,5);if(e.cipher==="benter"){bn++;if(a[0]===e.ticket[0])bw++;bov+=e.ticket.filter(x=>a.includes(x)).length;bex+=25/e.runners}else{hn++;if(a[0]===e.ticket[0])hw++;ov+=e.ticket.filter(x=>a.includes(x)).length;ex+=25/e.runners}}
   });
   $("stats").innerHTML='<div class="card"><div class="stat"><span>Football hit rate</span><b>'+(fn?fh+"/"+fn+" ("+Math.round(100*fh/fn)+"%)":"no results yet")+'</b></div>'+
     '<div class="stat"><span>Random guessing</span><b>33%</b></div>'+
+    '<div class="stat"><span>Model predictions hit rate</span><b>'+(pn?ph+"/"+pn+" ("+Math.round(100*ph/pn)+"%)"+(ppn?(document.documentElement.lang==="fr"?" · attendu ":" · expected ")+Math.round(100*pp/ppn)+"%":""):"no results yet")+'</b></div>'+
+    '<div class="stat"><span>Odds picks hit rate</span><b>'+(on?oh+"/"+on+" ("+Math.round(100*oh/on)+"%)"+(opn?(document.documentElement.lang==="fr"?" · attendu ":" · expected ")+Math.round(100*op/opn)+"%":""):"no results yet")+'</b></div>'+
     '<div class="stat"><span>Tennis and other sports hit rate</span><b>'+(tn?th+"/"+tn+" ("+Math.round(100*th/tn)+"%) vs "+Math.round(100*tb/tn)+"% random":"no results yet")+'</b></div>'+
     '<div class="stat"><span>Horses: winner hit</span><b>'+(hn?hw+"/"+hn:"no results yet")+'</b></div>'+
     '<div class="stat"><span>Horses in top 5, average</span><b>'+(hn?(ov/hn).toFixed(2)+" vs "+(ex/hn).toFixed(2)+" by chance":"no results yet")+'</b></div>'+
+    '<div class="stat"><span>Benter: winner hit</span><b>'+(bn?bw+"/"+bn+" ("+Math.round(100*bw/bn)+"%)":"no results yet")+'</b></div>'+
+    '<div class="stat"><span>Benter: horses in top 5, average</span><b>'+(bn?(bov/bn).toFixed(2)+" vs "+(bex/bn).toFixed(2)+" by chance":"no results yet")+'</b></div>'+
     '<div class="why">Wait for 50+ results before reading anything into these numbers.</div></div>';
   $("log").innerHTML=LOG.length?LOG.map(e=>{
-    const head='<div class="row"><b>'+e.date+(e.mode==="f"?" · "+(e.sport||"Football"):" · Horses")+'</b><button class="del" data-del="'+e.id+'" style="border:0;background:none;color:var(--muted);cursor:pointer">Delete</button></div>';
+    const head='<div class="row"><b>'+e.date+(e.mode==="f"?" · "+(e.sport||"Football"):" · Horses"+(e.cipher==="benter"?" · Benter":"")+(e.race?" · R"+e.race.r+"C"+e.race.c:""))+'</b><button class="del" data-del="'+e.id+'" style="border:0;background:none;color:var(--muted);cursor:pointer">Delete</button></div>';
     if(e.mode==="f")return '<div class="card">'+head+e.items.map((i,n)=>{
       const sel='<select data-id="'+e.id+'" data-i="'+n+'" aria-label="Result for '+esc(i.m)+'"><option value="">Result?</option><option value="H"'+(i.res==="H"?" selected":"")+'>'+esc(i.h)+'</option>'+(e.twoWay?"":'<option value="D"'+(i.res==="D"?" selected":"")+'>Draw</option>')+'<option value="A"'+(i.res==="A"?" selected":"")+'>'+esc(i.a)+'</option></select>';
       const out=i.res?(i.res===i.call?'<span class="hit">hit</span>':'<span class="miss">miss</span>'):"";
-      return '<div style="margin-top:8px"><div class="row"><span class="teams">'+esc(i.m)+'</span>'+out+'</div><div class="why">Pick: '+(i.call==="H"?esc(i.h):i.call==="A"?esc(i.a):"Draw")+'</div>'+sel+'</div>';
+      return '<div style="margin-top:8px"><div class="row"><span class="teams">'+esc(i.m)+'</span>'+out+'</div><div class="why">Pick: '+(i.call==="H"?esc(i.h):i.call==="A"?esc(i.a):"Draw")+(i.p>0?" · "+Math.round(i.p*100)+"%":"")+(i.d&&i.d!==e.date?" · "+esc(i.d):"")+'</div>'+sel+'</div>';
     }).join("")+'</div>';
     return '<div class="card">'+head+'<div class="ticket">'+e.ticket.join(" – ")+'</div><label for="a'+e.id+'">Arrival, in order (like 7 3 11 2 9)</label><input id="a'+e.id+'" data-arr="'+e.id+'" value="'+(e.arrival||[]).join(" ")+'" inputmode="numeric"></div>';
   }).join(""):'<p class="note">No saved picks yet. Run a reading and save it before kickoff.</p>';
@@ -1147,8 +1170,12 @@ async function checkResults(){
     let n=0;
     LOG.forEach(e=>{if(e.mode!=="f"||e.sport==="Tennis")return;e.items.forEach(i=>{
       if(i.res)return;
-      const m=pool.find(x=>x.d===e.date&&same(x.h,i.h)&&same(x.a,i.a));
-      if(m){i.res=m.res;n++}
+      // les picks cotes gardent la date réelle du match (i.d) ; tolérance d'un jour pour les fuseaux horaires
+      const d=i.d||e.date,near=x=>i.d?Math.abs(Date.parse(x.d)-Date.parse(d))<=864e5:x.d===d;
+      const st=window.NumberReaderPicks?window.NumberReaderPicks.sameTeam:same;
+      let m=pool.find(x=>near(x)&&st(x.h,i.h)&&st(x.a,i.a)),r=m&&m.res;
+      if(!m&&i.d){m=pool.find(x=>near(x)&&st(x.h,i.a)&&st(x.a,i.h));r=m&&({H:"A",A:"H",D:"D"})[m.res]}
+      if(m){i.res=r;n++}
     })});
     persist();renderLog();
     $("ckst").textContent=n?n+" results added from your data.":"No new results found. The matches must be finished and dated like the pick.";
@@ -1313,79 +1340,6 @@ showKeys();
   const validDate=value=>!value||A.ageAt(value,value)!==null;
   const showError=(target,error)=>{target.innerHTML='<p class="note">'+escapeHtml(error.message||"Could not complete the analysis.")+'</p>'};
 
-  function runNameNumerology(){
-    const name=$("nm-name").value.trim(),out=$("nm-out");
-    if(!name){out.innerHTML='<p class="note">Enter a name or phrase.</p>';return}
-    const result=A.nameNumerology(name,$("nm-system").value);
-    if(!result.letters.length){out.innerHTML='<p class="note">No A–Z letters found.</p>';return}
-    const breakdown=result.letters.map(item=>item.letter+" = "+item.value).join(" · ");
-    const reduction=result.steps.join(" → ");
-    const rule=result.system==="pythagorean"?"Pythagorean reduction retains 11, 22, and 33.":"Chaldean compound totals reduce to a single digit.";
-    out.innerHTML='<div class="card"><div class="teams">Letter values</div><div class="why">'+escapeHtml(breakdown)+'</div><div class="stat"><span>Total</span><b>'+result.total+'</b></div><div class="stat"><span>Reduction</span><b>'+reduction+'</b></div><div class="why">'+rule+'</div></div>';
-  }
-  function runAngelAnalysis(){
-    const result=A.angelNumberPatterns($("angel-number").value),out=$("angel-out");
-    if(!result.digits){out.innerHTML='<p class="note">Enter a number containing digits.</p>';return}
-    const themes={
-      "000":"fresh starts or openness", "111":"attention or intention", "222":"patience or balance",
-      "333":"expression or creativity", "444":"steadiness or support", "555":"change or transition",
-      "666":"re-centering or practical care", "777":"reflection or learning", "888":"cycles or resources",
-      "999":"completion or release", "11":"intuition or self-trust", "22":"planning or building",
-      "33":"compassion or creative service"
-    };
-    const found=Object.keys(themes).filter(pattern=>result.digits.includes(pattern));
-    const explanations=found.map(pattern=>'<div class="why"><b>'+pattern+':</b> often used as a prompt for '+themes[pattern]+'.</div>').join("");
-    out.innerHTML='<div class="card">'+result.findings.map(item=>'<div class="why">'+escapeHtml(item)+'</div>').join("")+explanations+'<p class="note">These are broad, optional associations in popular numerology. Meanings vary; they are not predictions or guarantees.</p></div>';
-  }
-  function runBirthGrid(){
-    const out=$("birth-out");
-    try{
-      const result=A.loShuGrid($("birth-date").value);
-      const rows=result.grid.map(row=>"<tr>"+row.map(number=>{
-        const count=result.counts[number],description=count===0?"not present":count===1?"appears once":"appears "+count+" times";
-        return '<td class="'+(count===0?"missing":"")+'" aria-label="Number '+number+", "+description+'"><span>'+number+'</span><br><small>'+count+'</small></td>';
-      }).join("")+"</tr>").join("");
-      const missing=result.missing.length?result.missing.join(", "):"none";
-      const repeated=result.repeated.length?result.repeated.map(item=>item.number+" × "+item.count).join(", "):"none";
-      out.innerHTML='<div class="card"><table class="lo-shu" aria-label="Lo Shu 3 by 3 birth grid"><caption>Lo Shu birth grid; count is the number of appearances.</caption>'+rows+'</table><div class="stat"><span>Reduced birth total</span><b>'+result.birthTotal+'</b></div><div class="why">Missing numbers: '+missing+'. Repeated numbers: '+repeated+'. Zeroes in the date are not placed in the grid.</div></div>';
-    }catch(error){showError(out,error)}
-  }
-  let latestSigil="";
-  function generateSigil(){
-    const out=A.makeSigilSvg($("sigil-phrase").value,$("sigil-remove-vowels").checked);
-    if(!out.letters.length){$("sigil-preview").textContent="Enter letters to create a sigil.";$("sigil-letters").textContent="";$("sigil-export").disabled=true;latestSigil="";return}
-    latestSigil=out.svg;
-    $("sigil-preview").innerHTML=out.svg;
-    $("sigil-preview").setAttribute("aria-label","Sigil preview for letters "+out.letters.join(", "));
-    $("sigil-letters").textContent="Letters used once each: "+out.letters.join(", ");
-    $("sigil-export").disabled=false;
-  }
-  function resetSigil(){
-    $("sigil-phrase").value="";$("sigil-remove-vowels").checked=true;
-    $("sigil-preview").textContent="Preview";$("sigil-preview").setAttribute("aria-label","Sigil preview will appear here");
-    $("sigil-letters").textContent="";$("sigil-export").disabled=true;latestSigil="";
-  }
-  function exportSigil(){
-    if(!latestSigil)return;
-    const blob=new Blob([latestSigil],{type:"image/svg+xml;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");
-    link.href=url;link.download="number-reader-sigil.svg";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  }
-  function runPrime(){
-    const out=$("prime-out");
-    try{
-      const result=A.primeAnalysis($("prime-value").value);
-      const factors=result.factors?result.factors.map(item=>item.factor+(item.count>1?"^"+item.count:"")).join(" × "):"—";
-      out.innerHTML='<div class="card"><div class="stat"><span>Classification</span><b>'+result.classification+'</b></div><div class="stat"><span>Prime factors</span><b>'+factors+'</b></div><div class="stat"><span>Previous prime</span><b>'+(result.previousPrime||"none")+'</b></div><div class="stat"><span>Next prime</span><b>'+(result.nextPrime||"none")+'</b></div></div>';
-    }catch(error){showError(out,error)}
-  }
-  function runGcd(){
-    const out=$("gcd-out");
-    try{
-      const result=A.gcd($("gcd-first").value,$("gcd-second").value);
-      out.innerHTML='<div class="card"><div class="stat"><span>Greatest common divisor</span><b>'+result.gcd+'</b></div><div class="why">'+(result.coprime?"The integers are coprime.":"The integers are not coprime.")+'</div></div>';
-    }catch(error){showError(out,error)}
-  }
-
   const FILTER_IDS=["match-source","match-query","match-phrase-mode","match-date","match-anniversary","match-age","match-number","match-debut","match-birthday-days","match-birthday-from","match-birthday-to","match-zero-insensitive"];
   const storedSettings=safeObject("nreader-analysis-settings");
   FILTER_IDS.forEach(id=>{
@@ -1396,11 +1350,9 @@ showKeys();
       else if([...node.options||[]].some(option=>option.value===value)||node.tagName!=="SELECT")node.value=value;
     }
   });
-  if(typeof storedSettings.sigilRemoveVowels==="string")$("sigil-remove-vowels").checked=storedSettings.sigilRemoveVowels==="true";
   function saveSettings(){
     const settings={};
     FILTER_IDS.forEach(id=>{const node=$(id);settings[id]=node.type==="checkbox"?(node.checked?"true":"false"):node.value});
-    settings.sigilRemoveVowels=$("sigil-remove-vowels").checked?"true":"false";
     if(!store("nreader-analysis-settings",settings))$("match-data-status").textContent="Settings could not be saved in this browser's local storage.";
   }
   const safeRecords=A.safeReadArray("nreader-match-records",item=>item&&typeof item==="object"&&typeof item.name==="string"&&item.name.length>0&&item.name.length<160);
@@ -1948,9 +1900,6 @@ showKeys();
     footballPresets=next;renderFootballPresets();$("fa-status").textContent="Football match preset deleted.";
   }
 
-  $("nm-run").onclick=runNameNumerology;$("angel-run").onclick=runAngelAnalysis;$("birth-run").onclick=runBirthGrid;
-  $("sigil-create").onclick=generateSigil;$("sigil-reset").onclick=resetSigil;$("sigil-export").onclick=exportSigil;
-  $("prime-run").onclick=runPrime;$("gcd-run").onclick=runGcd;
   $("record-add").onclick=addRecord;$("match-run").onclick=runMatches;
   $("preset-save").onclick=savePreset;$("preset-apply").onclick=applyPreset;$("preset-delete").onclick=deletePreset;
   $("tools-match-load").onclick=loadToolsMatches;$("tools-match-league").onchange=()=>renderToolsMatchOptions(true);
@@ -1962,11 +1911,24 @@ showKeys();
   $("fa-analyze").onclick=renderFootballAnalysis;$("fa-player-add").onclick=addFootballPlayer;$("fa-player-import").onclick=importFootballRoster;
   $("fa-preset-save").onclick=saveFootballPreset;$("fa-preset-apply").onclick=applyFootballPreset;$("fa-preset-delete").onclick=deleteFootballPreset;
   $("date").addEventListener("change",()=>{if(footballDataLoaded){renderFootballMatches();renderToolsMatchOptions(true)}});
-  [...FILTER_IDS,"sigil-remove-vowels"].forEach(id=>$(id).addEventListener("change",saveSettings));
+  FILTER_IDS.forEach(id=>$(id).addEventListener("change",saveSettings));
   localOddsRecords=readOddsHistory();refreshOddsRecords();renderOddsSportOptions();renderOddsTrends();
   if(oddsReadWarning)$("odds-status").textContent=oddsReadWarning;
   loadPublishedOdds();
   renderRecords();renderPresets();renderFootballRoster();renderFootballPresets();
+})();
+</script><script src="picks-math.js"></script><script src="auto-analysis.js"></script><script src="benter.js"></script><script src="horses-benter.js"></script>
+<script>
+/* Application installable : enregistrement du service worker et bouton d'installation */
+(function(){
+  if("serviceWorker" in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  const btn=document.getElementById("install-app"),ios=document.getElementById("install-ios");
+  const standalone=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  let deferred=null;
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(!standalone)btn.classList.remove("hide")});
+  btn.addEventListener("click",async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;btn.classList.add("hide")});
+  window.addEventListener("appinstalled",()=>btn.classList.add("hide"));
+  if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))ios.classList.remove("hide");
 })();
 </script><script src="decoder.js"></script>
   <script src="fixes.js"></script>

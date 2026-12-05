@@ -1,0 +1,29 @@
+name: Race history and Benter model
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: race-history-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Archive finished French races (last 3 days)
+        run: node fetch-race-history.mjs --days 3
+      - name: Recalibrate the Benter model
+        run: node train-benter.mjs
+      - name: Commit archive and model
+        run: |
+          git config user.name races-bot
+          git config user.email races-bot@users.noreply.github.com
+          git add races-history benter-model.json
+          git diff --cached --quiet || (git commit -m 'Update race history and Benter model' && git pull --rebase && git push)

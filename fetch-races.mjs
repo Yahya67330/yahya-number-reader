@@ -49,6 +49,16 @@ const runner = p => ({
   music: p.musique || "",
   np: String(p.statut || "").toUpperCase().includes("NON"),
   odds: p.dernierRapportDirect && Number.isFinite(p.dernierRapportDirect.rapport) ? p.dernierRapportDirect.rapport : null,
+  // données d'avant-course utilisées par le modèle Benter (benter.js)
+  oddsRef: p.dernierRapportReference && Number.isFinite(p.dernierRapportReference.rapport) ? p.dernierRapportReference.rapport : null,
+  nc: p.nombreCourses ?? null,
+  nv: p.nombreVictoires ?? null,
+  npl: p.nombrePlaces ?? null,
+  g: p.gainsParticipant ? p.gainsParticipant.gainsCarriere ?? null : null,
+  gy: p.gainsParticipant ? p.gainsParticipant.gainsAnneeEnCours ?? null : null,
+  df: p.deferre || "",
+  hd: p.handicapDistance ?? null,
+  av: p.avisEntraineur || "",
 });
 
 async function buildDay(iso) {

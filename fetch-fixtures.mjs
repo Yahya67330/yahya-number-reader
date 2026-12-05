@@ -161,7 +161,8 @@ let old = { matches: [] };
 try { old = JSON.parse(fs.readFileSync(OUT, "utf8")); } catch (e) { /* first run */ }
 const byId = new Map((old.matches || []).map(m => [m.id, m]));
 
-const days = [-2, -1, 0, 1].map(o => ymd(new Date(now + o * DAY)));
+// de 2 jours en arrière (résultats) à 3 jours à l'avance (matchs à venir consultables plus tôt)
+const days = [-2, -1, 0, 1, 2, 3].map(o => ymd(new Date(now + o * DAY)));
 const cutoff = dateFmt.format(new Date(now - KEEP_DAYS * DAY));
 const endDate = dateFmt.format(new Date(now + 14 * DAY));
 let okFeeds = 0;

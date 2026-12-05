@@ -1,5 +1,7 @@
 # Yahya Number Reader
 
+<img width="160" alt="Yahya Number Reader logo" src="https://github.com/user-attachments/assets/6e512030-1bb9-4bd3-981a-d0ffdc7e2885" />
+
 “Outil de lecture numérique / numérologie appliquée au sports,Paris hippiques Quinté+. Calcule les valeurs des noms, les clés de date et affiche des scores relatifs en pourcentage. C’est un jeu de patterns, pas un conseil de paris.”
 
 ## Site en ligne
@@ -27,6 +29,39 @@ https://yahya67330.github.io/yahya-number-reader/
 - `fixtures.json`, `openligadb.json` et `history.json` contiennent les équipes, dates et résultats, mais pas les joueurs, compositions, numéros de maillot ni statistiques individuelles. Ces informations doivent être saisies manuellement. `openligadb.json` est le jeu de données séparé diffusé sous ODbL 1.0.
 - Aucun compte ni clé API n'est requis pour consulter le site. Les calendriers et cotes sont téléchargés par les workflows planifiés; les données saisies, historiques de cotes CSV et préréglages restent conservés dans le stockage local du navigateur.
 
+## Picks cotes : méthode et précision
+
+- **Probabilités sans marge** : pour chaque bookmaker, seule sa dernière cote complète (toutes les issues au même instant) est utilisée; la marge est retirée par la méthode *power* (Σ(1/cote)^k = 1), plus juste que la normalisation proportionnelle qui surestime les outsiders.
+- **Consensus robuste** : médiane entre bookmakers (un bookmaker aberrant ne déplace pas le résultat); les cotes ayant plus de 24 h de retard sur la plus récente sont écartées.
+- **Cote juste et meilleure cote** : chaque pick affiche la cote juste (1 ÷ probabilité) et la meilleure cote disponible avec son bookmaker.
+- **Bilan de précision mesuré** : `closing.json` conserve la dernière probabilité de consensus de chaque match (deux ans d'historique), mise à jour par le workflow quotidien. Le site la compare aux scores finaux (`fixtures.json`, `history.json`, `openligadb.json`) et affiche le taux de réussite, la confiance moyenne, le score de Brier (0 = parfait, 0,667 = au hasard sur trois issues) et un tableau de calibration.
+- Les ajustements « tendance » et « numérologie » restent disponibles mais sont désactivés par défaut : les dernières cotes intègrent déjà la tendance, et la numérologie n'a aucun effet démontré.
+- Le calcul est dans `picks-math.js`, partagé par le site et par `fetch-odds.mjs`, et couvert par `test/picks-math.test.js`.
+
+## Courses : méthode Bill Benter + critère de Kelly
+
+- L’ordre numérologique du Quinté+ et tous ses réglages restent en place; la méthode Benter s’ajoute en dessous et se calcule automatiquement pour la course choisie.
+- **Modèle fondamental** (`benter.js`) : logit conditionnel sur 16 variables d’avant-course, centrées-réduites dans chaque course : forme tirée de la musique (5 dernières courses pondérées), meilleure place récente, disqualifications, taux de victoires et de places en carrière, gains par course et de l’année, âge, sexe, recul, ferrure, avis de l’entraîneur, réussite du jockey/driver et de l’entraîneur, inédit.
+- **Combinaison Benter** : p ∝ exp(α·score + β·log(probabilité du marché)), α et β estimés sur des courses différentes de celles du modèle fondamental (découpage chronologique 60/20/20). Mode manuel λ disponible (mélange logarithmique, 0,30 par défaut, comme `hippique-benter-kelly`).
+- **Kelly** : f = (p·cote − 1)/(cote − 1) × fraction (25 % par défaut), total plafonné à 25 % de la bankroll par course, avantage minimum réglable.
+- **Données** : `fetch-race-history.mjs` archive chaque jour les courses françaises terminées (partants, données d’avant-course, cote de référence, cote finale, arrivée) dans `races-history/AAAA-MM.json`; `train-benter.mjs` recalibre `benter-model.json` (workflow `race-history.yml`, 06:15 UTC). `fetch-races.mjs` ajoute les mêmes données aux partants du jour.
+- **Précision mesurée** (5 504 courses, juillet → décembre 2026; test sur 881 courses jamais vues) : gagnant trouvé 28,7 % contre 28,1 % pour le favori et 9,1 % au hasard; pseudo-R² 0,157 contre 0,153 pour les cotes seules (le critère de Benter est rempli); simulation Kelly 25 % : 63 paris, rendement −0,3 %. Le prélèvement PMU (15 à 25 %) rend un rendement positif durable rare.
+- Les tickets Benter s’enregistrent dans le Journal avec leur course; « Vérifier les résultats automatiquement » remplit l’arrivée depuis l’archive. Le Journal compte les tickets Benter séparément.
+
+## Application installable
+
+- `manifest.webmanifest`, `sw.js` et `assets/icons/` rendent le site installable (Android, ordinateur, iPhone via « Sur l’écran d’accueil ») et consultable hors connexion. Le service worker passe par le réseau d’abord : les données restent toujours à jour en ligne.
+
+## Analyse / Numérologie automatisée
+
+- À l’ouverture de l’onglet, chaque match de football de la date choisie est analysé automatiquement, trié par confiance et filtrable par compétition.
+- **Prédiction** : consensus des bookmakers quand des cotes existent (`closing.json` ou cotes chargées), sinon modèle Elo appris sur `history.json` et les résultats récents, uniquement avec les matchs antérieurs à la date (pas de fuite du résultat). Paramètres calibrés : K = 15, avantage domicile 40 points, modèle de nul gaussien. Mesure : environ 50 % de vainqueurs trouvés sur plus de 7 000 matchs de test, contre 44 % pour « toujours domicile » et 33 % au hasard. Les matchs terminés affichent ✓/✗ et le bilan du jour.
+- **Coïncidences** : coïncidences numérologiques d’équipe et des joueurs de l’effectif enregistré, affichées à part ; elles ne modifient pas la prédiction.
+- Les prédictions s’enregistrent dans le Journal, qui les compte séparément (« Taux de réussite des prédictions du modèle ») avec le taux attendu.
+- La recherche sportive se lance automatiquement pour la date choisie; filtres et fiches manuelles sont repliés.
+- La fiche de décodage liste immédiatement tous les matchs avec leur prédiction, puis calcule toutes les fiches automatiquement en arrière-plan sans figer la page. Le score cible de chaque fiche est le score le plus probable du match (loi de Poisson ajustée sur la prédiction et la moyenne de buts de la compétition; environ 11 % de scores exacts mesurés), sauf si un score est saisi à la main.
+- Les outils Numérologie des noms, Nombres angéliques, Grille Lo Shu, Sigil, Nombres premiers et PGCD ont été retirés de l’onglet.
+
 ## Configuration des cotes The Odds API
 
 Pour activer les collectes réelles, un mainteneur doit ajouter la clé The Odds API dans le dépôt GitHub : **Settings → Secrets and variables → Actions → New repository secret**, nom exact `THE_ODDS_API_KEY`, puis coller la clé renouvelée dans le champ secret. Ne la mettez jamais dans le code, un fichier du dépôt, un ticket, une PR ou le chat. Le workflow `.github/workflows/odds.yml` l’utilise uniquement côté GitHub Actions et s’exécute chaque jour à 05:35 UTC; il peut aussi être lancé depuis **Actions → Update odds → Run workflow**. Sans ce secret, aucune collecte réelle ne peut aboutir.
@@ -53,166 +88,8 @@ Le workflow interroge uniquement ces sport keys documentés par [The Odds API](h
 10. Utilise les filtres de correspondance et les préréglages pour rechercher des noms, dates, âges et numéros connus.
 11. Dans « Odds trends », consulte les relevés publiés par The Odds API et leur état de fraîcheur; pour les données absentes ou d’autres sports, télécharge le modèle et importe un CSV contenant `timestamp,source,sport,event,market,selection,format,odds`. Utilise un horodatage ISO 8601 avec fuseau, un identifiant d’événement incluant sa date, un marché et une sélection stables entre sources, et des cotes decimal, fractional ou American. Le séparateur décimal peut être un point ou une virgule; encadre les valeurs à virgule de guillemets CSV (par exemple `"2,10"`). Les lignes invalides empêchent l’import complet; les relevés sont enregistrés sur cet appareil. Chaque source doit avoir au moins deux horodatages pour afficher un mouvement. Déplie « Numérologie de chaque cote enregistrée » pour consulter chaque relevé, son horodatage, ses chiffres, sa somme et sa réduction; cette lecture se base sur le texte saisi et non sur la cote convertie. Les cartes Football ne relient que les événements dont la date et les équipes correspondent exactement.
 
-Les interprétations de numérologie sont facultatives et ne garantissent aucun résultat. Pour lancer les tests disponibles : `node --test test\analysis.test.js test\i18n.test.js test\odds.test.js test\odds-api.test.js test\football-competitions.test.js test\openligadb.test.js`.
+Les interprétations de numérologie sont facultatives et ne garantissent aucun résultat. Pour lancer tous les tests : `node --test test/`.
 
 ## Auteur
 
 Yahya67330
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-https://yahya67330.github.io/yahya-number-reader/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<img width="1024" height="1024" alt="6b2fb95dd8b637af-5415af39-25cd-4c1b-a202-e517c4fd1f46-1795957911" src="https://github.com/user-attachments/assets/6e512030-1bb9-4bd3-981a-d0ffdc7e2885" />
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-[index.html](https://github.com/user-attachments/files/35570935/index.html)
