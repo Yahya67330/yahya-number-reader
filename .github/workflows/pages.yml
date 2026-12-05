@@ -1,0 +1,35 @@
+name: Deploy site
+# Publie le site sur GitHub Pages après chaque push et après chaque mise à jour des robots de données
+# (les commits des robots, faits avec GITHUB_TOKEN, ne déclenchent pas de publication par eux-mêmes).
+# Réglage requis une fois : Settings → Pages → Source = « GitHub Actions ».
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Update fixtures", "Update races", "Update odds", "Race history and Benter model"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
