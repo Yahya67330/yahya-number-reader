@@ -13,6 +13,8 @@
   var safe = function (s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   };
+  var FR = function () { return document.documentElement.lang === "fr"; };
+  var L = function (en, fr) { return FR() ? fr : en; };
   var why = function (e) { return (e && e.message) ? e.message : String(e); };
   var leagueName = function (code) {
     try { var f = LGS.filter(function (l) { return l[0] === code; })[0]; if (f) return f[1]; } catch (e) {}
@@ -21,7 +23,7 @@
 
   async function autoFootball(run) {
     var st = el("ldfs");
-    st.textContent = "Loading matches…";
+    st.textContent = L("Loading matches…", "Chargement des matchs…");
     try {
       var src = await loadLocalFixtureSources();
       var d = keys().d, lg = el("lg").value || "all", all = src.matches || [];
@@ -33,40 +35,40 @@
         day.forEach(function (x) { by[x.lg] = (by[x.lg] || 0) + 1; });
         var names = Object.keys(by).map(function (k) { return leagueName(k) + " (" + by[k] + ")"; });
         if (lg !== "all" && names.length) {
-          st.textContent = "No match in this league on " + d + ". Leagues with matches that day: " + names.join(", ") + ". Choose “All leagues” to load them all.";
+          st.textContent = L("No match in this league on " + d + ". Leagues with matches that day: " + names.join(", ") + ". Choose “All leagues” to load them all.", "Aucun match dans cette ligue le " + d + ". Ligues avec des matchs ce jour-là : " + names.join(", ") + ". Choisissez « Toutes les ligues » pour tout charger.");
         } else {
           var later = all.filter(function (x) { return x.date > d && x.st !== "off" && US.indexOf(x.lg) < 0; })
                          .map(function (x) { return x.date; }).sort()[0];
-          st.textContent = "No football match on " + d + " in the local files (" + all.length + " matches)." + (later ? " Next date with matches: " + later + "." : "");
+          st.textContent = L("No football match on " + d + " in the local files (" + all.length + " matches)." + (later ? " Next date with matches: " + later + "." : ""), "Aucun match de football le " + d + " dans les fichiers locaux (" + all.length + " matchs)." + (later ? " Prochaine date avec des matchs : " + later + "." : ""));
         }
         return;
       }
       el("fin").value = m.map(function (x) { return x.h + " v " + x.a; }).join("\n");
-      st.innerHTML = m.length + " matches loaded for " + safe(d) + " (Paris time).<br>" +
+      st.innerHTML = safe(L(m.length + " matches loaded for " + d + " (Paris time).", m.length + " matchs chargés pour le " + d + " (heure de Paris).")) + "<br>" +
         m.map(function (x) {
-          return safe((x.t || "") + " " + x.h + " v " + x.a + (x.st === "post" ? " · " + x.hs + "–" + x.as : x.st === "in" ? " · live" : ""));
+          return safe((x.t || "") + " " + x.h + " v " + x.a + (x.st === "post" ? " · " + x.hs + "–" + x.as : x.st === "in" ? L(" · live", " · en cours") : ""));
         }).join("<br>") +
         (src.openLigaError ? "<br>OpenLigaDB: " + safe(src.openLigaError) : "");
       if (run) runFootball();
     } catch (e) {
-      st.textContent = "Could not load the local match files: " + why(e);
+      st.textContent = L("Could not load the local match files: ", "Impossible de charger les fichiers de matchs locaux : ") + why(e);
     }
   }
 
   async function autoRaces(run) {
     var st = el("ldhs");
-    st.textContent = "Loading races…";
+    st.textContent = L("Loading races…", "Chargement des courses…");
     try {
       var r = await fetch("races.json?" + Date.now(), { cache: "no-store" });
       if (!r.ok) throw new Error("races.json: HTTP " + r.status);
       var j = await r.json(), days = j.days || {}, d = keys().d, day = days[d];
       if (!day || !(day.reunions || []).length) {
-        st.textContent = "No races for " + d + " in races.json. Dates available: " + (Object.keys(days).sort().join(", ") || "none") + ".";
+        st.textContent = L("No races for " + d + " in races.json. Dates available: " + (Object.keys(days).sort().join(", ") || "none") + ".", "Aucune course le " + d + " dans races.json. Dates disponibles : " + (Object.keys(days).sort().join(", ") || "aucune") + ".");
         return;
       }
       RU = day.reunions;
       el("rnsel").innerHTML = RU.map(function (u, i) {
-        return '<option value="' + i + '">' + safe("R" + u.num + " · " + u.hip + " (" + (u.pays || "") + ") · " + u.courses.length + " races" +
+        return '<option value="' + i + '">' + safe("R" + u.num + " · " + u.hip + " (" + (u.pays || "") + ") · " + u.courses.length + L(" races", " courses") +
           (u.courses.some(function (c) { return c.quinte; }) ? " · ★ Quinté+" : "")) + "</option>";
       }).join("");
       var qi = RU.findIndex(function (u) { return u.courses.some(function (c) { return c.quinte; }); });
@@ -75,7 +77,7 @@
       fillC3();
       if (run) runHorses();
     } catch (e) {
-      st.textContent = "Could not load races.json: " + why(e);
+      st.textContent = L("Could not load races.json: ", "Impossible de charger races.json : ") + why(e);
     }
   }
 

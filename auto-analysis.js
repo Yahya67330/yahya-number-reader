@@ -72,7 +72,8 @@ function predMarkup(pr,m){
 if(!pr)return "";
 const lab=outcomeLabels(m),i=P.argmax(pr.probs);
 const src=pr.source==="market"?L("Bookmakers","Bookmakers")+" ("+pr.books+")":pr.reliable?L("Elo model","Modèle Elo"):L("Elo model · little data","Modèle Elo · peu de données");
-return '<div class="call"><span>'+E(lab[i])+' · '+pct(pr.probs[i])+'</span><span class="pred-src">'+E(src)+'</span></div>'+
+const cc=pr.probs[i]>=0.65?"conf-hi":pr.probs[i]>=0.5?"conf-mid":"conf-lo";
+return '<div class="call"><span class="'+cc+'">'+E(lab[i])+' · '+pct(pr.probs[i])+'</span><span class="pred-src">'+E(src)+'</span></div>'+
 '<div class="pred-bar" role="img" aria-label="'+E(lab.map((l,j)=>l+" "+pct(pr.probs[j])).join(", "))+'"><i class="ph" style="width:'+(pr.probs[0]*100).toFixed(1)+'%"></i><i class="pd" style="width:'+(pr.probs[1]*100).toFixed(1)+'%"></i><i class="pa" style="width:'+(pr.probs[2]*100).toFixed(1)+'%"></i></div>'+
 '<div class="pred-legend"><span>'+E(L("Home ","Dom. ")+pct(pr.probs[0]))+'</span><span>'+E(L("Draw ","Nul ")+pct(pr.probs[1]))+'</span><span>'+E(L("Away ","Ext. ")+pct(pr.probs[2]))+'</span></div>'+
 (pr.score?'<div class="why">'+E(L("Most likely score: ","Score le plus probable : "))+'<b>'+E(pr.score.top[0].h+"–"+pr.score.top[0].a)+'</b> ('+pct(pr.score.top[0].p)+')'+E(" · "+pr.score.top.slice(1).map(s=>s.h+"–"+s.a+" ("+pct(s.p)+")").join(" · ")+L(" · expected goals "," · buts attendus ")+pr.score.lh.toFixed(1)+"–"+pr.score.la.toFixed(1))+'</div>':"")}

@@ -3,6 +3,14 @@
 
   const STORAGE_KEY = "nreader-language";
   const PAIRS = [
+    ["Market context is linked only when the CSV uses Football, the selected date, and the same home/away team names in its Event field. Market data stays separate from numerology.", "Le contexte du marché est associé uniquement si le CSV indique Football, la date sélectionnée et les mêmes équipes à domicile/à l’extérieur dans le champ Event. Les données de marché restent distinctes de la numérologie."],
+    ["Game of the day", "Match du jour"],
+    ["Home team", "Équipe à domicile"],
+    ["Away team", "Équipe à l’extérieur"],
+    ["Coach birth date", "Date de naissance de l’entraîneur"],
+    ["Coach of", "Entraîneur de"],
+    ["Extra words for gematria (one per line)", "Mots supplémentaires pour la gématrie (un par ligne)"],
+    ["Copy all sheets", "Copier toutes les fiches"],
     ["YAHYA Number reader", "YAHYA Number reader"],
     ["Number reader", "Lecteur de nombres"],
     ["Set your date and names, then run the reading.", "Choisissez une date et des noms, puis lancez l’analyse."],
@@ -775,6 +783,20 @@
   const EXACT = new Map(PAIRS);
   const REVERSE = new Map(PAIRS.map(([english, french]) => [french, english]));
   const FRAGMENTS = [
+    ["Published source: The Odds API. Last collection:", "Source publiée : The Odds API. Dernière collecte :"],
+    ["Fresh (updated within 24 hours).", "À jour (mise à jour depuis moins de 24 heures)."],
+    ["Stale (last update was over 24 hours ago).", "Ancienne (dernière mise à jour datant de plus de 24 heures)."],
+    ["No odds returned for:", "Aucune cote reçue pour :"],
+    ["Numerology for each saved quote", "Numérologie de chaque cote enregistrée"],
+    ["Match winner", "Vainqueur du match"],
+    ["Exactly the root number.", "Exactement le nombre racine."],
+    ["Both equally far from ", "Les deux à égale distance de "],
+    [" away from ", " d’écart avec "],
+    [" non-runners removed", " non-partants retirés"],
+    [" non-runner removed", " non-partant retiré"],
+    [" runners", " partants"],
+    [" races", " courses"],
+    ["Name of horse", "Nom du cheval"],
     ["Nothing was imported. Fix these CSV issues and try again:", "Rien n’a été importé. Corrigez les erreurs CSV suivantes, puis réessayez :"],
     ["Line ", "Ligne "],
     ["Required columns: ", "Colonnes obligatoires : "],

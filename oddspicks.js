@@ -127,7 +127,7 @@ const box=$("op-out"),st=$("op-status"),vis=PICKS.slice(0,SHOW);
 st.textContent=vis.length+L(" of "," sur ")+PICKS.length+L(" picks shown ("+ALL.length+" upcoming events), sorted by confidence."," picks affichés ("+ALL.length+" matchs à venir), triés par confiance.");
 box.innerHTML=vis.map(x=>{const value=x.edge>0.005;
 return '<div class="card pick'+(x.p>=65?" top":"")+'"><div class="row"><span class="teams">'+esc(P.parseEvent(x.event).home&&P.parseEvent(x.event).away?P.parseEvent(x.event).home+" v "+P.parseEvent(x.event).away:x.event)+'</span><span class="vals">'+esc((x.date?x.date+" · ":"")+(String(x.market).split(" · ")[1]||x.sport))+'</span></div>'+
-'<div class="call"><span>'+esc(x.sel)+' · '+x.p.toFixed(1)+'%</span></div>'+
+'<div class="call"><span class="'+(x.p>=65?"conf-hi":x.p>=50?"conf-mid":"conf-lo")+'">'+esc(x.sel)+' · '+x.p.toFixed(1)+'%</span></div>'+
 '<div class="meter" role="img" aria-label="'+x.p.toFixed(1)+'%"><i style="width:'+Math.min(100,x.p).toFixed(1)+'%"></i></div>'+
 '<div class="pick-odds"><span>'+esc(L("Fair odds","Cote juste"))+' <b>'+x.fair.toFixed(2)+'</b></span><span>'+esc(L("Best price","Meilleure cote"))+' <b>'+x.best.odds.toFixed(2)+'</b> <small>'+esc(bookName(x.best.source))+'</small></span>'+(value?'<span class="hit">'+esc(L("Above fair odds","Au-dessus de la cote juste"))+' +'+(x.edge*100).toFixed(1)+'%</span>':'')+'</div>'+
 '<div class="why">'+esc(x.detail)+(x.mv?' · '+esc(x.mv):'')+'</div>'+

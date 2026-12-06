@@ -206,6 +206,52 @@ details>summary{cursor:pointer;color:var(--accent-2);font-weight:600;margin-top:
   .card{padding:14px}
   .section-art{height:72px;margin-bottom:14px}
 }
+
+/* ===== Meilleurs paris, confiance, comparaison, menu groupé, date rapide, accueil ===== */
+.bp-sign{display:inline-block;min-width:1.6em;padding:0 .35em;margin-right:6px;border-radius:6px;font-weight:800;text-align:center;color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:none}
+.call span .bp-sign{background:rgba(0,0,0,.18);color:inherit}
+.bp-star{color:var(--accent);font-weight:800;margin-left:4px}
+.bp-list{list-style:none;padding:0;margin:8px 0 0}
+.bp-list li{padding:10px 0 10px 10px;border-top:1px solid var(--line);border-left:3px solid transparent}
+.bp-list li:first-child{border-top:0}
+.bp-list li.conf-hi{border-left-color:#75b699}.bp-list li.conf-mid{border-left-color:#e0a54a}.bp-list li.conf-lo{border-left-color:#6f6a7d}
+.bp-go{margin-left:8px;padding:2px 10px;font-size:.85em}
+.call span.conf-hi{background:linear-gradient(135deg,#4f9c7b,#8fd0b0);color:#08180f}
+.call span.conf-mid{background:linear-gradient(135deg,#d08f2e,#f2c271);color:#1d1406}
+.call span.conf-lo{background:linear-gradient(135deg,#55516a,#7d7891);color:#f4f0ff;box-shadow:none}
+.conf-legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 0;font-size:12px;color:var(--muted)}
+.conf-legend span{padding:1px 9px;border-radius:99px;font-weight:700}
+.conf-legend .conf-hi,.bp-agree.conf-hi{background:#4f9c7b;color:#08180f}
+.conf-legend .conf-mid,.bp-agree.conf-mid{background:#d08f2e;color:#1d1406}
+.conf-legend .conf-lo,.bp-agree.conf-lo{background:#55516a;color:#f4f0ff}
+.bp-cmp{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);font-size:13px}
+.bp-cmp-head{font-weight:700;margin-bottom:4px}
+.bp-agree{display:inline-block;margin-left:6px;padding:0 9px;border-radius:99px;font-size:12px}
+.bp-cmp table{width:100%;border-collapse:collapse}
+.bp-cmp td{padding:3px 4px;border-top:1px solid rgba(255,255,255,.05);color:var(--muted)}
+.bp-cmp td:nth-child(2){color:var(--ink)}
+.bp-cmp td:last-child{width:1.5em;text-align:center}
+.bp-why{margin-top:6px;font-size:13px}
+.bp-why summary{cursor:pointer;color:var(--accent);font-weight:700}
+.bp-why ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.bp-why li{margin:3px 0}
+nav.groups{margin:18px 0 0}
+nav.groups button{min-width:64px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 6px}
+nav.groups .gi{font-size:18px;line-height:1}
+nav.groups .gl{font-size:12px}
+nav.subtabs{margin-top:8px}
+.date-quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
+.date-quick button{padding:6px 12px;font-size:14px}
+.date-quick .dq-label{margin-left:auto;color:var(--muted);font-size:14px;text-transform:capitalize}
+.dash-fresh{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dash-fresh span{padding:2px 10px;border-radius:99px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.dash-fresh span.old{border-color:var(--bad);color:var(--bad)}
+@media (max-width:700px){
+  nav.groups{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;border-radius:16px 16px 0 0;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(14,19,32,.97);backdrop-filter:blur(8px)}
+  main{padding-bottom:96px}
+  .date-quick .dq-label{width:100%;margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -1917,7 +1963,7 @@ showKeys();
   loadPublishedOdds();
   renderRecords();renderPresets();renderFootballRoster();renderFootballPresets();
 })();
-</script><script src="picks-math.js"></script><script src="auto-analysis.js"></script><script src="benter.js"></script><script src="horses-benter.js"></script><script src="best-picks.js"></script>
+</script><script src="picks-math.js"></script><script src="auto-analysis.js"></script><script src="benter.js"></script><script src="horses-benter.js"></script><script src="best-picks.js"></script><script src="ui.js"></script>
 <script>
 /* Application installable : enregistrement du service worker et bouton d'installation */
 (function(){

@@ -55,6 +55,16 @@ https://yahya67330.github.io/yahya-number-reader/
 - Le même **$** apparaît sur le meilleur match de chaque compétition dans Analyse / Numérologie et sur le premier cheval du tableau Benter.
 - Ce sont les issues les plus probables selon les modèles mesurés, pas des certitudes ni des conseils de paris.
 
+## Ergonomie
+
+- **Menu groupé** (`ui.js`) : Accueil · Paris · Football · Courses · Plus ; les onglets existants deviennent des sous-onglets. Sur téléphone, le menu est une barre fixe en bas.
+- **Date rapide** : ◀ Hier · Aujourd’hui · Demain ▶ et le jour en toutes lettres.
+- **Accueil** : fraîcheur des données, Quinté+ du jour avec son $, les 3 paris les plus sûrs, le cheval le plus sûr et le bilan d’hier (football : prédictions justes et $ par compétition ; chevaux $ gagnants et placés, d’après les arrivées archivées).
+- **Couleurs de confiance** : vert ≥ 65 %, orange 50–65 %, gris < 50 % (chevaux : ≥ 40 %, 25–40 %, < 25 %).
+- **Comparaison des signaux** sous chaque $ : logique du marché/modèle, variation des cotes (où vont les mises) et numérologie/gématrie, avec le nombre de signaux d’accord.
+- **Pourquoi ce pari ?** : forces Elo, forme sur 5 matchs, écart avec l’issue suivante, score probable ; pour les chevaux, points forts Benter, musique, cote contre cote juste, mouvement de cote, plus forte baisse de la course ; gématrie sur les six systèmes et numéro comparés aux clés du jour (à titre indicatif, sans effet sur le choix).
+- Français et anglais restent disponibles partout.
+
 ## Application installable
 
 - `manifest.webmanifest`, `sw.js` et `assets/icons/` rendent le site installable (Android, ordinateur, iPhone via « Sur l’écran d’accueil ») et consultable hors connexion. Le service worker passe par le réseau d’abord : les données restent toujours à jour en ligne.

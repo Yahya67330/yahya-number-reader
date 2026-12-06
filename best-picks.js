@@ -3,6 +3,8 @@
      (football : consensus des bookmakers sinon modèle Elo, via auto-analysis.js ; autres sports : consensus des cotes chargées).
    - Un cheval par course hippique du jour, marqué $ : le premier de l'ordre Benter (benter-model.json).
      * = en plus, valeur positive : probabilité Benter × cote > 1 + 5 %.
+   - Couleur de confiance (vert / orange / gris) et explication « Pourquoi ce pari ? » sous chaque choix.
+   Expose window.NumberReaderBest, réutilisé par l'accueil (ui.js).
    Ce sont les choix les plus probables selon les modèles mesurés, pas des certitudes ni des conseils de paris. */
 (function(){
 if(typeof document==="undefined")return;
@@ -13,9 +15,87 @@ const FR=()=>document.documentElement.lang==="fr";
 const L=(en,fr)=>FR()?fr:en;
 const E=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct=x=>Math.round(x*100)+"%";
+const num=(x,d=1)=>FR()?x.toFixed(d).replace(".",","):x.toFixed(d);
 const WINDOW_DAYS=3,VALUE_EDGE=0.05;
 const addDays=(d,n)=>{const t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
 const lgName=c=>{try{return (LGS.find(l=>l[0]===c)||[])[1]||String(c||"").toUpperCase()}catch(e){return String(c||"")}};
+
+/* Confiance : sports (issue d'un match) et courses (un cheval parmi beaucoup) n'ont pas la même échelle. */
+function confClass(p,kind){
+const hi=kind==="horse"?0.40:0.65,mid=kind==="horse"?0.25:0.50;
+return p>=hi?"conf-hi":p>=mid?"conf-mid":"conf-lo"}
+function legend(kind){
+return '<p class="conf-legend">'+(kind==="horse"
+?'<span class="conf-hi">≥ 40%</span><span class="conf-mid">25–40%</span><span class="conf-lo">&lt; 25%</span> '+E(L("chance of winning the race","chance de gagner la course"))
+:'<span class="conf-hi">≥ 65%</span><span class="conf-mid">50–65%</span><span class="conf-lo">&lt; 50%</span> '+E(L("confidence","confiance")))+'</p>'}
+/* ===== Numérologie et gématrie (affichées à part : elles ne changent pas le choix) ===== */
+const A=window.NumberReaderAnalysis;
+const redN=n=>{n=Math.abs(Math.round(n));while(n>9)n=String(n).split("").reduce((a,d)=>a+ +d,0);return n};
+function dateKeys(d){const [y,m,da]=d.split("-").map(Number),root=redN(d.replace(/-/g,"").split("").reduce((a,x)=>a+ +x,0));return {root,set:new Set([root,redN(da),redN(m)])}}
+const SYS=[["ordinal","ordinal","ordinal"],["reduction","reduction","réduction"],["reverse","reverse","inversé"],["sumerian","Sumerian","sumérien"],["pythagorean","Pythagorean","pythagoricien"],["chaldean","Chaldean","chaldéen"]];
+function gematria(name,d){
+const k=dateKeys(d),parts=[];let hits=0;
+SYS.forEach(([id,en,fr])=>{let total=null;
+try{if(id==="pythagorean"||id==="chaldean"){if(A)total=A.nameNumerology(name,id).total}else if(typeof val==="function")total=val(name,id)}catch(e){}
+if(total==null||!total)return;const r=redN(total),hit=k.set.has(r);if(hit)hits++;
+parts.push(L(en,fr)+" "+total+"→"+r+(hit?" ✓":""))});
+if(!parts.length)return "";
+return L("Gematria of ","Gématrie de ")+name+" : "+parts.join(" · ")+" — "+hits+"/"+parts.length+L(" on a date key ("," sur une clé du jour (")+[...k.set].sort((a,b)=>a-b).join(", ")+")."}
+const NUM_NOTE=()=>L("Numerology and gematria are shown for information: they do not change the pick.","Numérologie et gématrie données à titre indicatif : elles ne changent pas le choix.");
+/* ===== Variations de cotes (où vont les mises) ===== */
+let TRENDS=null,TRENDS_N=-1;
+function trends(){
+try{if(typeof oddsRecords==="undefined"||!A)return [];if(TRENDS_N!==oddsRecords.length){TRENDS=A.aggregateOddsTrends(oddsRecords);TRENDS_N=oddsRecords.length}return TRENDS||[]}catch(e){return []}}
+function moveLine(first,last,who,n,since){
+const mv=(last/first-1)*100,abs=Math.abs(mv).toFixed(0);
+const head=L("Odds ","Cote ")+num(first,2)+" → "+num(last,2)+" ("+(mv>0?"+":"−")+abs+" %"+(n?L(", "+n+" bookmaker(s)",", "+n+" bookmaker(s)"):"")+(since?L(" since "," depuis le ")+since:"")+")";
+if(Math.abs(mv)<1)return head+L(": stable, no clear money movement."," : stable, pas de mouvement net des mises.");
+return head+(mv<0?L(": the odds are shortening, money is coming in on "+who+"."," : la cote baisse, les mises arrivent sur "+who+"."):L(": the odds are drifting, less money on "+who+"."," : la cote monte, moins de mises sur "+who+"."))}
+function footballMove(m,i){
+const sel=i===1?null:(i===0?m.h:m.a);
+const t=trends().find(t=>{if(t.sport!=="Football"||!Number.isFinite(t.movementPct))return false;const e=P.parseEvent(t.event);
+if(!e.home||!P.sameTeam(e.home,m.h)||!P.sameTeam(e.away,m.a)||(e.date&&e.date!==m.date))return false;
+return sel?P.sameTeam(t.selection,sel):/^(draw|x|nul|match nul|tie)$/i.test(String(t.selection).trim())});
+if(!t||!t.firstAverage||!t.latestMovementAverage)return "";
+return moveLine(t.firstAverage,t.latestMovementAverage,sel||L("the draw","le nul"),t.movementSourceCount,String(t.firstObserved).slice(0,10))}
+/* ===== Comparaison des signaux : logique du marché / modèle, variation des cotes, numérologie-gématrie ===== */
+function numHits(name,d,n){
+const k=dateKeys(d);let h=0;
+SYS.forEach(([id])=>{let t=null;try{if(id==="pythagorean"||id==="chaldean"){if(A)t=A.nameNumerology(name,id).total}else if(typeof val==="function")t=val(name,id)}catch(e){}if(t&&k.set.has(redN(t)))h++});
+if(Number.isFinite(n)&&k.set.has(redN(n)))h++;
+return h}
+function footballMoves(m){
+const out=[null,null,null];
+trends().forEach(t=>{if(t.sport!=="Football"||!Number.isFinite(t.movementPct))return;const e=P.parseEvent(t.event);
+if(!e.home||!P.sameTeam(e.home,m.h)||!P.sameTeam(e.away,m.a)||(e.date&&e.date!==m.date))return;
+const j=P.sameTeam(t.selection,m.h)?0:P.sameTeam(t.selection,m.a)?2:/^(draw|x|nul|match nul|tie)$/i.test(String(t.selection).trim())?1:-1;
+if(j>=0)out[j]=t.movementPct});
+return out}
+/* Un signal : {sig, pick (ce qu'il désigne), agree : true / false / null (neutre)} */
+function compareFootball(m,i,pr,d){
+const lab=[m.h,L("Draw","Nul"),m.a],rows=[];
+rows.push({sig:pr.source==="market"?L("Market logic (bookmakers)","Logique du marché (bookmakers)"):L("Model logic (Elo)","Logique du modèle (Elo)"),pick:lab[i]+" "+pct(pr.probs[i]),agree:true});
+const mv=footballMoves(m);
+if(mv.some(x=>x!=null)){let j=-1;mv.forEach((x,k)=>{if(x!=null&&x<-1&&(j<0||x<mv[j]))j=k});
+rows.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:j<0?L("no clear move","pas de mouvement net"):lab[j]+" "+mv[j].toFixed(0)+" %",agree:j<0?null:j===i})}
+else rows.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:L("no odds history","pas d’historique de cotes"),agree:null});
+const hh=numHits(m.h,m.date),ha=numHits(m.a,m.date),nj=hh>ha?0:ha>hh?2:1;
+rows.push({sig:L("Numerology / gematria","Numérologie / gématrie"),pick:(nj===1?L("Draw (equal)","Nul (égalité)"):lab[nj])+" · "+hh+"–"+ha+L(" key hits"," clés"),agree:nj===i});
+return rows}
+function compareHorse(rs,rows,top,d){
+const out=[{sig:L("Model + market logic (Benter)","Logique modèle + marché (Benter)"),pick:"n° "+top.n+" "+pct(top.p),agree:true}];
+const mv=rs.filter(r=>r.ref>1&&r.o>1).map(r=>({n:r.n,mv:(r.o/r.ref-1)*100})).sort((a,b)=>a.mv-b.mv);
+if(mv.length&&mv[0].mv<-1)out.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:"n° "+mv[0].n+" "+mv[0].mv.toFixed(0)+" %",agree:mv[0].n===top.n});
+else out.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:mv.length?L("no clear move","pas de mouvement net"):rs.some(r=>r.ref>1)?L("morning odds only so far","seulement la cote du matin pour l’instant"):L("no odds yet","pas encore de cotes"),agree:null});
+if(d){const sc=rs.map(r=>({n:r.n,h:numHits(r.name,d,r.n)})),mx=Math.max(...sc.map(x=>x.h)),best=sc.filter(x=>x.h===mx).map(x=>x.n);
+out.push({sig:L("Numerology / gematria","Numérologie / gématrie"),pick:"n° "+best.slice(0,4).join(", ")+(best.length>4?"…":"")+" · "+mx+L(" key hits"," clés"),agree:mx>0&&best.includes(top.n)})}
+return out}
+function compareMarkup(rows){
+const yes=rows.filter(r=>r.agree===true).length,tot=rows.length;
+const cls=yes===tot?"conf-hi":yes>=2?"conf-mid":"conf-lo";
+return '<div class="bp-cmp"><div class="bp-cmp-head">'+E(L("Signal comparison","Comparaison des signaux"))+' <span class="bp-agree '+cls+'">'+yes+"/"+tot+" "+E(L(yes===tot?"aligned":"agree",yes===tot?"alignés":"d’accord"))+'</span></div><table><tbody>'+
+rows.map(r=>'<tr><td>'+E(r.sig)+'</td><td>'+E(r.pick)+'</td><td class="'+(r.agree===true?"hit":r.agree===false?"miss":"")+'">'+(r.agree===true?"✓":r.agree===false?"✗":"–")+'</td></tr>').join("")+'</tbody></table></div>'}
+const explain=lines=>lines.length?'<details class="bp-why"><summary>'+E(L("Why this bet?","Pourquoi ce pari ?"))+'</summary><ul>'+lines.map(l=>'<li>'+E(l)+'</li>').join("")+'</ul></details>':"";
 
 /* ===== Onglet ===== */
 const btn=document.createElement("button");
@@ -23,26 +103,44 @@ btn.setAttribute("role","tab");btn.id="t-b";btn.setAttribute("aria-controls","p-
 $("t-f").before(btn);
 const sec=document.createElement("section");sec.id="p-b";sec.className="hide";sec.setAttribute("role","tabpanel");sec.setAttribute("aria-labelledby","t-b");
 $("p-f").before(sec);
-const style=document.createElement("style");
-style.textContent=".bp-sign{display:inline-block;min-width:1.6em;padding:0 .35em;margin-right:6px;border-radius:6px;font-weight:800;text-align:center;color:var(--on-accent,#111);background:linear-gradient(135deg,var(--accent),var(--accent-2))}"+
-".bp-star{color:var(--accent);font-weight:800;margin-left:4px}.bp-list{list-style:none;padding:0;margin:8px 0 0}.bp-list li{padding:8px 0;border-top:1px solid var(--line)}"+
-".bp-list li:first-child{border-top:0}.bp-go{margin-left:8px;padding:2px 10px;font-size:.85em}";
-document.head.appendChild(style);
 function shell(){
 btn.textContent=L("$ Best bets","$ Meilleurs paris");
 sec.innerHTML='<h2>'+E(L("$ Best bets of the day","$ Meilleurs paris du jour"))+'</h2>'+
 '<p class="note">'+E(L("One pick per competition, all sports, and one horse per race, marked $. It is the most likely outcome according to the measured models (bookmaker consensus, Elo, Benter). * = value: the estimated probability beats the odds by at least 5%. Not a certainty, not betting advice: bet only what you can afford to lose.",
 "Un pick par compétition, tous sports confondus, et un cheval par course, marqués $. C’est l’issue la plus probable selon les modèles mesurés (consensus des bookmakers, Elo, Benter). * = valeur : la probabilité estimée dépasse la cote d’au moins 5 %. Ce n’est ni une certitude ni un conseil de pari : ne misez que ce que vous pouvez perdre."))+'</p>'+
-'<div class="card" id="bp-sports"><h3>'+E(L("Sports: best pick per competition","Sports : meilleur pick par compétition"))+'</h3><div id="bp-sports-out"></div></div>'+
-'<div class="card" id="bp-horses"><h3>'+E(L("Horse racing: best horse per race","Courses hippiques : meilleur cheval par course"))+'</h3><div id="bp-horses-out"></div></div>'}
+'<div class="card" id="bp-sports"><h3>'+E(L("Sports: best pick per competition","Sports : meilleur pick par compétition"))+'</h3>'+legend("sport")+'<div id="bp-sports-out"></div></div>'+
+'<div class="card" id="bp-horses"><h3>'+E(L("Horse racing: best horse per race","Courses hippiques : meilleur cheval par course"))+'</h3>'+legend("horse")+'<div id="bp-horses-out"></div></div>'}
 shell();
 const _tab=window.tab;
 window.tab=function(w){_tab(w);const on=w==="b";sec.classList.toggle("hide",!on);btn.setAttribute("aria-selected",on);btn.tabIndex=on?0:-1;if(on)render()};
 btn.onclick=()=>window.tab("b");
 
 /* ===== Sports ===== */
-async function sportsPicks(d){
-const out=[],end=addDays(d,WINDOW_DAYS-1);
+/* Forme : 5 derniers résultats de l'équipe avant la date (V/N/D en français, W/D/L en anglais). */
+function form(team,before,finished){
+const out=[];
+for(let i=finished.length-1;i>=0&&out.length<12;i--){const m=finished[i];if(m.date>=before)continue;
+const home=P.sameTeam(m.h,team),away=!home&&P.sameTeam(m.a,team);if(!home&&!away)continue;
+const gf=home?m.hs:m.as,ga=home?m.as:m.hs;out.push({date:m.date,r:gf>ga?"W":gf===ga?"D":"L"})}
+return out.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(x=>FR()?{W:"V",D:"N",L:"D"}[x.r]:x.r).join(" ")}
+function footballWhy(x,finished){
+const m=x.m,pr=x.pr,lab=[m.h,L("the draw","le nul"),m.a],i=x.i,lines=[];
+if(pr.source==="market")lines.push(L(pr.books+" bookmakers give "+lab[i]+" "+pct(pr.probs[i])+" once their margin is removed (fair odds "+num(1/pr.probs[i],2)+").",
+pr.books+" bookmakers donnent "+pct(pr.probs[i])+" à "+lab[i]+", marge retirée (cote juste "+num(1/pr.probs[i],2)+")."));
+if(pr.elo&&pr.elo.ratings)lines.push(L("Elo strength (from past results): "+m.h+" "+pr.elo.ratings[0]+" vs "+m.a+" "+pr.elo.ratings[1]+", plus 40 points for playing at home"+(pr.elo.reliable?".":" (few past matches: less reliable)."),
+"Force Elo (tirée des anciens résultats) : "+m.h+" "+pr.elo.ratings[0]+" contre "+m.a+" "+pr.elo.ratings[1]+", plus 40 points pour l’équipe à domicile"+(pr.elo.reliable?".":" (peu de matchs connus : moins fiable).")));
+const fh=form(m.h,m.date,finished),fa=form(m.a,m.date,finished);
+if(fh||fa)lines.push(L("Last 5 results (most recent first): ","5 derniers résultats (le plus récent d’abord) : ")+m.h+" "+(fh||"—")+" · "+m.a+" "+(fa||"—"));
+const sorted=pr.probs.slice().sort((a,b)=>b-a);
+lines.push(L("Gap with the next most likely outcome: "+Math.round((sorted[0]-sorted[1])*100)+" points. The bigger the gap, the clearer the pick.","Écart avec l’issue suivante : "+Math.round((sorted[0]-sorted[1])*100)+" points. Plus l’écart est grand, plus le choix est net."));
+const mv=footballMove(m,i);if(mv)lines.push(mv);
+if(i!==1){const g=gematria(lab[i],m.date);if(g)lines.push(g)}
+try{if(A){const co=A.analyzeFootballMatch(m.h,m.a,[],m.date);lines.push(L("Match numerology: "+co.teamScore+" team coincidence(s) with the date.","Numérologie du match : "+co.teamScore+" coïncidence(s) d’équipe avec la date."))}}catch(e){}
+lines.push(NUM_NOTE());
+if(pr.score)lines.push(L("Most likely score ","Score le plus probable ")+pr.score.top[0].h+"–"+pr.score.top[0].a+L(", expected goals ",", buts attendus ")+num(pr.score.lh)+"–"+num(pr.score.la)+".");
+return lines}
+async function sportsPicks(d,days){
+const out=[],end=addDays(d,(days||WINDOW_DAYS)-1);
 const NP=window.NumberReaderPredict;
 if(NP&&P){
 const D=await NP.loadData(),pred=await NP.predictor(d);
@@ -50,8 +148,8 @@ const ms=D.fx.filter(m=>m.date>=d&&m.date<=end&&m.st!=="off"&&m.h&&m.a);
 const best=new Map();
 ms.forEach(m=>{const pr=pred(m.h,m.a,m.date,m.lg);if(!pr)return;
 const i=P.argmax(pr.probs),p=pr.probs[i];
-const cur=best.get(m.lg);if(!cur||p>cur.p)best.set(m.lg,{sport:"Football",comp:lgName(m.lg),m,i,p,src:pr.source,books:pr.books,res:NP.resultOf(m)})});
-best.forEach(x=>out.push(x))}
+const cur=best.get(m.lg);if(!cur||p>cur.p)best.set(m.lg,{sport:"Football",comp:lgName(m.lg),m,i,p,pr,res:NP.resultOf(m)})});
+best.forEach(x=>{x.why=footballWhy(x,D.finished);x.cmp=compareFootball(x.m,x.i,x.pr,d);out.push(x)})}
 // autres sports (CSV ou flux publiés) : consensus des cotes
 try{
 if(P&&typeof oddsRecords!=="undefined"){
@@ -59,34 +157,54 @@ const best=new Map();
 P.consensusFromRecords(oddsRecords).filter(c=>c.sport!=="Football"&&(!c.date||(c.date>=d&&c.date<=end))).forEach(c=>{
 const i=P.argmax(c.probs),comp=String(c.market).split(" · ")[1]||c.sport,k=c.sport+"|"+comp;
 const cur=best.get(k);if(!cur||c.probs[i]>cur.p)best.set(k,{sport:c.sport,comp,c,i,p:c.probs[i],edge:c.best[i].odds*c.probs[i]-1,odds:c.best[i].odds})});
-best.forEach(x=>out.push(x))}}catch(e){}
+best.forEach(x=>{const c=x.c;const g=gematria(c.selections[x.i],c.date||d);x.why=[L(c.books+" bookmaker(s) give "+c.selections[x.i]+" "+pct(x.p)+" once the margin is removed (fair odds "+num(1/x.p,2)+").",c.books+" bookmaker(s) donnent "+pct(x.p)+" à "+c.selections[x.i]+", marge retirée (cote juste "+num(1/x.p,2)+")."),
+L("Best price available: "+num(x.odds,2)+(x.edge>VALUE_EDGE?", above the fair odds (value).":"."),"Meilleure cote disponible : "+num(x.odds,2)+(x.edge>VALUE_EDGE?", au-dessus de la cote juste (valeur).":"."))].concat(g?[g,NUM_NOTE()]:[]);out.push(x)})}}catch(e){}
 return out.sort((a,b)=>a.sport.localeCompare(b.sport)||b.p-a.p)}
+function sportItem(x){
+if(x.m){const m=x.m,lab=[m.h,L("Draw","Nul"),m.a][x.i],call=x.i===1?L("Draw","Match nul"):L(lab+" to win",lab+" gagne");
+const src=x.pr.source==="market"?L("bookmakers","bookmakers")+" ("+x.pr.books+")":L("Elo model","modèle Elo");
+const res=x.res>=0?' · <span class="'+(x.res===x.i?"hit":"miss")+'">'+E(L("final ","final ")+m.hs+"–"+m.as+(x.res===x.i?" ✓":" ✗"))+'</span>':"";
+return '<li class="'+confClass(x.p)+'"><span class="bp-sign">$</span><b>'+E(x.comp)+'</b> · '+E(m.h+" v "+m.a)+'<div class="call"><span class="'+confClass(x.p)+'">'+E(call)+' · '+pct(x.p)+'</span><span class="pred-src">'+E(m.date+(m.t?" "+m.t:"")+" · "+src)+'</span></div>'+(res?'<div class="why">'+res+'</div>':"")+(x.cmp?compareMarkup(x.cmp):"")+explain(x.why||[])+'</li>'}
+const c=x.c,ev=c.home&&c.away?c.home+" v "+c.away:c.event,val=x.edge>VALUE_EDGE;
+return '<li class="'+confClass(x.p)+'"><span class="bp-sign">$</span><b>'+E(x.sport+" · "+x.comp)+'</b> · '+E(ev)+(val?'<span class="bp-star" title="'+E(L("value","valeur"))+'">*</span>':"")+'<div class="call"><span class="'+confClass(x.p)+'">'+E(c.selections[x.i])+' · '+pct(x.p)+'</span><span class="pred-src">'+E((c.date||"")+" · "+L("best odds ","meilleure cote ")+num(x.odds,2))+'</span></div>'+explain(x.why||[])+'</li>'}
 function sportsMarkup(list,d){
 if(!list.length)return '<p class="why">'+E(L("No upcoming match between "+d+" and "+addDays(d,WINDOW_DAYS-1)+" in the local files.","Aucun match à venir entre le "+d+" et le "+addDays(d,WINDOW_DAYS-1)+" dans les fichiers locaux."))+'</p>';
-return '<p class="why">'+E(L("Matches from "+d+" to "+addDays(d,WINDOW_DAYS-1)+".","Matchs du "+d+" au "+addDays(d,WINDOW_DAYS-1)+"."))+'</p><ul class="bp-list">'+list.map(x=>{
-if(x.m){const m=x.m,lab=[m.h,L("Draw","Nul"),m.a][x.i],call=x.i===1?L("Draw","Match nul"):L(lab+" to win",lab+" gagne");
-const src=x.src==="market"?L("bookmakers","bookmakers")+" ("+x.books+")":L("Elo model","modèle Elo");
-const res=x.res>=0?' · <span class="'+(x.res===x.i?"hit":"miss")+'">'+E(L("final ","final ")+m.hs+"–"+m.as+(x.res===x.i?" ✓":" ✗"))+'</span>':"";
-return '<li><span class="bp-sign">$</span><b>'+E(x.comp)+'</b> · '+E(m.h+" v "+m.a)+'<div class="call"><span>'+E(call)+' · '+pct(x.p)+'</span><span class="pred-src">'+E(m.date+(m.t?" "+m.t:"")+" · "+src)+'</span></div>'+(res?'<div class="why">'+res+'</div>':"")+'</li>'}
-const c=x.c,ev=c.home&&c.away?c.home+" v "+c.away:c.event,val=x.edge>VALUE_EDGE;
-return '<li><span class="bp-sign">$</span><b>'+E(x.sport+" · "+x.comp)+'</b> · '+E(ev)+(val?'<span class="bp-star" title="'+E(L("value","valeur"))+'">*</span>':"")+'<div class="call"><span>'+E(c.selections[x.i])+' · '+pct(x.p)+'</span><span class="pred-src">'+E((c.date||"")+" · "+L("best odds ","meilleure cote ")+x.odds.toFixed(2))+'</span></div></li>'}).join("")+'</ul>'}
+return '<p class="why">'+E(L("Matches from "+d+" to "+addDays(d,WINDOW_DAYS-1)+".","Matchs du "+d+" au "+addDays(d,WINDOW_DAYS-1)+"."))+'</p><ul class="bp-list">'+list.map(sportItem).join("")+'</ul>'}
 
 /* ===== Courses ===== */
 let MODEL=null,MODEL_P=null;
 const loadModel=()=>MODEL_P||(MODEL_P=fetch("benter-model.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(m=>MODEL=m).catch(()=>null));
-function toModel(x){return {n:x.n,name:x.name,o:x.odds,or:x.odds>1?x.odds:x.oddsRef,m:x.music,nc:x.nc,nv:x.nv,npl:x.npl,g:x.g,gy:x.gy,a:x.age,s:x.sex,j:x.jockey,t:x.trainer,df:x.df,hd:x.hd,av:x.av}}
-/* Meilleur cheval d'une course : premier de l'ordre Benter. Exposé pour horses-benter.js. */
-function bestHorse(c,model){
-const rs=(c.runners||[]).filter(x=>!x.np).map(toModel);
+function toModel(x){return {n:x.n,name:x.name,o:x.odds,or:x.odds>1?x.odds:x.oddsRef,ref:x.oddsRef,m:x.music,nc:x.nc,nv:x.nv,npl:x.npl,g:x.g,gy:x.gy,a:x.age,s:x.sex,j:x.jockey,t:x.trainer,df:x.df,hd:x.hd,av:x.av}}
+/* Meilleur cheval : premier de l'ordre Benter. rs = partants au format du modèle (races.json → toModel, ou archive). */
+function bestOf(rs,race,model,d){
 if(rs.length<2||!B||!model)return null;
-const rows=B.predictRace(rs,c,model,{lang:FR()?"fr":"en"});
-const top=rows.slice().sort((a,b)=>b.p-a.p)[0];
-return Object.assign({},top,{value:top.edge!=null&&top.edge>VALUE_EDGE,runners:rs.length})}
-window.NumberReaderBest={bestHorse,VALUE_EDGE};
+const rows=B.predictRace(rs,race,model,{lang:FR()?"fr":"en"}).sort((a,b)=>b.p-a.p);
+const top=rows[0],run=rs.find(r=>r.n===top.n)||{};
+const b=Object.assign({},top,{value:top.edge!=null&&top.edge>VALUE_EDGE,runners:rs.length,second:rows[1],order:rows.slice(0,5).map(r=>r.n)});
+const lines=[L("Benter probability "+pct(top.p)+" (model alone "+pct(top.fundamental)+(top.market!=null?", odds alone "+pct(top.market):", no odds yet")+").",
+"Probabilité Benter "+pct(top.p)+" (modèle seul "+pct(top.fundamental)+(top.market!=null?", cotes seules "+pct(top.market):", pas encore de cotes")+").")];
+const plus=top.reasons.filter(r=>r.v>0).map(r=>r.label),minus=top.reasons.filter(r=>r.v<0).map(r=>r.label);
+if(plus.length)lines.push(L("Strong points: ","Points forts : ")+plus.join(", ")+".");
+if(minus.length)lines.push(L("Weak point: ","Point faible : ")+minus.join(", ")+".");
+if(run.m)lines.push(L("Recent runs (music, most recent first): ","Dernières courses (musique, la plus récente d’abord) : ")+String(run.m).replace(/\(\d+\)/g," ").match(/[0-9DATR][a-z]?/gi).slice(0,5).join(" ")+".");
+if(top.odds)lines.push(L("Odds "+num(top.odds)+" vs fair odds "+num(top.fair)+(b.value?": the odds pay more than the estimated chance (value *).":": the odds pay less than the estimated chance, no value."),
+"Cote "+num(top.odds)+" contre cote juste "+num(top.fair)+(b.value?" : la cote paie plus que la chance estimée (valeur *).":" : la cote paie moins que la chance estimée, pas de valeur.")));
+if(run.ref>1&&run.o>1&&run.ref!==run.o)lines.push(moveLine(run.ref,run.o,L("this horse","ce cheval"),0,"")+L(" (morning reference odds → latest PMU odds)"," (cote de référence du matin → dernière cote PMU)"));
+const drops=rs.filter(r=>r.ref>1&&r.o>1).map(r=>({r,mv:r.o/r.ref-1})).sort((a,b)=>a.mv-b.mv);
+if(drops.length&&drops[0].mv<-0.1)lines.push(L("Biggest odds drop of the race (where the money goes): no. "+drops[0].r.n+" "+drops[0].r.name+" "+num(drops[0].r.ref)+" → "+num(drops[0].r.o)+".","Plus forte baisse de cote de la course (là où vont les mises) : n° "+drops[0].r.n+" "+drops[0].r.name+" "+num(drops[0].r.ref)+" → "+num(drops[0].r.o)+"."));
+if(d){const k=dateKeys(d),g=gematria(top.name,d);if(g)lines.push(g);
+lines.push(L("Number "+top.n+" reduces to "+redN(top.n)+(k.set.has(redN(top.n))?", a date key ✓.":", not a date key."),"Le numéro "+top.n+" se réduit à "+redN(top.n)+(k.set.has(redN(top.n))?", une clé du jour ✓.":", pas une clé du jour.")));
+lines.push(NUM_NOTE())}
+if(rows[1])lines.push(L("Next: no. "+rows[1].n+" "+rows[1].name+" at "+pct(rows[1].p)+".","Suivant : n° "+rows[1].n+" "+rows[1].name+" à "+pct(rows[1].p)+"."));
+b.why=lines;b.cmp=compareHorse(rs,rows,top,d);return b}
+function bestHorse(c,model,d){return bestOf((c.runners||[]).filter(x=>!x.np).map(toModel),c,model,d)}
+function horseLine(b){
+return '<div class="call"><span class="'+confClass(b.p,"horse")+'"><span class="bp-sign">$</span>'+E("n° "+b.n+" "+b.name)+(b.value?'<span class="bp-star" title="'+E(L("value","valeur"))+'">*</span>':"")+' · '+pct(b.p)+'</span><span class="pred-src">'+E((b.odds?L("odds ","cote ")+num(b.odds)+" · ":"")+L("fair odds ","cote juste ")+num(b.fair)+" · "+b.runners+L(" runners"," partants"))+'</span></div>'+(b.cmp?compareMarkup(b.cmp):"")+explain(b.why)}
+let RACES=null;
+async function racesFile(){if(!RACES)RACES=fetch("races.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);const j=await RACES;RACES=null;return j}
 let DAY=null;
 async function horsesMarkup(d){
-let j=null;
-try{const r=await fetch("races.json",{cache:"no-store"});if(r.ok)j=await r.json()}catch(e){}
+const j=await racesFile();
 const day=j&&j.days&&j.days[d];
 if(!day||!(day.reunions||[]).length){DAY=null;return '<p class="why">'+E(L("No races for "+d+" in races.json.","Aucune course le "+d+" dans races.json."))+(j&&j.days?E(L(" Dates available: "," Dates disponibles : ")+Object.keys(j.days).sort().join(", ")):"")+'</p>'}
 DAY=day;
@@ -95,23 +213,24 @@ if(!model)return '<p class="why">'+E(L("The Benter model (benter-model.json) is 
 let h="";
 day.reunions.forEach((u,ui)=>{
 h+='<h4>'+E("R"+u.num+" · "+u.hip+(u.pays?" ("+u.pays+")":""))+'</h4><ul class="bp-list">';
-u.courses.forEach((c,ci)=>{const b=bestHorse(c,model);
-h+='<li><b>'+E("C"+c.n+" · "+(c.time||"")+" · "+c.name)+'</b>'+(c.quinte?' <span class="hit">★ Quinté+</span>':"")+
+u.courses.forEach((c,ci)=>{const b=bestHorse(c,model,d);
+h+='<li'+(b?' class="'+confClass(b.p,"horse")+'"':"")+'><b>'+E("C"+c.n+" · "+(c.time||"")+" · "+c.name)+'</b>'+(c.quinte?' <span class="hit">★ Quinté+</span>':"")+
 '<button class="ghost bp-go" type="button" data-u="'+ui+'" data-c="'+ci+'">'+E(L("Open","Ouvrir"))+'</button>'+
-(b?'<div class="call"><span><span class="bp-sign">$</span>'+E("n° "+b.n+" "+b.name)+(b.value?'<span class="bp-star" title="'+E(L("value","valeur"))+'">*</span>':"")+' · '+pct(b.p)+'</span><span class="pred-src">'+E((b.odds?L("odds ","cote ")+b.odds.toFixed(1)+" · ":"")+L("fair odds ","cote juste ")+b.fair.toFixed(1)+" · "+b.runners+L(" runners"," partants"))+'</span></div>':
-'<div class="why">'+E(L("Not enough runners.","Pas assez de partants."))+'</div>')+'</li>'});
+(b?horseLine(b):'<div class="why">'+E(L("Not enough runners.","Pas assez de partants."))+'</div>')+'</li>'});
 h+='</ul>'});
 return h}
-function openRace(ui,ci){
-if(!DAY)return;
+/* Ouvre une course dans l'onglet Courses. day = jour de races.json. */
+function openRace(day,ui,ci){
+if(!day)return;
 window.tab("h");
 try{
-if(RU!==DAY.reunions){RU=DAY.reunions;
+if(RU!==day.reunions){RU=day.reunions;
 $("rnsel").innerHTML=RU.map((u,i)=>'<option value="'+i+'">'+E("R"+u.num+" · "+u.hip+" ("+(u.pays||"")+") · "+u.courses.length+" races"+(u.courses.some(c=>c.quinte)?" · ★ Quinté+":""))+'</option>').join("");
 $("rcbox").classList.remove("hide")}
 $("rnsel").value=String(ui);fillC3();$("rcsel").value=String(ci);pickC3();
 $("rcsel").dispatchEvent(new Event("change"));
 if(typeof runHorses==="function")runHorses()}catch(e){}}
+window.NumberReaderBest={compareMarkup,VALUE_EDGE,confClass,legend,explain,sportsPicks,sportItem,bestOf,bestHorse,horseLine,toModel,loadModel,racesFile,openRace,addDays,lgName};
 
 /* ===== Rendu ===== */
 let RUN=0;
@@ -123,7 +242,8 @@ sportsPicks(d).then(l=>sportsMarkup(l,d)).catch(e=>'<p class="why">'+E(L("Could 
 horsesMarkup(d).catch(e=>'<p class="why">'+E(L("Could not load the races: ","Impossible de charger les courses : ")+(e.message||e))+'</p>')]);
 if(run!==RUN)return;
 so.innerHTML=s;ho.innerHTML=h;
-ho.querySelectorAll(".bp-go").forEach(b=>b.onclick=()=>openRace(+b.dataset.u,+b.dataset.c))}
+const day=DAY;
+ho.querySelectorAll(".bp-go").forEach(b=>b.onclick=()=>openRace(day,+b.dataset.u,+b.dataset.c))}
 $("date").addEventListener("change",()=>{if(!sec.classList.contains("hide"))render()});
 ["lang-en","lang-fr"].forEach(id=>{const b=$(id);if(b)b.addEventListener("click",()=>{shell();if(!sec.classList.contains("hide"))render()})});
 loadModel();
