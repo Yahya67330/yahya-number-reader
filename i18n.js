@@ -783,6 +783,7 @@
   const EXACT = new Map(PAIRS);
   const REVERSE = new Map(PAIRS.map(([english, french]) => [french, english]));
   const FRAGMENTS = [
+    [" NP: ", " Non-partants : "],
     ["Published source: The Odds API. Last collection:", "Source publiée : The Odds API. Dernière collecte :"],
     ["Fresh (updated within 24 hours).", "À jour (mise à jour depuis moins de 24 heures)."],
     ["Stale (last update was over 24 hours ago).", "Ancienne (dernière mise à jour datant de plus de 24 heures)."],

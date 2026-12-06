@@ -82,7 +82,8 @@ const ticket=order.slice(0,5).map(r=>r.n);
 const noOdds=rows.every(r=>!r.odds);
 LAST={d:keys().d,r:u.num,c:c.n,ticket,runners:rs.length,quinte:!!c.quinte};
 const total=rows.reduce((a,r)=>a+r.stake,0);
-st.textContent="R"+u.num+"C"+c.n+" · "+c.name+" · "+rs.length+L(" runners"," partants")+(noOdds?L(" · no odds yet: model only"," · pas encore de cotes : modèle seul"):"");
+const npl=c.runners.filter(x=>x.np);
+st.textContent="R"+u.num+"C"+c.n+" · "+c.name+" · "+rs.length+L(" runners"," partants")+(npl.length?L(" · non-runners removed: no. "," · non-partants retirés : n° ")+npl.map(x=>x.n).join(", "):"")+(noOdds?L(" · no odds yet: model only"," · pas encore de cotes : modèle seul"):"");
 out.innerHTML=
 '<div class="card top"><div class="vals">'+E(L("Benter order","Ordre Benter")+(c.quinte?" · Quinté+":""))+'</div><div class="ticket">'+ticket.join(" – ")+'</div>'+
 '<div class="why"><span class="bp-sign">$</span>'+E(L("Best bet (favourite for the model): ","Meilleur pari (favori du modèle) : ")+"n° "+order[0].n+" "+order[0].name+" · "+pct(order[0].p)+(order[0].odds?L(" · fair odds "," · cote juste ")+order[0].fair.toFixed(1)+L(" vs "," contre ")+order[0].odds:""))+'</div>'+

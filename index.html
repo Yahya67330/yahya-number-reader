@@ -1354,7 +1354,7 @@ function pickC3(){
   HDET={};const rs=c.runners.filter(x=>!x.np);rs.forEach(x=>{HDET[x.name]=x});
   $("hin").value=rs.map(x=>x.n+" "+x.name).join("\n");
   const np=c.runners.length-rs.length;
-  $("ldhs").textContent="R"+u.num+"C"+c.n+" · "+c.name+" · "+c.time+" · "+rs.length+" runners"+(np?" ("+np+" non-runner"+(np>1?"s":"")+" removed)":"")+".";
+  $("ldhs").textContent="R"+u.num+"C"+c.n+" · "+c.name+" · "+c.time+" · "+rs.length+" runners"+(np?" ("+np+" non-runner"+(np>1?"s":"")+" removed)":"")+"."+(np?" NP: "+c.runners.filter(x=>x.np).map(x=>"n° "+x.n+" "+x.name).join(", ")+".":"");
 }
 $("ldh").onclick=loadRaces3;$("rnsel").onchange=fillC3;$("rcsel").onchange=pickC3;
 $("t-s").onclick=()=>tab("s");$("runs").onclick=runSports;

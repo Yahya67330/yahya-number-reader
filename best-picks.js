@@ -209,7 +209,10 @@ lines.push(L("Number "+top.n+" reduces to "+redN(top.n)+(k.set.has(redN(top.n))?
 lines.push(NUM_NOTE())}
 if(rows[1])lines.push(L("Next: no. "+rows[1].n+" "+rows[1].name+" at "+pct(rows[1].p)+".","Suivant : n° "+rows[1].n+" "+rows[1].name+" à "+pct(rows[1].p)+"."));
 b.why=lines;b.cmp=compareHorse(rs,rows,top,d);return b}
-function bestHorse(c,model,d){return bestOf((c.runners||[]).filter(x=>!x.np).map(toModel),c,model,d)}
+/* Non-partants : écartés de tous les calculs (Benter, cotes, Kelly, numérologie) et affichés à part. */
+const nonRunners=c=>(c.runners||[]).filter(x=>x.np);
+function npLine(c){const np=nonRunners(c);return np.length?'<div class="why np-line">🚫 '+E(L("Non-runner"+(np.length>1?"s":"")+" (removed from the calculation): ","Non-partant"+(np.length>1?"s":"")+" (retiré"+(np.length>1?"s":"")+" du calcul) : ")+np.map(x=>"n° "+x.n+" "+x.name).join(", "))+'</div>':""}
+function bestHorse(c,model,d){const b=bestOf((c.runners||[]).filter(x=>!x.np).map(toModel),c,model,d);if(b){b.nonRunners=nonRunners(c).map(x=>x.n);if(b.nonRunners.length)b.why.push(L("Non-runners removed before the calculation: no. ","Non-partants retirés avant le calcul : n° ")+b.nonRunners.join(", ")+".")}return b}
 function horseLine(b){
 return '<div class="call"><span class="'+confClass(b.p,"horse")+'"><span class="bp-sign">$</span>'+E("n° "+b.n+" "+b.name)+(b.value?'<span class="bp-star" title="'+E(L("value","valeur"))+'">*</span>':"")+' · '+pct(b.p)+'</span><span class="pred-src">'+E((b.odds?L("odds ","cote ")+num(b.odds)+" · ":"")+L("fair odds ","cote juste ")+num(b.fair)+" · "+b.runners+L(" runners"," partants"))+'</span></div>'+(b.cmp?compareMarkup(b.cmp):"")+explain(b.why)}
 let RACES=null;
@@ -228,7 +231,7 @@ h+='<h4>'+E("R"+u.num+" · "+u.hip+(u.pays?" ("+u.pays+")":""))+'</h4><ul class=
 u.courses.forEach((c,ci)=>{const b=bestHorse(c,model,d);
 h+='<li'+(b?' class="'+confClass(b.p,"horse")+'"':"")+'><b>'+E("C"+c.n+" · "+(c.time||"")+" · "+c.name)+'</b>'+(c.quinte?' <span class="hit">★ Quinté+</span>':"")+
 '<button class="ghost bp-go" type="button" data-u="'+ui+'" data-c="'+ci+'">'+E(L("Open","Ouvrir"))+'</button>'+
-(b?horseLine(b):'<div class="why">'+E(L("Not enough runners.","Pas assez de partants."))+'</div>')+'</li>'});
+(b?horseLine(b):'<div class="why">'+E(L("Not enough runners.","Pas assez de partants."))+'</div>')+npLine(c)+'</li>'});
 h+='</ul>'});
 return h}
 /* Ouvre une course dans l'onglet Courses. day = jour de races.json. */
@@ -242,7 +245,7 @@ $("rcbox").classList.remove("hide")}
 $("rnsel").value=String(ui);fillC3();$("rcsel").value=String(ci);pickC3();
 $("rcsel").dispatchEvent(new Event("change"));
 if(typeof runHorses==="function")runHorses()}catch(e){}}
-window.NumberReaderBest={compareMarkup,VALUE_EDGE,confClass,legend,explain,sportsPicks,sportItem,bestOf,bestHorse,horseLine,toModel,loadModel,racesFile,openRace,addDays,lgName};
+window.NumberReaderBest={npLine,nonRunners,compareMarkup,VALUE_EDGE,confClass,legend,explain,sportsPicks,sportItem,bestOf,bestHorse,horseLine,toModel,loadModel,racesFile,openRace,addDays,lgName};
 
 /* ===== Rendu ===== */
 let RUN=0;

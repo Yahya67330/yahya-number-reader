@@ -133,7 +133,7 @@ day.reunions.forEach((u,ui)=>u.courses.forEach((c,ci)=>{const b=model?NB.bestHor
 if(b&&(!bestH||b.p>bestH.b.p))bestH={b,u,c,ui,ci};
 if(c.quinte){found=true;
 qh+='<p><b>'+E("R"+u.num+"C"+c.n+" · "+(c.time||"")+" · "+u.hip+" · "+c.name)+'</b> <button class="ghost bp-go" type="button" data-u="'+ui+'" data-c="'+ci+'">'+E(L("Open","Ouvrir"))+'</button></p>'+
-(b?'<div class="why">'+E(L("Benter order: ","Ordre Benter : ")+b.order.join(" – "))+'</div>'+NB.horseLine(b):'<p class="why">'+E(L("Benter model unavailable.","Modèle Benter indisponible."))+'</p>')}}));
+(b?'<div class="why">'+E(L("Benter order: ","Ordre Benter : ")+b.order.join(" – "))+'</div>'+NB.horseLine(b)+NB.npLine(c):'<p class="why">'+E(L("Benter model unavailable.","Modèle Benter indisponible."))+'</p>')}}));
 if(!found)qh+='<p class="why">'+E(L("No Quinté+ on this date.","Pas de Quinté+ à cette date."))+'</p>'}
 set("dash-q",qh);
 let hh='<h3>🏇 '+E(L("Safest horse of the day","Cheval le plus sûr du jour"))+'</h3>'+NB.legend("horse");
