@@ -27,14 +27,17 @@ let fx=[],hist=[],closing=[];
 try{fx=(await loadLocalFixtureSources()).matches||[]}catch(e){}
 try{hist=(await loadHist()).map(r=>({date:r[0],lg:r[1],h:r[2],a:r[3],hs:r[4],as:r[5],st:"post"}))}catch(e){}
 try{const r=await fetch("closing.json",{cache:"no-store"});if(r.ok)closing=(await r.json()).events||[]}catch(e){}
-const finished=hist.concat(fx.filter(m=>m.st==="post"&&Number.isFinite(m.hs)&&Number.isFinite(m.as)))
-.filter(m=>!US.includes(m.lg));
+const allDone=hist.concat(fx.filter(m=>m.st==="post"&&Number.isFinite(m.hs)&&Number.isFinite(m.as)));
+const finished=allDone.filter(m=>!US.includes(m.lg));
+// sports sans nul (volley, NBA, NHL, MLB, NFL) : gardés à part pour leur propre modèle Elo
+const seenO=new Set(),others=[];
+allDone.forEach(m=>{if(!US.includes(m.lg))return;const k=m.lg+"|"+m.date+"|"+m.h+"|"+m.a;if(!seenO.has(k)){seenO.add(k);others.push(m)}});
 // dédoublonnage date + équipes
 const seen=new Set(),uniq=[];
 finished.forEach(m=>{const k=m.date+"|"+P.teamTokens(m.h).join("")+"|"+P.teamTokens(m.a).join("");if(!seen.has(k)){seen.add(k);uniq.push(m)}});
 const goals={};uniq.forEach(m=>{const g=goals[m.lg]||(goals[m.lg]=[0,0]);g[0]+=m.hs+m.as;g[1]++});
 const avg={};Object.keys(goals).forEach(l=>{if(goals[l][1]>=20)avg[l]=goals[l][0]/goals[l][1]});
-DATA={fx,finished:uniq,closing,avg};return DATA})();
+DATA={fx,finished:uniq,others,closing,avg};return DATA})();
 return LOADING}
 const MODELS=new Map();
 async function predictor(date){
@@ -64,7 +67,13 @@ if(m)return withScore({probs:m.probs,source:"market",books:m.books,elo},lg);
 return withScore({probs:elo.probs,source:"elo",reliable:elo.reliable,elo},lg)};
 fn.backtest=model.backtest;
 return fn}
-window.NumberReaderPredict={loadData,predictor};
+const WMODELS=new Map();
+/* Modèle victoire/défaite des sports sans nul, appris sur les matchs d'avant `date`. */
+async function winPredictor(date){
+const D=await loadData();
+if(!WMODELS.has(date))WMODELS.set(date,P.winModel(D.others,date));
+return WMODELS.get(date)}
+window.NumberReaderPredict={loadData,predictor,winPredictor};
 
 /* ===== Rendu des prédictions ===== */
 function outcomeLabels(m){return [m.h,L("Draw","Nul"),m.a]}

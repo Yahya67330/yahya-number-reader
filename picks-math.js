@@ -257,6 +257,71 @@
     };
   }
 
+  /* ===== Sports sans match nul (volley-ball, NBA, NHL, MLB, NFL) : Elo victoire/défaite =====
+     Réglages choisis sur 30-65 % de l'historique, vérifiés sur les 35 % suivants (jamais vus au réglage) :
+     volley 73,1 % de vainqueurs (93,7 % quand le modèle dépasse 85 %), NBA 66,2 %, NFL 63,5 %,
+     NHL 56,2 %, MLB 54,3 %. Les notes sont séparées par ligue : « Italie » femmes ≠ « Italie » hommes. */
+  const WL = {
+    volley: { k: 60, hfa: 25, mov: 1, reg: 0 },
+    nba: { k: 10, hfa: 25, mov: 1, reg: 0.5 },
+    nhl: { k: 10, hfa: 50, mov: 0, reg: 0.5 },
+    mlb: { k: 10, hfa: 25, mov: 0, reg: 0.5 },
+    nfl: { k: 20, hfa: 50, mov: 0.5, reg: 0.5 }
+  };
+  const WL_GROUP = { vbiw: "volley", vbim: "volley", vbw: "volley", vbm: "volley", nba: "nba", nhl: "nhl", mlb: "mlb", nfl: "nfl" };
+  const WL_BUCKETS = [0.85, 0.75, 0.65, 0.55, 0.5];
+  /* matches : [{date, lg, h, a, hs, as}] terminés ; seuls ceux d'avant `before` sont appris.
+     calib[groupe] : réussite mesurée par tranche de confiance sur le dernier tiers (prédictions faites avant chaque match). */
+  function winModel(matches, before) {
+    const rows = (matches || []).filter(m => m && WL_GROUP[m.lg] && m.date && (!before || m.date < before) &&
+      Number.isFinite(m.hs) && Number.isFinite(m.as) && m.hs !== m.as && m.h && m.a)
+      .sort((x, y) => x.date.localeCompare(y.date));
+    // « VakifBank SK (TUR) » : le code pays entre parenthèses ferait confondre le club avec l'équipe nationale (Türkiye)
+    const clean = n => String(n || "").replace(/\s*\([A-Z]{3}\)\s*$/, "");
+    const R = new Map(), G = new Map(), LAST = new Map(), key = (lg, n) => lg + ":" + teamTokens(clean(n)).join(" ");
+    const get = t => (R.has(t) ? R.get(t) : 1500);
+    const calib = {}, cut = rows.length ? rows[Math.floor(rows.length * 0.65)].date : "";
+    rows.forEach(m => {
+      const o = WL[WL_GROUP[m.lg]], h = key(m.lg, m.h), a = key(m.lg, m.a), t = Date.parse(m.date);
+      [h, a].forEach(x => { const l = LAST.get(x); if (o.reg && l && t - l > 90 * 864e5 && R.has(x)) R.set(x, 1500 + (R.get(x) - 1500) * (1 - o.reg)); });
+      const e = 1 / (1 + Math.pow(10, -(get(h) + o.hfa - get(a)) / 400)), w = m.hs > m.as ? 1 : 0;
+      if (m.date >= cut && (G.get(h) || 0) >= 5 && (G.get(a) || 0) >= 5) {
+        const g = WL_GROUP[m.lg], q = Math.max(e, 1 - e), b = WL_BUCKETS.find(x => q >= x);
+        const c = calib[g] || (calib[g] = { n: 0, hits: 0, buckets: {} }), cb = c.buckets[b] || (c.buckets[b] = { n: 0, hits: 0 });
+        const ok = (e > 0.5) === (w === 1);
+        c.n++; cb.n++; if (ok) { c.hits++; cb.hits++; }
+      }
+      const md = Math.abs(m.hs - m.as), mult = o.mov ? 1 + o.mov * (Math.log(1 + md) - Math.log(2)) : 1;
+      const d = o.k * mult * (w - e);
+      R.set(h, get(h) + d); R.set(a, get(a) - d);
+      G.set(h, (G.get(h) || 0) + 1); G.set(a, (G.get(a) || 0) + 1); LAST.set(h, t); LAST.set(a, t);
+    });
+    const names = [...R.keys()], cache = new Map();
+    const find = (lg, name) => {
+      const k = key(lg, name);
+      if (R.has(k)) return k;
+      if (cache.has(k)) return cache.get(k);
+      const hit = names.find(x => x.startsWith(lg + ":") && sameTeam(x.slice(lg.length + 1), clean(name))) || null;
+      cache.set(k, hit);
+      return hit;
+    };
+    return {
+      size: rows.length, calib,
+      /* p = probabilité que l'équipe à domicile gagne ; measured = réussite mesurée de cette tranche de confiance. */
+      predict(lg, home, away) {
+        const g = WL_GROUP[lg];
+        if (!g) return null;
+        const o = WL[g], h = find(lg, home), a = find(lg, away);
+        const rh = h ? R.get(h) : 1500, ra = a ? R.get(a) : 1500, gh = h ? G.get(h) : 0, ga = a ? G.get(a) : 0;
+        const p = 1 / (1 + Math.pow(10, -(rh + o.hfa - ra) / 400)), q = Math.max(p, 1 - p);
+        const c = calib[g], cb = c && c.buckets[WL_BUCKETS.find(x => q >= x)];
+        return { p, probs: [p, 0, 1 - p], group: g, ratings: [Math.round(rh), Math.round(ra)], games: [gh, ga], reliable: gh >= 5 && ga >= 5,
+          measured: cb && cb.n >= 30 ? { n: cb.n, rate: cb.hits / cb.n } : null,
+          sport: c && c.n >= 30 ? { n: c.n, rate: c.hits / c.n } : null };
+      }
+    };
+  }
+
   /* ===== Score le plus probable (loi de Poisson) =====
      Cherche les buts attendus (λ domicile, λ extérieur) qui reproduisent les probabilités domicile/extérieur
      prédites, avec un total proche de la moyenne de buts de la compétition. */
@@ -281,5 +346,5 @@
     return { lh: Math.round(best.lh * 100) / 100, la: Math.round(best.la * 100) / 100, top: grid.slice(0, 3) };
   }
 
-  return { GOALS, goalsProbs, devigPower, median, consensus, teamTokens, sameTeam, parseEvent, consensusFromRecords, resultIndex, brier, argmax, trackRecord, ELO, eloProbs, eloModel, scoreModel };
+  return { WL, WL_GROUP, winModel, GOALS, goalsProbs, devigPower, median, consensus, teamTokens, sameTeam, parseEvent, consensusFromRecords, resultIndex, brier, argmax, trackRecord, ELO, eloProbs, eloModel, scoreModel };
 });

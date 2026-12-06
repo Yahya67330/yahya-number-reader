@@ -6,7 +6,7 @@ const URL_VIS = "https://www.fivb.org/vis2009/XmlRequest.asmx";
 // 17 other senior international events (CEV/AVC cups, multi-sport games), 18 national leagues and cups.
 // 20 (small zonal events) is left out.
 const TYPES = new Set(["3", "10", "12", "14", "17", "18"]);
-const SKIP = /\bU-?\s?\d{2}\b|under\s?\d|junior|youth|\btest\b|beach|snow/i;
+const SKIP = /\bU-?\s?\d{2}\b|under\s?\d|junior|youth|\btest\b|beach|snow|\bnpva\b/i; // NPVA : petite ligue amateur du Pacifique
 
 const ent = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n))
   .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");

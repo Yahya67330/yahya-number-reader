@@ -1199,11 +1199,13 @@ async function loadLocalFixtureSources(){
 }
 async function loadSp(){
   const st=$("spst"),sp=SPORTS[+$("spsel").value][0],lgc=SPLG[sp],lgs=[].concat(lgc||[]);
+  const spb=document.getElementById("sppred");if(spb)spb.innerHTML="";
   if(!lgc){st.textContent="Automatic loading covers Basketball (NBA), Ice hockey (NHL), Baseball (MLB), American football (NFL) and Volleyball (FIVB, NCAA). For other sports, type the matches.";return}
   try{
     const j=await (await fetch("fixtures.json",{cache:"no-store"})).json(),d=keys().d,m=(j.matches||[]).filter(x=>lgs.includes(x.lg)&&x.date===d&&x.st!=="off");
     if(!m.length){st.textContent="No "+sp+" match on "+d+" in the file.";return}
     $("spin").value=m.map(x=>x.h+" v "+x.a).join("\n");st.textContent=m.length+" matches loaded (Paris time). Tap “Read matches”.";
+    if(window.NumberReaderBest&&window.NumberReaderBest.sportsPred)window.NumberReaderBest.sportsPred(m,d).catch(()=>{});
   }catch(e){st.textContent="Could not load fixtures.json. This works on your GitHub site."}
 }
 async function checkResults(){

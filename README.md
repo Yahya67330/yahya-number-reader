@@ -103,6 +103,18 @@ Chaque test prédit avec les seules données antérieures au match ou à la cour
 - **Numéros et paires** (`numberStats` dans `train-benter.mjs`, recalculés chaque jour) : effet de position réel par discipline (attelé : n° 1 ×0,71 ; plat : petits numéros ×1,1–1,26) mais presque entièrement intégré aux cotes ; les paires les plus fréquentes d’une période retombent de ×1,4–2,5 à ×1,15 (couplé) et ×1,06 (trio) sur la suivante : pas de paire fiable.
 - Dans la comparaison des signaux, le badge « ★ signaux prouvés alignés » ne compte que les signaux à effet mesuré (logique du marché/modèle et mises) ; la numérologie est marquée « effet non prouvé ».
 
+**Sports sans match nul** (modèle Elo victoire/défaite, `winModel` dans `picks-math.js`). Réglages choisis sur 30 à 65 % de l’historique, puis vérifiés sur les 35 % suivants, jamais vus pendant le réglage :
+
+| Sport | Matchs de vérification | Vainqueurs trouvés | Quand le modèle dépasse 85 % |
+|---|---|---|---|
+| Volley-ball (FIVB + NCAA) | 3 538 | 73,1 % | 93,7 % (631 matchs) |
+| NBA | 1 475 | 66,2 % | 87,9 % (91 matchs) |
+| NFL | 323 | 63,5 % | trop peu de matchs |
+| NHL | 1 605 | 56,2 % | jamais atteint |
+| MLB | 2 421 | 54,3 % | jamais atteint |
+
+Un pari $ n’est proposé dans ces sports que si les deux équipes ont au moins 5 matchs connus et si le modèle a eu raison au moins 70 % du temps à ce niveau de confiance. Le hockey et le baseball, trop proches du hasard, n’atteignent presque jamais ce seuil. Les clubs d’un championnat absent de la source (par exemple la Turquie) sont inconnus du modèle : pas de $ pour eux.
+
 ## Application installable
 
 - `manifest.webmanifest`, `sw.js` et `assets/icons/` rendent le site installable (Android, ordinateur, iPhone via « Sur l’écran d’accueil ») et consultable hors connexion. Le service worker passe par le réseau d’abord : les données restent toujours à jour en ligne.

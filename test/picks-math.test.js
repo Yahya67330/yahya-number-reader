@@ -121,3 +121,22 @@ test("score model reproduces the predicted outcome and ranks likely scores", () 
   assert.equal(even.top[0].h, even.top[0].a);
   assert.ok(even.top[0].p >= even.top[1].p && even.top[1].p >= even.top[2].p);
 });
+
+test("winModel: learns only from earlier matches, keeps leagues apart, ignores country codes", () => {
+  const ms = [];
+  for (let i = 0; i < 20; i++) {
+    const d = "2026-01-" + String(i + 1).padStart(2, "0");
+    ms.push({ date: d, lg: "vbiw", h: "Italy", a: "Kenya", hs: 3, as: 0 });
+    ms.push({ date: d, lg: "vbim", h: "Kenya", a: "Italy", hs: 3, as: 1 });
+  }
+  ms.push({ date: "2026-02-01", lg: "vbiw", h: "Kenya", a: "Italy", hs: 3, as: 0 });
+  const M = P.winModel(ms, "2026-02-01");
+  assert.equal(M.size, 40, "the match on the cut-off date is not learnt");
+  const w = M.predict("vbiw", "Italy", "Kenya"), m = M.predict("vbim", "Italy", "Kenya");
+  assert.ok(w.p > 0.8, "women: Italy strong");
+  assert.ok(m.p < 0.3, "men: Italy weak (separate ratings)");
+  assert.ok(w.reliable);
+  assert.equal(P.winModel([{ date: "2026-01-01", lg: "vbiw", h: "Club A (TUR)", a: "Türkiye", hs: 3, as: 0 }]).predict("vbiw", "Club B (TUR)", "X").ratings[0], 1500,
+    "a club is not matched to a national team through its (TUR) code");
+  assert.equal(M.predict("ligue1", "A", "B"), null, "football is not handled here");
+});

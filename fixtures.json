@@ -5632,19 +5632,6 @@
    "comp": "TAURON Liga 2026/2027"
   },
   {
-   "id": "fivb-29503",
-   "lg": "vbiw",
-   "date": "2026-12-06",
-   "t": "20:30",
-   "h": "Bamboo Shack LADY WARHAWKS",
-   "a": "Elite BALLERS",
-   "st": "post",
-   "hs": 1,
-   "as": 3,
-   "res": "A",
-   "comp": "NPVA Division #1 2026/27 League Series - Women"
-  },
-  {
    "id": "ligue1-401876383",
    "lg": "ligue1",
    "date": "2026-12-06",
@@ -5717,19 +5704,6 @@
    "res": "H"
   },
   {
-   "id": "fivb-29429",
-   "lg": "vbim",
-   "date": "2026-12-06",
-   "t": "22:00",
-   "h": "National Plumbing Technicians",
-   "a": "The AVENGERS",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Men"
-  },
-  {
    "id": "nfl-401873103",
    "lg": "nfl",
    "date": "2026-12-06",
@@ -5800,19 +5774,6 @@
    "hs": null,
    "as": null,
    "res": null
-  },
-  {
-   "id": "fivb-29502",
-   "lg": "vbiw",
-   "date": "2026-12-06",
-   "t": "23:30",
-   "h": "Central Gas",
-   "a": "VALKYRIE",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Women"
   },
   {
    "id": "nba-401937098",
@@ -6103,19 +6064,6 @@
    "hs": null,
    "as": null,
    "res": null
-  },
-  {
-   "id": "fivb-29430",
-   "lg": "vbim",
-   "date": "2026-12-08",
-   "t": "01:00",
-   "h": "TITANS",
-   "a": "TECHNICIANS B-TEAM",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Men"
   },
   {
    "id": "nba-401937104",
@@ -6847,19 +6795,6 @@
    "comp": "FIVB Volleyball Women's Club World Championship 2026"
   },
   {
-   "id": "fivb-29504",
-   "lg": "vbiw",
-   "date": "2026-12-10",
-   "t": "00:30",
-   "h": "Johnson HORNETS",
-   "a": "VALKYRIE",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Women"
-  },
-  {
    "id": "fivb-29138",
    "lg": "vbiw",
    "date": "2026-12-10",
@@ -6895,19 +6830,6 @@
    "hs": null,
    "as": null,
    "res": null
-  },
-  {
-   "id": "fivb-29431",
-   "lg": "vbim",
-   "date": "2026-12-10",
-   "t": "02:00",
-   "h": "WARHAWKS",
-   "a": "National Plumbing Technicians",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Men"
   },
   {
    "id": "nhl-401892893",
@@ -7011,32 +6933,6 @@
    "as": null,
    "res": null,
    "comp": "TAURON Liga Kobiet 2026/2027"
-  },
-  {
-   "id": "fivb-29505",
-   "lg": "vbiw",
-   "date": "2026-12-12",
-   "t": "00:30",
-   "h": "Central Gas",
-   "a": "Midnight ACES",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Women"
-  },
-  {
-   "id": "fivb-29432",
-   "lg": "vbim",
-   "date": "2026-12-12",
-   "t": "02:00",
-   "h": "TECHNICIANS B-TEAM",
-   "a": "Valor Shield Protectors (PRO)",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Men"
   },
   {
    "id": "fivb-29607",
@@ -7182,45 +7078,6 @@
    "comp": "TAURON Liga 2026/2027"
   },
   {
-   "id": "fivb-29506",
-   "lg": "vbiw",
-   "date": "2026-12-13",
-   "t": "21:30",
-   "h": "University of the Bahamas MINGOES",
-   "a": "Johnson HORNETS",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Women"
-  },
-  {
-   "id": "fivb-29507",
-   "lg": "vbiw",
-   "date": "2026-12-13",
-   "t": "23:00",
-   "h": "Bamboo Shack LADY WARHAWKS",
-   "a": "VALKYRIE",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Women"
-  },
-  {
-   "id": "fivb-29433",
-   "lg": "vbim",
-   "date": "2026-12-14",
-   "t": "02:00",
-   "h": "WARHAWKS",
-   "a": "National Fence INTRUDERS",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Men"
-  },
-  {
    "id": "fivb-29604",
    "lg": "vbiw",
    "date": "2026-12-14",
@@ -7312,19 +7169,6 @@
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
-   "id": "fivb-29434",
-   "lg": "vbim",
-   "date": "2026-12-16",
-   "t": "02:00",
-   "h": "The AVENGERS",
-   "a": "Valor Shield Protectors (PRO)",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Men"
-  },
-  {
    "id": "fivb-29197",
    "lg": "vbim",
    "date": "2026-12-16",
@@ -7375,19 +7219,6 @@
    "as": null,
    "res": null,
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
-  },
-  {
-   "id": "fivb-29508",
-   "lg": "vbiw",
-   "date": "2026-12-17",
-   "t": "00:30",
-   "h": "Elite BALLERS",
-   "a": "VALKYRIE",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Women"
   },
   {
    "id": "fivb-29827",
@@ -7468,19 +7299,6 @@
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
-   "id": "fivb-29435",
-   "lg": "vbim",
-   "date": "2026-12-18",
-   "t": "02:00",
-   "h": "National Plumbing Technicians",
-   "a": "TECHNICIANS B-TEAM",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Men"
-  },
-  {
    "id": "fivb-29834",
    "lg": "vbiw",
    "date": "2026-12-18",
@@ -7505,19 +7323,6 @@
    "as": null,
    "res": null,
    "comp": "Women's Japan League 2026/2027"
-  },
-  {
-   "id": "fivb-29509",
-   "lg": "vbiw",
-   "date": "2026-12-18",
-   "t": "14:00",
-   "h": "Elite BALLERS",
-   "a": "Midnight ACES",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Women"
   },
   {
    "id": "fivb-30498",
@@ -7988,19 +7793,6 @@
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
-   "id": "fivb-29510",
-   "lg": "vbiw",
-   "date": "2026-12-20",
-   "t": "20:00",
-   "h": "Midnight ACES",
-   "a": "VALKYRIE",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Women"
-  },
-  {
    "id": "fivb-29609",
    "lg": "vbiw",
    "date": "2026-12-20",
@@ -8012,45 +7804,6 @@
    "as": null,
    "res": null,
    "comp": "TAURON Liga Kobiet 2026/2027"
-  },
-  {
-   "id": "fivb-29436",
-   "lg": "vbim",
-   "date": "2026-12-20",
-   "t": "21:00",
-   "h": "The AVENGERS",
-   "a": "Valor Shield Protectors (PRO)",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Men"
-  },
-  {
-   "id": "fivb-29437",
-   "lg": "vbim",
-   "date": "2026-12-20",
-   "t": "23:00",
-   "h": "National Fence INTRUDERS",
-   "a": "TITANS",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Men"
-  },
-  {
-   "id": "fivb-29428",
-   "lg": "vbim",
-   "date": "2026-12-21",
-   "t": "02:00",
-   "h": "Valor Shield Protectors (PRO)",
-   "a": "National Fence INTRUDERS",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "NPVA Division #1 2026/27 League Series - Men"
   }
  ]
 }

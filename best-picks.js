@@ -156,6 +156,18 @@ try{if(A){const co=A.analyzeFootballMatch(m.h,m.a,[],m.date);lines.push(L("Match
 lines.push(NUM_NOTE());
 if(pr.score)lines.push(L("Most likely score ","Score le plus probable ")+pr.score.top[0].h+"–"+pr.score.top[0].a+L(", expected goals ",", buts attendus ")+num(pr.score.lh)+"–"+num(pr.score.la)+".");
 return lines}
+/* Seuil de réussite mesurée pour proposer un pari $ dans les sports sans nul (NHL et MLB l'atteignent rarement). */
+const MIN_RATE=0.70;
+const otherSport=lg=>({vbiw:L("Volleyball","Volley-ball"),vbim:L("Volleyball","Volley-ball"),vbw:L("Volleyball","Volley-ball"),vbm:L("Volleyball","Volley-ball"),nba:L("Basketball","Basket-ball"),nhl:L("Ice hockey","Hockey sur glace"),mlb:L("Baseball","Baseball"),nfl:L("American football","Football américain")})[lg]||lg;
+function otherWhy(x){
+const m=x.m,r=x.pr.win,team=x.i===0?m.h:m.a,lines=[];
+lines.push(L("Elo strength (from past results): "+m.h+" "+r.ratings[0]+" ("+r.games[0]+" matches) vs "+m.a+" "+r.ratings[1]+" ("+r.games[1]+" matches), home side favoured slightly.",
+"Force Elo (tirée des anciens résultats) : "+m.h+" "+r.ratings[0]+" ("+r.games[0]+" matchs) contre "+m.a+" "+r.ratings[1]+" ("+r.games[1]+" matchs), léger avantage à domicile."));
+lines.push(L("Measured: when this model was this confident in this sport, it was right "+pct(r.measured.rate)+" of the time ("+r.measured.n+" past matches, predicted before each match).",
+"Mesuré : quand ce modèle donnait ce niveau de confiance dans ce sport, il avait raison "+pct(r.measured.rate)+" du temps ("+r.measured.n+" matchs passés, prédits avant chaque match)."));
+if(r.sport)lines.push(L("All matches in this sport: "+pct(r.sport.rate)+" winners found.","Tous les matchs de ce sport : "+pct(r.sport.rate)+" de vainqueurs trouvés."));
+const g=gematria(team,m.date);if(g){lines.push(g);lines.push(NUM_NOTE())}
+return lines}
 async function sportsPicks(d,days){
 const out=[],end=addDays(d,(days||WINDOW_DAYS)-1);
 const NP=window.NumberReaderPredict;
@@ -167,6 +179,13 @@ ms.forEach(m=>{const pr=pred(m.h,m.a,m.date,m.lg);if(!pr)return;
 const i=P.argmax(pr.probs),p=pr.probs[i];
 const cur=best.get(m.lg);if(!cur||p>cur.p)best.set(m.lg,{sport:"Football",comp:lgName(m.lg),m,i,p,pr,res:NP.resultOf(m)})});
 best.forEach(x=>{x.why=footballWhy(x,D.finished);x.cmp=compareFootball(x.m,x.i,x.pr,d);out.push(x)})}
+// sports sans nul : modèle Elo victoire/défaite, gardé seulement là où il a fait ses preuves
+try{if(NP.winPredictor){const W=await NP.winPredictor(d),D=await NP.loadData(),bw=new Map();
+D.fx.filter(m=>m.date>=d&&m.date<=end&&m.st!=="off"&&m.h&&m.a&&P.WL_GROUP[m.lg]).forEach(m=>{
+const r=W.predict(m.lg,m.h,m.a);if(!r||!r.reliable||!r.measured||r.measured.rate<MIN_RATE)return;
+const i=r.p>=0.5?0:2,p=Math.max(r.p,1-r.p),k=m.lg+"|"+(m.comp||"");
+const cur=bw.get(k);if(!cur||p>cur.p)bw.set(k,{sport:otherSport(m.lg),comp:otherSport(m.lg)+" · "+(m.comp||lgName(m.lg)),m,i,p,pr:{probs:r.probs,source:"elo",win:r},res:NP.resultOf(m)})});
+bw.forEach(x=>{x.why=otherWhy(x);out.push(x)})}}catch(e){}
 // autres sports (CSV ou flux publiés) : consensus des cotes
 try{
 if(P&&typeof oddsRecords!=="undefined"){
@@ -271,7 +290,24 @@ pl.sort((a,b)=>b.lift-a.lift);
 if(pl.length)h+='<p class="why"><b>'+E(L("Number pairs most often in the first 2 ("+disc+"): ","Paires de numéros le plus souvent dans les 2 premiers ("+disc+") : "))+'</b>'+E(pl.slice(0,5).map(x=>x.p+" ×"+num(x.lift,2)+" ("+x.o+L(" times, "," fois, ")+num(x.e,1)+L(" expected)"," attendues)")).join(" · "))+'</p>';
 h+='<p class="why">'+E(L("“No. history” = wins of this number in "+disc+" / wins expected by chance (×1.00 = normal); it reflects the starting position and is already almost fully priced by the odds. Pairs: the most frequent pairs of one period do not repeat in the next (×1.4–2.5 then ×1.15), so they are chance. ","« Historique n° » = victoires de ce numéro en "+disc+" / victoires attendues au hasard (×1,00 = normal) ; cela reflète la position de départ et c’est déjà presque entièrement dans les cotes. Paires : les paires les plus fréquentes d’une période ne se répètent pas sur la suivante (×1,4 à 2,5 puis ×1,15) : c’est du hasard. ")+MEASURED.horseNum())+'</p></details>';
 return h}
-window.NumberReaderBest={equationMarkup,score19,npLine,nonRunners,compareMarkup,VALUE_EDGE,confClass,legend,explain,sportsPicks,sportItem,bestOf,bestHorse,horseLine,toModel,loadModel,racesFile,openRace,addDays,lgName};
+/* Onglet Sports : prédiction de chaque match chargé (sports sans nul), avec la réussite mesurée. */
+async function sportsPred(ms,d){
+let box=document.getElementById("sppred");
+if(!box){box=document.createElement("div");box.id="sppred";const st=document.getElementById("spst");if(!st)return;st.after(box)}
+box.innerHTML="";
+const NP=window.NumberReaderPredict;if(!NP||!NP.winPredictor||!P||!ms||!ms.length)return;
+const W=await NP.winPredictor(d);
+const rows=ms.map(m=>({m,r:W.predict(m.lg,m.h,m.a)})).filter(o=>o.r).sort((a,b)=>Math.max(b.r.p,1-b.r.p)-Math.max(a.r.p,1-a.r.p));
+if(!rows.length)return;
+const cls=r=>!r.reliable||!r.measured?"conf-lo":r.measured.rate>=0.8?"conf-hi":r.measured.rate>=MIN_RATE?"conf-mid":"conf-lo";
+const sp=rows[0].r.sport;
+box.innerHTML='<h3>'+E(L("Model prediction","Prédiction du modèle"))+'</h3><p class="why">'+E(L("Elo win/loss model learnt from past results. “Right X%” is how often it was right at that confidence level (measured on past matches, each predicted before it was played)."+(sp?" Whole sport: "+pct(sp.rate)+" winners found.":""),
+"Modèle Elo victoire/défaite appris sur les anciens résultats. « Réussi X % » indique combien de fois il avait raison à ce niveau de confiance (mesuré sur les matchs passés, chacun prédit avant d’être joué)."+(sp?" Sur tout ce sport : "+pct(sp.rate)+" de vainqueurs trouvés.":"")))+'</p><ul class="bp-list">'+
+rows.map(({m,r})=>{const fav=r.p>=0.5?m.h:m.a,p=Math.max(r.p,1-r.p),c=cls(r),best=c!=="conf-lo"&&r.measured.rate>=MIN_RATE;
+const res=NP.resultOf(m),ok=res<0?"":' · <span class="'+((res===0)===(r.p>=0.5)?"hit":"miss")+'">'+E(m.hs+"–"+m.as+((res===0)===(r.p>=0.5)?" ✓":" ✗"))+'</span>';
+return '<li class="'+c+'">'+(best?'<span class="bp-sign">$</span>':"")+'<b>'+E(m.h+" v "+m.a)+'</b>'+(m.comp?' <span class="pred-src">'+E(m.comp)+'</span>':"")+
+'<div class="call"><span class="'+c+'">'+E(L(fav+" to win",fav+" gagne")+" · "+pct(p))+'</span><span class="pred-src">'+E(r.reliable&&r.measured?L("right ","réussi ")+pct(r.measured.rate)+L(" of the time"," du temps"):L("few past matches: unreliable","peu de matchs connus : peu fiable"))+'</span>'+ok+'</div></li>'}).join("")+'</ul>'}
+window.NumberReaderBest={sportsPred,equationMarkup,score19,npLine,nonRunners,compareMarkup,VALUE_EDGE,confClass,legend,explain,sportsPicks,sportItem,bestOf,bestHorse,horseLine,toModel,loadModel,racesFile,openRace,addDays,lgName};
 
 /* ===== Rendu ===== */
 let RUN=0;
