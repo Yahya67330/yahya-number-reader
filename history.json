@@ -1,4 +1,4 @@
-{"updated":"2026-12-06T02:16:02.506Z","m":[
+{"updated":"2026-12-06T11:43:32.902Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -29652,5 +29652,14 @@
 ["2026-12-05","seriea","Napoli","Lecce",0,1],
 ["2026-12-05","superlig","Amed SFK","Alanyaspor",1,1],
 ["2026-12-05","superlig","Istanbul BB","Fenerbahce",2,2],
-["2026-12-05","superlig","Konyaspor","Gaziantep",2,0]
+["2026-12-05","superlig","Konyaspor","Gaziantep",2,0],
+["2026-12-06","nba","Pistons","Celtics",103,117],
+["2026-12-06","nba","Trail Blazers","Grizzlies",88,102],
+["2026-12-06","nhl","Canucks","Stars",2,5],
+["2026-12-06","nhl","Golden Knights","Jets",3,2],
+["2026-12-06","nhl","Hurricanes","Maple Leafs",4,3],
+["2026-12-06","nhl","Kings","Mammoth",4,1],
+["2026-12-06","nhl","Rangers","Avalanche",3,4],
+["2026-12-06","nhl","Senators","Lightning",4,0],
+["2026-12-06","nhl","Wild","Flyers",2,1]
 ]}

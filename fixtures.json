@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T02:16:02.467Z",
+ "updated": "2026-12-06T11:43:32.858Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -4257,10 +4257,10 @@
    "t": "01:00",
    "h": "Golden Knights",
    "a": "Jets",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "nhl-401892866",
@@ -4269,10 +4269,10 @@
    "t": "01:00",
    "h": "Hurricanes",
    "a": "Maple Leafs",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 3,
+   "res": "H"
   },
   {
    "id": "nhl-401892865",
@@ -4281,10 +4281,10 @@
    "t": "01:00",
    "h": "Rangers",
    "a": "Avalanche",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "nhl-401892864",
@@ -4293,10 +4293,10 @@
    "t": "01:00",
    "h": "Senators",
    "a": "Lightning",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "nba-401909452",
@@ -4305,10 +4305,10 @@
    "t": "01:30",
    "h": "Pistons",
    "a": "Celtics",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 103,
+   "as": 117,
+   "res": "A"
   },
   {
    "id": "nhl-401892868",
@@ -4317,10 +4317,10 @@
    "t": "02:00",
    "h": "Wild",
    "a": "Flyers",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "nba-401909453",
@@ -4329,10 +4329,10 @@
    "t": "04:00",
    "h": "Trail Blazers",
    "a": "Grizzlies",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 88,
+   "as": 102,
+   "res": "A"
   },
   {
    "id": "nhl-401892870",
@@ -4341,10 +4341,10 @@
    "t": "04:00",
    "h": "Canucks",
    "a": "Stars",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 5,
+   "res": "A"
   },
   {
    "id": "nhl-401892869",
@@ -4353,10 +4353,10 @@
    "t": "04:00",
    "h": "Kings",
    "a": "Mammoth",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "superlig-401888229",
@@ -4365,7 +4365,7 @@
    "t": "11:30",
    "h": "Erzurum",
    "a": "Kocaelispor",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4377,7 +4377,7 @@
    "t": "12:30",
    "h": "Genoa",
    "a": "Torino",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -5103,30 +5103,6 @@
    "res": null
   },
   {
-   "id": "nba-401937079",
-   "lg": "nba",
-   "date": "2026-12-08",
-   "t": "06:00",
-   "h": "TBD",
-   "a": "TBD",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
-  },
-  {
-   "id": "nba-401937080",
-   "lg": "nba",
-   "date": "2026-12-08",
-   "t": "06:00",
-   "h": "TBD",
-   "a": "Spurs",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
-  },
-  {
    "id": "ucl-401915290",
    "lg": "ucl",
    "date": "2026-12-08",
@@ -5331,6 +5307,18 @@
    "res": null
   },
   {
+   "id": "nba-401937079",
+   "lg": "nba",
+   "date": "2026-12-09",
+   "t": "01:00",
+   "h": "Hawks",
+   "a": "Celtics",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
    "id": "nhl-401892881",
    "lg": "nhl",
    "date": "2026-12-09",
@@ -5433,6 +5421,18 @@
    "t": "02:00",
    "h": "Wild",
    "a": "Oilers",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nba-401937080",
+   "lg": "nba",
+   "date": "2026-12-09",
+   "t": "03:30",
+   "h": "Grizzlies",
+   "a": "Spurs",
    "st": "pre",
    "hs": null,
    "as": null,
