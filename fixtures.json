@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T21:28:41.124Z",
+ "updated": "2026-12-06T02:16:02.467Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -4089,10 +4089,10 @@
    "t": "20:00",
    "h": "Predators",
    "a": "Blue Jackets",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "bundesliga2-401885036",
@@ -4113,10 +4113,10 @@
    "t": "20:45",
    "h": "Lens",
    "a": "Le Havre AC",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "ligue1-401876382",
@@ -4125,10 +4125,10 @@
    "t": "20:45",
    "h": "Monaco",
    "a": "Angers",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "ligue1-401876381",
@@ -4137,10 +4137,10 @@
    "t": "20:45",
    "h": "Paris FC",
    "a": "Le Mans",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "ligue1-401876379",
@@ -4149,10 +4149,10 @@
    "t": "20:45",
    "h": "Strasbourg",
    "a": "Lorient",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "ligue2-401876674",
@@ -4161,10 +4161,10 @@
    "t": "20:45",
    "h": "St. Étienne",
    "a": "Nancy",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "seriea-401874788",
@@ -4173,10 +4173,10 @@
    "t": "20:45",
    "h": "Napoli",
    "a": "Lecce",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "fa_cup-401933791",
@@ -4185,10 +4185,10 @@
    "t": "21:00",
    "h": "Barrow",
    "a": "Kid'minster",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 3,
+   "res": "D"
   },
   {
    "id": "laliga2-401883095",
@@ -4197,10 +4197,10 @@
    "t": "21:00",
    "h": "Tenerife",
    "a": "Eldense",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "laliga-401882783",
@@ -4209,10 +4209,10 @@
    "t": "21:00",
    "h": "Barcelona",
    "a": "Celta Vigo",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "nhl-401892862",
@@ -4221,10 +4221,10 @@
    "t": "21:00",
    "h": "Penguins",
    "a": "Devils",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 7,
+   "res": "A"
   },
   {
    "id": "pl-401879214",
@@ -4233,10 +4233,10 @@
    "t": "21:00",
    "h": "Brentford",
    "a": "Man City",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "nhl-401892863",
@@ -4245,10 +4245,10 @@
    "t": "21:30",
    "h": "Flames",
    "a": "Capitals",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 10,
+   "res": "A"
   },
   {
    "id": "nhl-401892867",
@@ -4257,7 +4257,7 @@
    "t": "01:00",
    "h": "Golden Knights",
    "a": "Jets",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4269,7 +4269,7 @@
    "t": "01:00",
    "h": "Hurricanes",
    "a": "Maple Leafs",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4281,7 +4281,7 @@
    "t": "01:00",
    "h": "Rangers",
    "a": "Avalanche",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4293,7 +4293,7 @@
    "t": "01:00",
    "h": "Senators",
    "a": "Lightning",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4305,7 +4305,7 @@
    "t": "01:30",
    "h": "Pistons",
    "a": "Celtics",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4317,7 +4317,7 @@
    "t": "02:00",
    "h": "Wild",
    "a": "Flyers",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -5120,7 +5120,7 @@
    "date": "2026-12-08",
    "t": "06:00",
    "h": "TBD",
-   "a": "TBD",
+   "a": "Spurs",
    "st": "pre",
    "hs": null,
    "as": null,
@@ -5445,6 +5445,246 @@
    "t": "04:00",
    "h": "Sharks",
    "a": "Kraken",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "ucl-401915283",
+   "lg": "ucl",
+   "date": "2026-12-09",
+   "t": "18:45",
+   "h": "Betis",
+   "a": "Como",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "ucl-401915282",
+   "lg": "ucl",
+   "date": "2026-12-09",
+   "t": "18:45",
+   "h": "S Bratislava",
+   "a": "Shakhtar",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "laliga-401882849",
+   "lg": "laliga",
+   "date": "2026-12-09",
+   "t": "20:00",
+   "h": "Rayo",
+   "a": "Athletic",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "championship-401880104",
+   "lg": "championship",
+   "date": "2026-12-09",
+   "t": "20:45",
+   "h": "Derby",
+   "a": "Bristol City",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "championship-401880103",
+   "lg": "championship",
+   "date": "2026-12-09",
+   "t": "20:45",
+   "h": "Lincoln City",
+   "a": "Stoke",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "championship-401880102",
+   "lg": "championship",
+   "date": "2026-12-09",
+   "t": "20:45",
+   "h": "Preston",
+   "a": "Portsmouth",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "championship-401880101",
+   "lg": "championship",
+   "date": "2026-12-09",
+   "t": "21:00",
+   "h": "Southampton",
+   "a": "Burnley",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "laliga2-401883120",
+   "lg": "laliga2",
+   "date": "2026-12-09",
+   "t": "21:00",
+   "h": "Castellón",
+   "a": "Eibar",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "laliga2-401883122",
+   "lg": "laliga2",
+   "date": "2026-12-09",
+   "t": "21:00",
+   "h": "FC Andorra",
+   "a": "Mallorca",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "laliga2-401883142",
+   "lg": "laliga2",
+   "date": "2026-12-09",
+   "t": "21:00",
+   "h": "Granada",
+   "a": "Tenerife",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "ucl-401915367",
+   "lg": "ucl",
+   "date": "2026-12-09",
+   "t": "21:00",
+   "h": "Arsenal",
+   "a": "Real Madrid",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "ucl-401915368",
+   "lg": "ucl",
+   "date": "2026-12-09",
+   "t": "21:00",
+   "h": "Dortmund",
+   "a": "Inter Milan",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "ucl-401915281",
+   "lg": "ucl",
+   "date": "2026-12-09",
+   "t": "21:00",
+   "h": "LASK Linz",
+   "a": "Fenerbahce",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "ucl-401915370",
+   "lg": "ucl",
+   "date": "2026-12-09",
+   "t": "21:00",
+   "h": "Lens",
+   "a": "Bodo/Glimt",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "ucl-401915369",
+   "lg": "ucl",
+   "date": "2026-12-09",
+   "t": "21:00",
+   "h": "Liverpool",
+   "a": "FC Porto",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "ucl-401915366",
+   "lg": "ucl",
+   "date": "2026-12-09",
+   "t": "21:00",
+   "h": "PSV",
+   "a": "Atlético",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "ucl-401915365",
+   "lg": "ucl",
+   "date": "2026-12-09",
+   "t": "21:00",
+   "h": "Stuttgart",
+   "a": "Lille",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892891",
+   "lg": "nhl",
+   "date": "2026-12-10",
+   "t": "01:00",
+   "h": "Devils",
+   "a": "Red Wings",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892892",
+   "lg": "nhl",
+   "date": "2026-12-10",
+   "t": "01:30",
+   "h": "Stars",
+   "a": "Maple Leafs",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892893",
+   "lg": "nhl",
+   "date": "2026-12-10",
+   "t": "03:30",
+   "h": "Kings",
+   "a": "Sharks",
    "st": "pre",
    "hs": null,
    "as": null,
