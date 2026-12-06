@@ -48,6 +48,13 @@ https://yahya67330.github.io/yahya-number-reader/
 - **Précision mesurée** (5 504 courses, juillet → décembre 2026; test sur 881 courses jamais vues) : gagnant trouvé 28,7 % contre 28,1 % pour le favori et 9,1 % au hasard; pseudo-R² 0,157 contre 0,153 pour les cotes seules (le critère de Benter est rempli); simulation Kelly 25 % : 63 paris, rendement −0,3 %. Le prélèvement PMU (15 à 25 %) rend un rendement positif durable rare.
 - Les tickets Benter s’enregistrent dans le Journal avec leur course; « Vérifier les résultats automatiquement » remplit l’arrivée depuis l’archive. Le Journal compte les tickets Benter séparément.
 
+## Meilleurs paris ($)
+
+- Onglet « $ Meilleurs paris » (`best-picks.js`) : pour chaque compétition, tous sports confondus, le match dont l’issue la plus probable a la plus forte probabilité sur trois jours à partir de la date choisie (consensus des bookmakers quand il existe, sinon modèle Elo; autres sports : consensus des cotes chargées).
+- Pour chaque course hippique de la date, le premier de l’ordre Benter est marqué **$**; **\*** signale en plus une valeur positive (probabilité Benter × cote > 1,05). Le bouton « Ouvrir » affiche la course dans l’onglet Courses.
+- Le même **$** apparaît sur le meilleur match de chaque compétition dans Analyse / Numérologie et sur le premier cheval du tableau Benter.
+- Ce sont les issues les plus probables selon les modèles mesurés, pas des certitudes ni des conseils de paris.
+
 ## Application installable
 
 - `manifest.webmanifest`, `sw.js` et `assets/icons/` rendent le site installable (Android, ordinateur, iPhone via « Sur l’écran d’accueil ») et consultable hors connexion. Le service worker passe par le réseau d’abord : les données restent toujours à jour en ligne.

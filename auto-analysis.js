@@ -113,14 +113,15 @@ leagues.map(l=>'<option value="'+E(l)+'"'+(l===sel?" selected":"")+'>'+E(lgName(
 h+='<p class="note">'+E(list.length+L(" matches on "," matchs le ")+date+L(", sorted by confidence.",", triés par confiance."))+
 (bt&&bt.n?" "+E(L("Elo model measured on "+bt.n.toLocaleString("en")+" past matches: "+pct(bt.hitRate)+" winners found (always picking the home side: about 44%; random: 33%).","Modèle Elo mesuré sur "+bt.n.toLocaleString("fr")+" matchs passés : "+pct(bt.hitRate)+" de vainqueurs trouvés (toujours domicile : environ 44 % ; hasard : 33 %).")):"")+
 (done.length?" "+E(L("Finished today: "+ok+"/"+done.length+" predictions correct.","Terminés aujourd’hui : "+ok+"/"+done.length+" prédictions justes.")):"")+'</p>';
-h+=list.slice(0,SHOW).map(x=>{const m=x.m,co=x.co;
+const bestLg=new Map();list.forEach(x=>{if(x.pr&&(!bestLg.has(x.m.lg)||x.conf>bestLg.get(x.m.lg).conf))bestLg.set(x.m.lg,x)});
+h+=list.slice(0,SHOW).map(x=>{const m=x.m,co=x.co,best=bestLg.get(m.lg)===x;
 const res=x.res>=0?'<span class="'+(x.pr&&P.argmax(x.pr.probs)===x.res?"hit":"miss")+'">'+E(L("Final ","Final ")+m.hs+"–"+m.as)+(x.pr?(P.argmax(x.pr.probs)===x.res?" ✓":" ✗"):"")+'</span>':"";
 let coTxt="";
 if(co){const lbl=co.details.slice(0,3).map(d=>d.label).join(" · ");
 coTxt='<div class="why"><b>'+E(L("Numerology: ","Numérologie : "))+'</b>'+E(co.teamScore+L(" team coincidence"+(co.teamScore===1?"":"s")," coïncidence"+(co.teamScore===1?"":"s")+" d’équipe"))+(lbl?" ("+E(lbl)+")":"")+'</div>';
 const pl=co.players.filter(p=>p.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
 if(pl.length)coTxt+='<div class="why"><b>'+E(L("Players: ","Joueurs : "))+'</b>'+pl.map(p=>E(p.name+(p.jersey?" (n° "+p.jersey.digits+")":"")+" "+p.score+" pt"+(p.score>1?"s":""))).join(" · ")+'</div>'}
-return '<div class="card'+(x.conf>=0.6?" top":"")+'"><div class="row"><span class="teams">'+E(m.h+" v "+m.a)+'</span><span class="vals">'+E(lgName(m.lg)+(m.t?" · "+m.t:""))+'</span></div>'+
+return '<div class="card'+(x.conf>=0.6?" top":"")+'"><div class="row"><span class="teams">'+(best?'<span class="bp-sign" title="'+E(L("Best bet of the competition","Meilleur pari de la compétition"))+'">$</span>':"")+E(m.h+" v "+m.a)+'</span><span class="vals">'+E(lgName(m.lg)+(m.t?" · "+m.t:""))+'</span></div>'+
 predMarkup(x.pr,m)+(res?'<div class="why">'+res+'</div>':"")+coTxt+'</div>'}).join("");
 if(list.length>SHOW)h+='<button class="ghost" id="fa-auto-more" type="button">'+E(L("Show more","Afficher plus"))+" ("+(list.length-SHOW)+')</button>';
 h+='<button class="ghost" id="fa-auto-save" type="button">'+E(L("Save these predictions to the log","Enregistrer ces prédictions dans le journal"))+'</button>';
