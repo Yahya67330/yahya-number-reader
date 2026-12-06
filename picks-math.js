@@ -176,6 +176,19 @@
      Paramètres calibrés sur history.json (prédire puis mettre à jour, 8 296 matchs de test) :
      49,8 % de vainqueurs trouvés contre 43,6 % pour « toujours domicile », score de Brier 0,607 contre 0,667 au hasard. */
   const ELO = { k: 15, hfa: 40, d0: 0.25, s: 400, base: 1500 };
+  /* Modèle de buts mélangé à l'Elo (attaque/défense de chaque équipe, lissage exponentiel, loi de Poisson).
+     Mesuré sur 7 523 matchs de test (football, hors NBA/NHL/MLB) : 50,2 % → 50,8 % de vainqueurs trouvés,
+     log-loss 1,013 → 1,010 ; le gain se confirme sur une moitié de validation non utilisée pour le réglage.
+     Réglages essayés sans gain : K, avantage du terrain, paramètres du nul, retour à la moyenne entre saisons,
+     note de départ par ligue, numérologie (−5 à +20 Elo par clé : aucun gain, voir README). */
+  const GOALS = { alpha: 0.05, w: 0.4, home: 1.5, away: 1.2 };
+  function goalsProbs(lh, la) {
+    const a = poissonRow(Math.min(5, lh), 10), b = poissonRow(Math.min(5, la), 10);
+    let H = 0, D = 0, A = 0;
+    for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++) { const p = a[i] * b[j]; if (i > j) H += p; else if (i === j) D += p; else A += p; }
+    const t = H + D + A;
+    return [H / t, D / t, A / t];
+  }
 
   function eloProbs(dr) {
     const e = 1 / (1 + Math.pow(10, -dr / 400));
@@ -192,18 +205,32 @@
       .sort((x, y) => x.date.localeCompare(y.date));
     const R = new Map(), G = new Map(), key = n => teamTokens(n).join(" ");
     const get = t => (R.has(t) ? R.get(t) : ELO.base);
+    const AT = new Map(), DF = new Map(), LG = new Map(), ALL = { hg: GOALS.home, ag: GOALS.away };
+    const at = t => AT.get(t) || 1, df = t => DF.get(t) || 1, lgAvg = lg => LG.get(lg) || ALL;
+    const blend = (pe, h, a, lg, neutral) => {
+      const L = lgAvg(lg), hg = neutral ? (L.hg + L.ag) / 2 : L.hg, ag = neutral ? (L.hg + L.ag) / 2 : L.ag;
+      const pg = goalsProbs(hg * at(h) * df(a), ag * at(a) * df(h));
+      return pe.map((x, j) => (1 - GOALS.w) * x + GOALS.w * pg[j]);
+    };
     let n = 0, hits = 0, br = 0;
     const start = Math.floor(rows.length * 0.4);
     rows.forEach((m, i) => {
       const h = key(m.h), a = key(m.a);
       if (!h || !a) return;
-      const p = eloProbs(get(h) + ELO.hfa - get(a)), w = m.hs > m.as ? 0 : m.hs === m.as ? 1 : 2;
+      const p = blend(eloProbs(get(h) + ELO.hfa - get(a)), h, a, m.lg), w = m.hs > m.as ? 0 : m.hs === m.as ? 1 : 2;
       if (i >= start && (G.get(h) || 0) >= 5 && (G.get(a) || 0) >= 5) { n++; br += brier(p, w); if (argmax(p) === w) hits++; }
       const e = 1 / (1 + Math.pow(10, -(get(h) + ELO.hfa - get(a)) / 400));
       const gd = Math.abs(m.hs - m.as), mult = gd <= 1 ? 1 : gd === 2 ? 1.5 : (11 + gd) / 8;
       const d = ELO.k * mult * ((w === 0 ? 1 : w === 1 ? 0.5 : 0) - e);
       R.set(h, get(h) + d); R.set(a, get(a) - d);
       G.set(h, (G.get(h) || 0) + 1); G.set(a, (G.get(a) || 0) + 1);
+      const L = lgAvg(m.lg), al = GOALS.alpha, ah = at(h), aa = at(a), dh = df(h), da = df(a);
+      AT.set(h, (1 - al) * ah + al * Math.min(4, m.hs / Math.max(0.2, L.hg * da)));
+      AT.set(a, (1 - al) * aa + al * Math.min(4, m.as / Math.max(0.2, L.ag * dh)));
+      DF.set(a, (1 - al) * da + al * Math.min(4, m.hs / Math.max(0.2, L.hg * ah)));
+      DF.set(h, (1 - al) * dh + al * Math.min(4, m.as / Math.max(0.2, L.ag * aa)));
+      if (m.lg) LG.set(m.lg, { hg: 0.99 * L.hg + 0.01 * m.hs, ag: 0.99 * L.ag + 0.01 * m.as });
+      ALL.hg = 0.999 * ALL.hg + 0.001 * m.hs; ALL.ag = 0.999 * ALL.ag + 0.001 * m.as;
     });
     const names = [...R.keys()], cache = new Map();
     const find = name => {
@@ -217,11 +244,15 @@
     return {
       size: rows.length,
       backtest: { n, hits, hitRate: n ? hits / n : NaN, brier: n ? br / n : NaN },
-      predict(home, away, neutral) {
+      /* lg : compétition (moyenne de buts) ; probs = Elo 60 % + modèle de buts 40 %. */
+      predict(home, away, neutral, lg) {
         const h = find(home), a = find(away);
         const rh = h ? R.get(h) : ELO.base, ra = a ? R.get(a) : ELO.base;
         const gh = h ? G.get(h) : 0, ga = a ? G.get(a) : 0;
-        return { probs: eloProbs(rh + (neutral ? 0 : ELO.hfa) - ra), ratings: [Math.round(rh), Math.round(ra)], games: [gh, ga], reliable: gh >= 5 && ga >= 5 };
+        const pe = eloProbs(rh + (neutral ? 0 : ELO.hfa) - ra);
+        return { probs: blend(pe, h, a, lg, neutral), eloProbs: pe, ratings: [Math.round(rh), Math.round(ra)],
+          attack: [at(h), at(a)].map(x => Math.round(x * 100) / 100), defence: [df(h), df(a)].map(x => Math.round(x * 100) / 100),
+          games: [gh, ga], reliable: gh >= 5 && ga >= 5 };
       }
     };
   }
@@ -250,5 +281,5 @@
     return { lh: Math.round(best.lh * 100) / 100, la: Math.round(best.la * 100) / 100, top: grid.slice(0, 3) };
   }
 
-  return { devigPower, median, consensus, teamTokens, sameTeam, parseEvent, consensusFromRecords, resultIndex, brier, argmax, trackRecord, ELO, eloProbs, eloModel, scoreModel };
+  return { GOALS, goalsProbs, devigPower, median, consensus, teamTokens, sameTeam, parseEvent, consensusFromRecords, resultIndex, brier, argmax, trackRecord, ELO, eloProbs, eloModel, scoreModel };
 });

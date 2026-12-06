@@ -65,6 +65,39 @@ https://yahya67330.github.io/yahya-number-reader/
 - **Pourquoi ce pari ?** : forces Elo, forme sur 5 matchs, écart avec l’issue suivante, score probable ; pour les chevaux, points forts Benter, musique, cote contre cote juste, mouvement de cote, plus forte baisse de la course ; gématrie sur les six systèmes et numéro comparés aux clés du jour (à titre indicatif, sans effet sur le choix).
 - Français et anglais restent disponibles partout.
 
+## Précision mesurée (tests sur l’historique, 6 décembre 2026)
+
+Chaque test prédit avec les seules données antérieures au match ou à la course.
+
+**Football** (7 523 matchs de test, NBA/NHL/MLB exclus) :
+
+| Modèle | Vainqueurs trouvés | Log-loss | Brier |
+|---|---|---|---|
+| Elo seul (ancien) | 50,2 % | 1,013 | 0,606 |
+| **Elo 60 % + modèle de buts 40 % (actuel)** | **50,7 %** | **1,010** | **0,604** |
+| Toujours domicile | 44,3 % | — | — |
+| Numérologie seule (équipe avec le plus de clés) | 35,1 % | — | — |
+
+- Le modèle de buts (attaque/défense par équipe, lissage exponentiel α = 0,05, loi de Poisson) améliore aussi la moitié de validation non utilisée pour le réglage (50,7 → 51,2 %).
+- Sans gain mesurable : K, avantage du terrain, paramètres du nul, retour à la moyenne entre saisons, note de départ par ligue, correction Dixon-Coles.
+- Numérologie / gématrie ajoutée au modèle (−20 à +20 Elo par clé) : aucun gain ; le modèle a raison 50,6 % du temps quand elle est d’accord, 49,9 % sinon. Elle reste affichée à titre indicatif.
+- Variation des cotes : seulement 13 matchs terminés avec historique de cotes à ce jour, trop peu pour conclure.
+
+**Courses** (5 226 courses archivées ; Benter sur ses 900 courses de test) :
+
+| Signal | Gagnant |
+|---|---|
+| Hasard | 10,5 % |
+| Favori (cote du matin) | 28,3 % |
+| Benter (premier de l’ordre) | 28,7 % |
+| **Favori qui a aussi la plus forte baisse de cote** | **41,1 %** (440 courses) |
+| Favori sans la plus forte baisse | 27,1 % |
+| Favori au meilleur score numérologique | 26,9 % (contre 28,5 % sinon : aucun effet) |
+| Benter $ + plus forte baisse (test) | 40,0 % (89 courses) contre 27,5 % |
+
+- La baisse est mesurée entre la cote de référence du matin et la cote finale ; sur le site, la dernière cote PMU disponible s’en approche au fil de la journée.
+- Dans la comparaison des signaux, le badge « ★ signaux prouvés alignés » ne compte que les signaux à effet mesuré (logique du marché/modèle et mises) ; la numérologie est marquée « effet non prouvé ».
+
 ## Application installable
 
 - `manifest.webmanifest`, `sw.js` et `assets/icons/` rendent le site installable (Android, ordinateur, iPhone via « Sur l’écran d’accueil ») et consultable hors connexion. Le service worker passe par le réseau d’abord : les données restent toujours à jour en ligne.

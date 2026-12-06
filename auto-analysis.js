@@ -59,7 +59,7 @@ if(!scores.has(k))scores.set(k,P.scoreModel(pr.probs,D.avg[lg]));pr.score=scores
 const fn=(home,away,d,lg)=>{
 if(US.includes(lg))return null;
 const m=findMarket(home,away,d||date);
-const elo=model.predict(home,away);
+const elo=model.predict(home,away,false,lg);
 if(m)return withScore({probs:m.probs,source:"market",books:m.books,elo},lg);
 return withScore({probs:elo.probs,source:"elo",reliable:elo.reliable,elo},lg)};
 fn.backtest=model.backtest;

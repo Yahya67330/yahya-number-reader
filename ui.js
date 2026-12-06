@@ -45,7 +45,7 @@ gnav.innerHTML=GROUPS.map(g=>'<button type="button" data-g="'+g.id+'" aria-press
 gnav.querySelectorAll("button").forEach(b=>b.onclick=()=>{
 const g=GROUPS.find(x=>x.id===b.dataset.g);
 const w=LAST[g.id]&&$("t-"+LAST[g.id])?LAST[g.id]:g.tabs.find(t=>$("t-"+t));
-if(w){window.tab(w);window.scrollTo({top:0,behavior:"smooth"})}})}
+if(w){$("t-"+w).click();window.scrollTo({top:0,behavior:"smooth"})}})}
 function sync(){
 const g=groupOf(CUR);
 nav.querySelectorAll('[role="tab"]').forEach(b=>{const w=b.id.replace(/^t-/,"");b.classList.toggle("hide",!g.tabs.includes(w))});

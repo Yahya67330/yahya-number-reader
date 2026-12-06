@@ -41,7 +41,13 @@ if(total==null||!total)return;const r=redN(total),hit=k.set.has(r);if(hit)hits++
 parts.push(L(en,fr)+" "+total+"→"+r+(hit?" ✓":""))});
 if(!parts.length)return "";
 return L("Gematria of ","Gématrie de ")+name+" : "+parts.join(" · ")+" — "+hits+"/"+parts.length+L(" on a date key ("," sur une clé du jour (")+[...k.set].sort((a,b)=>a-b).join(", ")+")."}
-const NUM_NOTE=()=>L("Numerology and gematria are shown for information: they do not change the pick.","Numérologie et gématrie données à titre indicatif : elles ne changent pas le choix.");
+const NUM_NOTE=()=>L("Numerology and gematria are shown for information: measured on the history, they do not improve the picks, so they do not change them.","Numérologie et gématrie données à titre indicatif : mesurées sur l’historique, elles n’améliorent pas les choix, elles ne les changent donc pas.");
+/* Mesures sur l'historique (voir README, « Précision mesurée »). */
+const MEASURED={
+horseMoney:()=>L("Measured on 5,226 races: when the favourite also has the biggest odds drop, it wins 41% of the time (440 races), against 27% otherwise.","Mesuré sur 5 226 courses : quand le favori a aussi la plus forte baisse de cote, il gagne 41 % du temps (440 courses), contre 27 % sinon."),
+horseNum:()=>L("Numerology measured on 5,226 races: the favourite with the best key score wins 26.9%, against 28.5% otherwise, so no effect.","Numérologie mesurée sur 5 226 courses : le favori au meilleur score de clés gagne 26,9 %, contre 28,5 % sinon : aucun effet."),
+footMoney:()=>L("Odds movement: only 13 finished matches with an odds history so far, too few to measure; it fills in every day.","Variation des cotes : seulement 13 matchs terminés avec historique de cotes pour l’instant, trop peu pour mesurer ; cela se remplit chaque jour."),
+footNum:()=>L("Numerology measured on 7,523 matches: no gain (the model is right 50.6% of the time when numerology agrees, 49.9% when it does not).","Numérologie mesurée sur 7 523 matchs : aucun gain (le modèle a raison 50,6 % du temps quand elle est d’accord, 49,9 % sinon).")};
 /* ===== Variations de cotes (où vont les mises) ===== */
 let TRENDS=null,TRENDS_N=-1;
 function trends(){
@@ -74,27 +80,31 @@ return out}
 /* Un signal : {sig, pick (ce qu'il désigne), agree : true / false / null (neutre)} */
 function compareFootball(m,i,pr,d){
 const lab=[m.h,L("Draw","Nul"),m.a],rows=[];
-rows.push({sig:pr.source==="market"?L("Market logic (bookmakers)","Logique du marché (bookmakers)"):L("Model logic (Elo)","Logique du modèle (Elo)"),pick:lab[i]+" "+pct(pr.probs[i]),agree:true});
+rows.push({sig:pr.source==="market"?L("Market logic (bookmakers)","Logique du marché (bookmakers)"):L("Model logic (Elo)","Logique du modèle (Elo)"),pick:lab[i]+" "+pct(pr.probs[i]),agree:true,proven:true});
 const mv=footballMoves(m);
 if(mv.some(x=>x!=null)){let j=-1;mv.forEach((x,k)=>{if(x!=null&&x<-1&&(j<0||x<mv[j]))j=k});
-rows.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:j<0?L("no clear move","pas de mouvement net"):lab[j]+" "+mv[j].toFixed(0)+" %",agree:j<0?null:j===i})}
-else rows.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:L("no odds history","pas d’historique de cotes"),agree:null});
+rows.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:j<0?L("no clear move","pas de mouvement net"):lab[j]+" "+mv[j].toFixed(0)+" %",agree:j<0?null:j===i,note:MEASURED.footMoney})}
+else rows.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:L("no odds history","pas d’historique de cotes"),agree:null,note:MEASURED.footMoney});
 const hh=numHits(m.h,m.date),ha=numHits(m.a,m.date),nj=hh>ha?0:ha>hh?2:1;
-rows.push({sig:L("Numerology / gematria","Numérologie / gématrie"),pick:(nj===1?L("Draw (equal)","Nul (égalité)"):lab[nj])+" · "+hh+"–"+ha+L(" key hits"," clés"),agree:nj===i});
+rows.push({sig:L("Numerology / gematria","Numérologie / gématrie"),pick:(nj===1?L("Draw (equal)","Nul (égalité)"):lab[nj])+" · "+hh+"–"+ha+L(" key hits"," clés"),agree:nj===i,note:MEASURED.footNum});
 return rows}
 function compareHorse(rs,rows,top,d){
-const out=[{sig:L("Model + market logic (Benter)","Logique modèle + marché (Benter)"),pick:"n° "+top.n+" "+pct(top.p),agree:true}];
+const out=[{sig:L("Model + market logic (Benter)","Logique modèle + marché (Benter)"),pick:"n° "+top.n+" "+pct(top.p),agree:true,proven:true}];
 const mv=rs.filter(r=>r.ref>1&&r.o>1).map(r=>({n:r.n,mv:(r.o/r.ref-1)*100})).sort((a,b)=>a.mv-b.mv);
-if(mv.length&&mv[0].mv<-1)out.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:"n° "+mv[0].n+" "+mv[0].mv.toFixed(0)+" %",agree:mv[0].n===top.n});
-else out.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:mv.length?L("no clear move","pas de mouvement net"):rs.some(r=>r.ref>1)?L("morning odds only so far","seulement la cote du matin pour l’instant"):L("no odds yet","pas encore de cotes"),agree:null});
+if(mv.length&&mv[0].mv<-1)out.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:"n° "+mv[0].n+" "+mv[0].mv.toFixed(0)+" %",agree:mv[0].n===top.n,proven:true,note:MEASURED.horseMoney});
+else out.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:mv.length?L("no clear move","pas de mouvement net"):rs.some(r=>r.ref>1)?L("morning odds only so far","seulement la cote du matin pour l’instant"):L("no odds yet","pas encore de cotes"),agree:null,proven:true,note:MEASURED.horseMoney});
 if(d){const sc=rs.map(r=>({n:r.n,h:numHits(r.name,d,r.n)})),mx=Math.max(...sc.map(x=>x.h)),best=sc.filter(x=>x.h===mx).map(x=>x.n);
-out.push({sig:L("Numerology / gematria","Numérologie / gématrie"),pick:"n° "+best.slice(0,4).join(", ")+(best.length>4?"…":"")+" · "+mx+L(" key hits"," clés"),agree:mx>0&&best.includes(top.n)})}
+out.push({sig:L("Numerology / gematria","Numérologie / gématrie"),pick:"n° "+best.slice(0,4).join(", ")+(best.length>4?"…":"")+" · "+mx+L(" key hits"," clés"),agree:mx>0&&best.includes(top.n),note:MEASURED.horseNum})}
 return out}
 function compareMarkup(rows){
-const yes=rows.filter(r=>r.agree===true).length,tot=rows.length;
-const cls=yes===tot?"conf-hi":yes>=2?"conf-mid":"conf-lo";
-return '<div class="bp-cmp"><div class="bp-cmp-head">'+E(L("Signal comparison","Comparaison des signaux"))+' <span class="bp-agree '+cls+'">'+yes+"/"+tot+" "+E(L(yes===tot?"aligned":"agree",yes===tot?"alignés":"d’accord"))+'</span></div><table><tbody>'+
-rows.map(r=>'<tr><td>'+E(r.sig)+'</td><td>'+E(r.pick)+'</td><td class="'+(r.agree===true?"hit":r.agree===false?"miss":"")+'">'+(r.agree===true?"✓":r.agree===false?"✗":"–")+'</td></tr>').join("")+'</tbody></table></div>'}
+const all=rows.filter(r=>r.agree===true).length,pr=rows.filter(r=>r.proven),yes=pr.filter(r=>r.agree===true).length;
+const strong=pr.length>=2&&yes===pr.length;
+const cls=strong?"conf-hi":all>=2?"conf-mid":"conf-lo";
+const badge=strong?L("proven signals aligned","signaux prouvés alignés"):all+"/"+rows.length+" "+L("agree","d’accord");
+const notes=[...new Set(rows.filter(r=>r.note).map(r=>r.note()))];
+return '<div class="bp-cmp"><div class="bp-cmp-head">'+E(L("Signal comparison","Comparaison des signaux"))+' <span class="bp-agree '+cls+'">'+(strong?"★ ":"")+E(badge)+'</span></div><table><tbody>'+
+rows.map(r=>'<tr><td>'+E(r.sig)+(r.proven?"":' <small>'+E(L("(no proven effect)","(effet non prouvé)"))+'</small>')+'</td><td>'+E(r.pick)+'</td><td class="'+(r.agree===true?"hit":r.agree===false?"miss":"")+'">'+(r.agree===true?"✓":r.agree===false?"✗":"–")+'</td></tr>').join("")+'</tbody></table>'+
+(notes.length?'<div class="why">'+notes.map(E).join("<br>")+'</div>':"")+'</div>'}
 const explain=lines=>lines.length?'<details class="bp-why"><summary>'+E(L("Why this bet?","Pourquoi ce pari ?"))+'</summary><ul>'+lines.map(l=>'<li>'+E(l)+'</li>').join("")+'</ul></details>':"";
 
 /* ===== Onglet ===== */
@@ -129,6 +139,8 @@ if(pr.source==="market")lines.push(L(pr.books+" bookmakers give "+lab[i]+" "+pct
 pr.books+" bookmakers donnent "+pct(pr.probs[i])+" à "+lab[i]+", marge retirée (cote juste "+num(1/pr.probs[i],2)+")."));
 if(pr.elo&&pr.elo.ratings)lines.push(L("Elo strength (from past results): "+m.h+" "+pr.elo.ratings[0]+" vs "+m.a+" "+pr.elo.ratings[1]+", plus 40 points for playing at home"+(pr.elo.reliable?".":" (few past matches: less reliable)."),
 "Force Elo (tirée des anciens résultats) : "+m.h+" "+pr.elo.ratings[0]+" contre "+m.a+" "+pr.elo.ratings[1]+", plus 40 points pour l’équipe à domicile"+(pr.elo.reliable?".":" (peu de matchs connus : moins fiable).")));
+if(pr.elo&&pr.elo.attack)lines.push(L("Goals model (40% of the Elo prediction): attack "+m.h+" "+num(pr.elo.attack[0],2)+", "+m.a+" "+num(pr.elo.attack[1],2)+" · defence (goals conceded, lower is better) "+m.h+" "+num(pr.elo.defence[0],2)+", "+m.a+" "+num(pr.elo.defence[1],2)+"; 1 = league average.",
+"Modèle de buts (40 % de la prédiction Elo) : attaque "+m.h+" "+num(pr.elo.attack[0],2)+", "+m.a+" "+num(pr.elo.attack[1],2)+" · défense (buts encaissés, plus bas = mieux) "+m.h+" "+num(pr.elo.defence[0],2)+", "+m.a+" "+num(pr.elo.defence[1],2)+" ; 1 = moyenne de la ligue."));
 const fh=form(m.h,m.date,finished),fa=form(m.a,m.date,finished);
 if(fh||fa)lines.push(L("Last 5 results (most recent first): ","5 derniers résultats (le plus récent d’abord) : ")+m.h+" "+(fh||"—")+" · "+m.a+" "+(fa||"—"));
 const sorted=pr.probs.slice().sort((a,b)=>b-a);
