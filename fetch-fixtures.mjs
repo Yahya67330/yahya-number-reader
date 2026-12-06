@@ -1,10 +1,12 @@
-// Fetches match schedules and final scores from ESPN's public scoreboard feed.
+// Fetches match schedules and final scores from ESPN's public scoreboard feed,
+// plus international/club volleyball from the FIVB VIS service (fivb.mjs).
 //   node fetch-fixtures.mjs              -> updates fixtures.json (+ adds finished matches to history.json)
 //   node fetch-fixtures.mjs --history 3  -> one-off backfill of the last 3 years into history.json
 // Run by the GitHub workflows. No API key needed.
 import fs from "node:fs";
 import path from "node:path";
 import OpenLigaDB from "./openligadb.js";
+import { fetchFivb } from "./fivb.mjs";
 
 const FEEDS = [
   { lg: "ligue1",     p: "soccer/fra.1" },
@@ -29,6 +31,8 @@ const FEEDS = [
   { lg: "nhl",        p: "hockey/nhl",     us: true },
   { lg: "mlb",        p: "baseball/mlb",   us: true },
   { lg: "nfl",        p: "football/nfl",   us: true },
+  { lg: "vbw",        p: "volleyball/womens-college-volleyball", us: true },
+  { lg: "vbm",        p: "volleyball/mens-college-volleyball",   us: true },
 ];
 const TZ = "Europe/Paris";
 const args = process.argv.slice(2);
@@ -115,6 +119,9 @@ function addHist(ms) {
   return n;
 }
 
+const isoDay = t => new Date(t).toISOString().slice(0, 10);
+const FIVB_FMT = { date: dateFmt, time: timeFmt };
+
 if (HIST_MODE) {
   const BUDGET = 40 * 60 * 1000, t0 = Date.now();
   const over = () => Date.now() - t0 > BUDGET;
@@ -152,6 +159,17 @@ if (HIST_MODE) {
     console.log(feed.lg, "added", n, "| minutes elapsed:", ((Date.now() - t0) / 60000).toFixed(1));
     total += n;
   }
+  const only = process.env.ONLY ? process.env.ONLY.split(",") : null;
+  if (!only || only.includes("vbiw") || only.includes("vbim")) {
+    let n = 0;
+    for (let s = start; s < now && !over(); s += 60 * DAY) {
+      const ms = await fetchFivb(isoDay(s), isoDay(Math.min(s + 59 * DAY, now)), FIVB_FMT);
+      if (ms) { okReq++; n += addHist(ms); }
+      await sleep(500);
+    }
+    console.log("fivb added", n);
+    total += n;
+  }
   console.log("History: added", total, "matches over", YEARS, "year(s).");
   if (!okReq) { console.error("No data received. Last error:", lastErr); process.exit(1); }
   process.exit(0);
@@ -182,6 +200,10 @@ for (const feed of FEEDS) {
   else console.error("No data for", feed.lg);
 }
 if (!okFeeds) { console.error("All ESPN feeds failed, keeping the old file."); process.exit(1); }
+
+const fivb = await fetchFivb(isoDay(now - 2 * DAY), isoDay(now + 14 * DAY), FIVB_FMT);
+if (fivb) fivb.forEach(m => byId.set(m.id, m));
+else console.error("No data for FIVB volleyball, keeping cached matches.");
 
 const matches = [...byId.values()]
   .filter(m => m.date >= cutoff)

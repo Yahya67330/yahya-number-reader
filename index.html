@@ -1005,7 +1005,7 @@ function calcRiv(r,k,c){
 function rivalryLeagueLabel(code){
   const football=LGS.find(league=>league[0]===code);
   if(football)return football[1];
-  return ({nba:"NBA",nhl:"NHL",mlb:"MLB",nfl:"NFL"})[code]||String(code||"Unknown league").toUpperCase();
+  return ({nba:"NBA",nhl:"NHL",mlb:"MLB",nfl:"NFL",vbw:"NCAA Volleyball (W)",vbm:"NCAA Volleyball (M)",vbiw:"Volleyball FIVB (W)",vbim:"Volleyball FIVB (M)"})[code]||String(code||"Unknown league").toUpperCase();
 }
 function currentRivalryMarkup(home,away,k,c,drawPossible){
   const score=NumberReaderAnalysis.currentRivalryScore(val(home,c),val(away,c),k.root,k.set,drawPossible);
@@ -1041,7 +1041,7 @@ async function loadRivalryDay(){
   status.textContent="Loading local football fixtures for "+keys().d+"…";
   try{
     const sources=await loadLocalFixtureSources();
-    RIV_FIXTURES=sources.matches.filter(m=>["nba","nhl","mlb","nfl"].indexOf(m.lg)<0);
+    RIV_FIXTURES=sources.matches.filter(m=>["nba","nhl","mlb","nfl","vbw","vbm","vbiw","vbim"].indexOf(m.lg)<0);
     RIV_FIXTURES_LOADED=true;
     renderRivalryDay();
     if(sources.openLigaError)status.textContent+=" OpenLigaDB data could not be loaded: "+sources.openLigaError;
@@ -1166,7 +1166,7 @@ async function loadRaces(){
 }
 function pickRace(){const x=RACES[+$("rcsel").value];if(x)$("hin").value=x.runners.map(r=>r.n+" "+r.name).join("\n")}
 const LGS=[["all","All leagues"],["ligue1","Ligue 1"],["coupe_de_france","Coupe de France"],["pl","Premier League"],["fa_cup","FA Cup"],["seriea","Serie A"],["coppa_italia","Coppa Italia"],["bundesliga","Bundesliga"],["dfb_pokal","DFB-Pokal"],["laliga","La Liga"],["copa_del_rey","Copa del Rey"],["ligue2","Ligue 2"],["bundesliga2","Bundesliga 2"],["championship","Championship"],["laliga2","La Liga 2"],["superlig","Süper Lig"],["ucl","Champions League"],["uel","Europa League"],["uecl","Conference League"]];
-const US=["nba","nhl","mlb","nfl"],SPLG={"Basketball":"nba","Ice hockey":"nhl","Baseball":"mlb","American football":"nfl"};
+const US=["nba","nhl","mlb","nfl","vbw","vbm","vbiw","vbim"],SPLG={"Basketball":"nba","Ice hockey":"nhl","Baseball":"mlb","American football":"nfl","Volleyball":["vbiw","vbim","vbw","vbm"]};
 const nrm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const same=(x,y)=>{x=nrm(x);y=nrm(y);return !!x&&!!y&&(x===y||x.includes(y)||y.includes(x))};
 async function loadHist(){const r=await fetch("history.json",{cache:"no-store"});if(!r.ok)throw new Error(r.status);return (await r.json()).m||[]}
@@ -1198,10 +1198,10 @@ async function loadLocalFixtureSources(){
   };
 }
 async function loadSp(){
-  const st=$("spst"),sp=SPORTS[+$("spsel").value][0],lgc=SPLG[sp];
-  if(!lgc){st.textContent="Automatic loading covers Basketball (NBA), Ice hockey (NHL), Baseball (MLB) and American football (NFL). For other sports, type the matches.";return}
+  const st=$("spst"),sp=SPORTS[+$("spsel").value][0],lgc=SPLG[sp],lgs=[].concat(lgc||[]);
+  if(!lgc){st.textContent="Automatic loading covers Basketball (NBA), Ice hockey (NHL), Baseball (MLB), American football (NFL) and Volleyball (FIVB, NCAA). For other sports, type the matches.";return}
   try{
-    const j=await (await fetch("fixtures.json",{cache:"no-store"})).json(),d=keys().d,m=(j.matches||[]).filter(x=>x.lg===lgc&&x.date===d&&x.st!=="off");
+    const j=await (await fetch("fixtures.json",{cache:"no-store"})).json(),d=keys().d,m=(j.matches||[]).filter(x=>lgs.includes(x.lg)&&x.date===d&&x.st!=="off");
     if(!m.length){st.textContent="No "+sp+" match on "+d+" in the file.";return}
     $("spin").value=m.map(x=>x.h+" v "+x.a).join("\n");st.textContent=m.length+" matches loaded (Paris time). Tap “Read matches”.";
   }catch(e){st.textContent="Could not load fixtures.json. This works on your GitHub site."}

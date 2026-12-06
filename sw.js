@@ -1,7 +1,7 @@
 /* sw.js : rend le site installable et utilisable hors connexion.
    Stratégie « réseau d'abord » : en ligne, on reçoit toujours les dernières données et le dernier code ;
    hors ligne, on retombe sur la dernière version enregistrée. Changer VERSION purge l'ancien cache. */
-const VERSION = "ynr-v3";
+const VERSION = "ynr-v4";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest",
   "analysis.js", "openligadb.js", "i18n.js", "picks-math.js", "auto-analysis.js", "benter.js", "horses-benter.js", "best-picks.js", "ui.js",

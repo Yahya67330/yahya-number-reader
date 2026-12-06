@@ -184,7 +184,7 @@ const w=async()=>{while(i<teams.length){const t=teams[i++],r=await wdCoach(t);if
 await Promise.all([w(),w(),w(),w()]);
 if(found){await batch();g("dc-status").textContent+=" "+found+L(" coaches loaded automatically (Wikidata)."," entraîneurs chargés automatiquement (Wikidata).")}
 }
-const lgnA=c=>(LGS.find(l=>l[0]===c)||[])[1]||({nba:"NBA",nhl:"NHL",mlb:"MLB",nfl:"NFL"})[c]||String(c||"").toUpperCase();
+const lgnA=c=>(LGS.find(l=>l[0]===c)||[])[1]||({nba:"NBA",nhl:"NHL",mlb:"MLB",nfl:"NFL",vbw:"NCAA Volleyball (W)",vbm:"NCAA Volleyball (M)",vbiw:"Volleyball FIVB (W)",vbim:"Volleyball FIVB (M)"})[c]||String(c||"").toUpperCase();
 let ALLTXT="";
 /* Fiches calculées à la demande : la liste s'affiche tout de suite (avec la prédiction),
    chaque fiche n'est calculée qu'à l'ouverture. Avant, tout était calculé d'un coup et la page se figeait. */
@@ -247,8 +247,8 @@ let fx=[],hi=[];
 try{fx=(await loadLocalFixtureSources()).matches}catch(e){}
 try{hi=await loadHist()}catch(e){}
 POOL=fx.filter(m=>m.st==="post"&&Number.isFinite(m.hs)&&Number.isFinite(m.as)).map(m=>({d:m.date,h:m.h,a:m.a,hs:m.hs,as:m.as})).concat(hi.map(r=>({d:r[0],h:r[2],a:r[3],hs:r[4],as:r[5]})));
-const lgn=c=>(LGS.find(l=>l[0]===c)||[])[1]||({nba:"NBA",nhl:"NHL",mlb:"MLB",nfl:"NFL"})[c]||String(c||"").toUpperCase();
-MS=fx.filter(m=>m.date===d&&m.st!=="off"&&["nba","nhl","mlb","nfl"].indexOf(m.lg)<0).sort((x,y)=>lgn(x.lg).localeCompare(lgn(y.lg))||String(x.t||"").localeCompare(String(y.t||"")));
+const lgn=c=>(LGS.find(l=>l[0]===c)||[])[1]||({nba:"NBA",nhl:"NHL",mlb:"MLB",nfl:"NFL",vbw:"NCAA Volleyball (W)",vbm:"NCAA Volleyball (M)",vbiw:"Volleyball FIVB (W)",vbim:"Volleyball FIVB (M)"})[c]||String(c||"").toUpperCase();
+MS=fx.filter(m=>m.date===d&&m.st!=="off"&&["nba","nhl","mlb","nfl","vbw","vbm","vbiw","vbim"].indexOf(m.lg)<0).sort((x,y)=>lgn(x.lg).localeCompare(lgn(y.lg))||String(x.t||"").localeCompare(String(y.t||"")));
 g("dc-match").innerHTML=MS.length?MS.map((m,i)=>(i===0||m.lg!==MS[i-1].lg?(i?'</optgroup>':'')+'<optgroup label="'+esc(lgn(m.lg))+'">':'')+'<option value="'+i+'">'+esc((m.t?m.t+" ":"")+m.h+" v "+m.a+(m.st==="post"&&Number.isFinite(m.hs)?" · "+m.hs+"–"+m.as:""))+'</option>').join("")+'</optgroup>':'<option value="">'+L("No local match on this date","Aucun match local à cette date")+'</option>';
 if(!MS.length){g("dc-all").innerHTML="";st.textContent=L("No local match for "+d+". Pick another date above, or fill the fields by hand.","Aucun match local pour "+d+". Changez la date ci-dessus ou remplissez à la main.");return}
 const p=g("fin").value.split("\n")[0].split(/\s+(?:vs?\.?|-|–|—)\s+/i),k=MS.findIndex(m=>p.length>1&&same(m.h,p[0])&&same(m.a,p[1]));

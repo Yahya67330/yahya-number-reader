@@ -6,7 +6,7 @@ const FR=()=>document.documentElement.lang==="fr";
 const L=(en,fr)=>FR()?fr:en;
 const tick=()=>new Promise(r=>setTimeout(r,0));
 const eq=(x,y)=>!!x&&!!y&&(x===y||x.includes(y)||y.includes(x));
-const lgn=c=>(LGS.find(l=>l[0]===c)||[])[1]||({nba:"NBA",nhl:"NHL",mlb:"MLB",nfl:"NFL"})[c]||String(c||"").toUpperCase();
+const lgn=c=>(LGS.find(l=>l[0]===c)||[])[1]||({nba:"NBA",nhl:"NHL",mlb:"MLB",nfl:"NFL",vbw:"NCAA Volleyball (W)",vbm:"NCAA Volleyball (M)",vbiw:"Volleyball FIVB (W)",vbim:"Volleyball FIVB (M)"})[c]||String(c||"").toUpperCase();
 let AUTO=0,BUSY=false,DONE=false;
 function build(m,pool,d){
 const h=m.h,a=m.a,nh=nrm(h),na=nrm(a);
@@ -35,7 +35,7 @@ try{hi=await loadHist()}catch(e){}
 const pool=fx.filter(m=>m.st==="post"&&Number.isFinite(m.hs)&&Number.isFinite(m.as)).map(m=>({d:m.date,h:m.h,a:m.a,hs:m.hs,as:m.as,lg:m.lg}))
 .concat(hi.map(r=>({d:r[0],h:r[2],a:r[3],hs:r[4],as:r[5],lg:r[1]})));
 pool.forEach(x=>{x.nh=nrm(x.h);x.na=nrm(x.a)});
-const today=fx.filter(m=>m.date===d&&m.st!=="off"&&["nba","nhl","mlb","nfl"].indexOf(m.lg)<0).sort((x,y)=>lgn(x.lg).localeCompare(lgn(y.lg))||String(x.t||"").localeCompare(String(y.t||"")));
+const today=fx.filter(m=>m.date===d&&m.st!=="off"&&["nba","nhl","mlb","nfl","vbw","vbm","vbiw","vbim"].indexOf(m.lg)<0).sort((x,y)=>lgn(x.lg).localeCompare(lgn(y.lg))||String(x.t||"").localeCompare(String(y.t||"")));
 const autos=[];
 for(let i=0;i<today.length;i++){if(i%5===4)await tick();autos.push(build(today[i],pool,d))}
 for(let i=RIV0.length-1;i>=0;i--)if(!RIV0[i].a||RIV0[i].auto||RIV0[i].a==="Arsenal")RIV0.splice(i,1);   // retire les anciens matchs du jour et l'ancien match Arsenal v Manchester City
