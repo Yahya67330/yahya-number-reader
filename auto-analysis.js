@@ -12,7 +12,7 @@ const $=id=>document.getElementById(id);
 const FR=()=>document.documentElement.lang==="fr";
 const L=(en,fr)=>FR()?fr:en;
 const E=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const US=["nba","nhl","mlb"];
+const US=["nba","nhl","mlb","nfl"];
 const pct=x=>Math.round(x*100)+"%";
 const tick=()=>new Promise(r=>setTimeout(r,0));
 const lgName=c=>{try{return (LGS.find(l=>l[0]===c)||[])[1]||String(c||"").toUpperCase()}catch(e){return String(c||"")}};

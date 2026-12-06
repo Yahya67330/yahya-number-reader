@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T20:22:33.650Z",
+ "updated": "2026-12-06T23:10:49.100Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -4707,16 +4707,100 @@
    "res": "A"
   },
   {
+   "id": "nfl-401873100",
+   "lg": "nfl",
+   "date": "2026-12-06",
+   "t": "19:00",
+   "h": "Bears",
+   "a": "Jaguars",
+   "st": "post",
+   "hs": 27,
+   "as": 9,
+   "res": "H"
+  },
+  {
+   "id": "nfl-401873097",
+   "lg": "nfl",
+   "date": "2026-12-06",
+   "t": "19:00",
+   "h": "Browns",
+   "a": "Bengals",
+   "st": "post",
+   "hs": 27,
+   "as": 10,
+   "res": "H"
+  },
+  {
+   "id": "nfl-401873101",
+   "lg": "nfl",
+   "date": "2026-12-06",
+   "t": "19:00",
+   "h": "Buccaneers",
+   "a": "Chargers",
+   "st": "post",
+   "hs": 20,
+   "as": 12,
+   "res": "H"
+  },
+  {
+   "id": "nfl-401873098",
+   "lg": "nfl",
+   "date": "2026-12-06",
+   "t": "19:00",
+   "h": "Falcons",
+   "a": "Lions",
+   "st": "post",
+   "hs": 12,
+   "as": 20,
+   "res": "A"
+  },
+  {
+   "id": "nfl-401873095",
+   "lg": "nfl",
+   "date": "2026-12-06",
+   "t": "19:00",
+   "h": "Giants",
+   "a": "49ers",
+   "st": "post",
+   "hs": 23,
+   "as": 33,
+   "res": "A"
+  },
+  {
+   "id": "nfl-401873099",
+   "lg": "nfl",
+   "date": "2026-12-06",
+   "t": "19:00",
+   "h": "Saints",
+   "a": "Packers",
+   "st": "post",
+   "hs": 20,
+   "as": 33,
+   "res": "A"
+  },
+  {
+   "id": "nfl-401873102",
+   "lg": "nfl",
+   "date": "2026-12-06",
+   "t": "19:00",
+   "h": "Titans",
+   "a": "Commanders",
+   "st": "post",
+   "hs": 27,
+   "as": 20,
+   "res": "H"
+  },
+  {
    "id": "ligue1-401876383",
    "lg": "ligue1",
    "date": "2026-12-06",
    "t": "20:45",
    "h": "Marseille",
    "a": "Nice",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "seriea-401874995",
@@ -4725,10 +4809,10 @@
    "t": "20:45",
    "h": "Milan",
    "a": "Parma",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "laliga2-401883097",
@@ -4737,10 +4821,10 @@
    "t": "21:00",
    "h": "Girona",
    "a": "Valladolid",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "laliga-401882784",
@@ -4749,10 +4833,10 @@
    "t": "21:00",
    "h": "Atlético",
    "a": "Betis",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 6,
+   "res": "A"
   },
   {
    "id": "nhl-401892871",
@@ -4761,10 +4845,10 @@
    "t": "21:00",
    "h": "Penguins",
    "a": "Sharks",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "nba-401937096",
@@ -4773,7 +4857,55 @@
    "t": "21:30",
    "h": "Rockets",
    "a": "Suns",
-   "st": "pre",
+   "st": "post",
+   "hs": 121,
+   "as": 110,
+   "res": "H"
+  },
+  {
+   "id": "nfl-401873103",
+   "lg": "nfl",
+   "date": "2026-12-06",
+   "t": "22:05",
+   "h": "Broncos",
+   "a": "Dolphins",
+   "st": "in",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nfl-401873104",
+   "lg": "nfl",
+   "date": "2026-12-06",
+   "t": "22:05",
+   "h": "Cardinals",
+   "a": "Eagles",
+   "st": "in",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nfl-401873105",
+   "lg": "nfl",
+   "date": "2026-12-06",
+   "t": "22:25",
+   "h": "Patriots",
+   "a": "Bills",
+   "st": "in",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nfl-401873106",
+   "lg": "nfl",
+   "date": "2026-12-06",
+   "t": "22:25",
+   "h": "Vikings",
+   "a": "Panthers",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4785,7 +4917,7 @@
    "t": "23:00",
    "h": "Jazz",
    "a": "Bucks",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4797,7 +4929,7 @@
    "t": "23:00",
    "h": "Blues",
    "a": "Predators",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4893,6 +5025,18 @@
    "t": "02:00",
    "h": "Kraken",
    "a": "Sabres",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nfl-401873107",
+   "lg": "nfl",
+   "date": "2026-12-07",
+   "t": "02:20",
+   "h": "Steelers",
+   "a": "Texans",
    "st": "pre",
    "hs": null,
    "as": null,
@@ -5085,6 +5229,18 @@
    "t": "02:00",
    "h": "Pelicans",
    "a": "Warriors",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nfl-401873108",
+   "lg": "nfl",
+   "date": "2026-12-08",
+   "t": "02:15",
+   "h": "Seahawks",
+   "a": "Cowboys",
    "st": "pre",
    "hs": null,
    "as": null,

@@ -28,6 +28,7 @@ const FEEDS = [
   { lg: "nba",        p: "basketball/nba", us: true },
   { lg: "nhl",        p: "hockey/nhl",     us: true },
   { lg: "mlb",        p: "baseball/mlb",   us: true },
+  { lg: "nfl",        p: "football/nfl",   us: true },
 ];
 const TZ = "Europe/Paris";
 const args = process.argv.slice(2);
@@ -121,7 +122,7 @@ if (HIST_MODE) {
   const start = now - YEARS * 365 * DAY;
   let total = 0, okReq = 0, rangeOK = null, rangeFails = 0;
   const evs = (feed, j) => (j && Array.isArray(j.events) ? j.events.map(ev => parse(feed, ev)).filter(Boolean) : []);
-  for (const feed of FEEDS) {
+  for (const feed of FEEDS.filter(f => !process.env.ONLY || process.env.ONLY.split(",").includes(f.lg))) {
     if (over()) { console.error("Time budget reached, stopping early."); break; }
     let n = 0;
     for (let s = start; s < now && !over(); s += 30 * DAY) {
