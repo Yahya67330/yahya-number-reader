@@ -28,8 +28,11 @@ export function prepare(races) {
       const X = B.raceMatrix(runners, race, { jockeys, trainers });
       const odds = runners.map(x => (x.or > 1 ? x.or : null));
       const q = odds.filter(Boolean).length === runners.length ? B.marketProbs(odds) : null;
+      // cotes en direct (près du départ) : réglage séparé, utilisé par le site quand la cote PMU du moment existe
+      const live = runners.map(x => (x.o > 1 ? x.o : null));
+      const qLive = live.filter(Boolean).length === runners.length ? B.marketProbs(live) : null;
       const top5 = race.arr.flat().slice(0, 5);
-      rows.push({ d: race.d, X, win, q, final: runners.map(x => (x.o > 1 ? x.o : x.or > 1 ? x.or : null)), ref: odds, nums: runners.map(x => x.n), top5, quinte: !!race.q });
+      rows.push({ d: race.d, X, win, q, qLive, final: runners.map(x => (x.o > 1 ? x.o : x.or > 1 ? x.or : null)), ref: odds, nums: runners.map(x => x.n), top5, quinte: !!race.q });
     }
     // mise à jour des tables après la journée
     for (const race of batch) {
@@ -52,7 +55,9 @@ function fitAll(train, combine) {
   const w = B.fitConditionalLogit(train, dim);
   const comb = combine.filter(r => r.q).map(r => ({ win: r.win, X: r.X.map((x, i) => [B.dot(w, x), Math.log(r.q[i])]) }));
   const [alpha, beta] = comb.length >= 30 ? B.fitConditionalLogit(comb, 2, { iters: 300, lr: 0.05, l2: 0.0005 }) : [1, 1];
-  return { w, alpha, beta };
+  const combL = combine.filter(r => r.qLive).map(r => ({ win: r.win, X: r.X.map((x, i) => [B.dot(w, x), Math.log(r.qLive[i])]) }));
+  const [alphaLive, betaLive] = combL.length >= 30 ? B.fitConditionalLogit(combL, 2, { iters: 300, lr: 0.05, l2: 0.0005 }) : [alpha, beta];
+  return { w, alpha, beta, alphaLive, betaLive };
 }
 
 function evaluate(test, m) {
@@ -87,8 +92,40 @@ function evaluate(test, m) {
   }
   R.kelly = { fraction: 0.25, bets, wins, staked: Math.round(staked * 100) / 100, returned: Math.round(ret * 100) / 100,
     roi: staked ? (ret - staked) / staked : 0, bankroll: Math.round(bank * 100) / 100, maxDrawdown: dd };
+  // mesures avec les cotes en direct (dernière cote PMU avant le départ)
+  const TL = test.filter(r => r.qLive);
+  if (TL.length) {
+    const combL = r => B.softmax(r.X.map((x, i) => m.alphaLive * B.dot(m.w, x) + m.betaLive * Math.log(r.qLive[i])));
+    const l0 = B.logLik(TL, uni), lm = B.logLik(TL, r => r.qLive), lc = B.logLik(TL, combL);
+    const topL = f => TL.filter(r => { const p = f(r); return p.indexOf(Math.max(...p)) === r.win; }).length / TL.length;
+    R.live = { races: TL.length, r2: { market: 1 - lm / l0, combined: 1 - lc / l0 }, winnerHit: { market: topL(r => r.qLive), combined: topL(combL) } };
+  }
   R.period = [test[0] && test[0].d, test[test.length - 1] && test[test.length - 1].d];
   return R;
+}
+
+/* Statistiques des numéros d'arrivée, par discipline : victoires observées / attendues au hasard (1/N),
+   et paires dans les 2 premiers (couplé) observées / attendues. Affichées à titre d'information sur le site. */
+export function numberStats(races) {
+  const numbers = {}, pairs = {};
+  for (const r of races) {
+    if (!r.arr || !r.arr.length || !r.arr[0] || r.arr[0].length !== 1 || !r.arr[1] || r.arr[1].length !== 1) continue;
+    const run = r.rs.filter(x => !x.np && Number.isFinite(x.n)).map(x => x.n).sort((a, b) => a - b), N = run.length;
+    if (N < 4) continue;
+    const d = r.disc || "?", nu = numbers[d] || (numbers[d] = {}), pa = pairs[d] || (pairs[d] = {});
+    const top2 = [r.arr[0][0], r.arr[1][0]], e2 = 2 / (N * (N - 1));
+    for (const n of run) { const x = nu[n] || (nu[n] = [0, 0, 0]); x[0] += r.arr[0][0] === n ? 1 : 0; x[1] += 1 / N; x[2]++; }
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+      const k = run[i] + "-" + run[j], x = pa[k] || (pa[k] = [0, 0]);
+      x[1] += e2; if (top2.includes(run[i]) && top2.includes(run[j])) x[0]++;
+    }
+  }
+  const r2 = v => Math.round(v * 100) / 100;
+  for (const d of Object.keys(numbers)) {
+    for (const n of Object.keys(numbers[d])) { const x = numbers[d][n]; if (x[2] < 60) delete numbers[d][n]; else numbers[d][n] = [x[0], r2(x[1]), x[2]]; }
+    for (const k of Object.keys(pairs[d])) { const x = pairs[d][k]; if (x[1] < 3) delete pairs[d][k]; else pairs[d][k] = [x[0], r2(x[1])]; }
+  }
+  return { numbers, pairs };
 }
 
 export function train(races) {
@@ -108,9 +145,12 @@ export function train(races) {
     w: final.w.map(x => Math.round(x * 10000) / 10000),
     alpha: Math.round(final.alpha * 10000) / 10000,
     beta: Math.round(final.beta * 10000) / 10000,
+    alphaLive: Math.round(final.alphaLive * 10000) / 10000,
+    betaLive: Math.round(final.betaLive * 10000) / 10000,
     metrics,
     jockeys: keep(jockeys),
-    trainers: keep(trainers)
+    trainers: keep(trainers),
+    ...numberStats(races)
   };
 }
 
@@ -123,6 +163,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     console.log("Trained on", model.races, "races", model.period.join(" → "));
     console.log("Test", m.races, "races", m.period.join(" → "), "| R² market", m.r2.market.toFixed(4), "combined", m.r2.combined.toFixed(4));
     console.log("Winner hit: market", (m.winnerHit.market * 100).toFixed(1) + "%", "combined", (m.winnerHit.combined * 100).toFixed(1) + "%", "fundamental", (m.winnerHit.fundamental * 100).toFixed(1) + "%");
+    if (m.live) console.log("Live odds:", m.live.races, "races | winner hit market", (m.live.winnerHit.market * 100).toFixed(1) + "%", "combined", (m.live.winnerHit.combined * 100).toFixed(1) + "%");
     console.log("Kelly 25%:", m.kelly.bets, "bets, ROI", (m.kelly.roi * 100).toFixed(1) + "%", "bankroll 100 →", m.kelly.bankroll);
   } catch (e) { console.error(e.message || e); process.exitCode = 1; }
 }

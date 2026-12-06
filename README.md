@@ -96,6 +96,10 @@ Chaque test prédit avec les seules données antérieures au match ou à la cour
 | Benter $ + plus forte baisse (test) | 40,0 % (89 courses) contre 27,5 % |
 
 - La baisse est mesurée entre la cote de référence du matin et la cote finale ; sur le site, la dernière cote PMU disponible s’en approche au fil de la journée.
+- **Cotes en direct** : le modèle Benter a maintenant deux réglages, cotes du matin et cotes du moment (calibrées sur la cote finale). Avec la cote du moment : **29,9 %** de gagnants trouvés sur 1 040 courses de test (favori : 29,6 %), contre 28,7 % avec les cotes du matin. Le site choisit le réglage automatiquement pour chaque course.
+- Essayés sans gain et non retenus : numéro ≥ 10 comme variable du modèle (28,72 → 28,72 %), mouvement de cote comme variable en plus des cotes du moment (29,9 → 30,0 %).
+- **Équation numérologique /19** (cheval, driver, entraîneur sur 6 systèmes + numéro) affichée pour chaque course de chaque réunion : le meilleur score gagne 12,6 % du temps contre 13,4 % au hasard (5 239 courses).
+- **Numéros et paires** (`numberStats` dans `train-benter.mjs`, recalculés chaque jour) : effet de position réel par discipline (attelé : n° 1 ×0,71 ; plat : petits numéros ×1,1–1,26) mais presque entièrement intégré aux cotes ; les paires les plus fréquentes d’une période retombent de ×1,4–2,5 à ×1,15 (couplé) et ×1,06 (trio) sur la suivante : pas de paire fiable.
 - Dans la comparaison des signaux, le badge « ★ signaux prouvés alignés » ne compte que les signaux à effet mesuré (logique du marché/modèle et mises) ; la numérologie est marquée « effet non prouvé ».
 
 ## Application installable

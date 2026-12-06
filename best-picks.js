@@ -45,7 +45,7 @@ const NUM_NOTE=()=>L("Numerology and gematria are shown for information: measure
 /* Mesures sur l'historique (voir README, « Précision mesurée »). */
 const MEASURED={
 horseMoney:()=>L("Measured on 5,226 races: when the favourite also has the biggest odds drop, it wins 41% of the time (440 races), against 27% otherwise.","Mesuré sur 5 226 courses : quand le favori a aussi la plus forte baisse de cote, il gagne 41 % du temps (440 courses), contre 27 % sinon."),
-horseNum:()=>L("Numerology measured on 5,226 races: the favourite with the best key score wins 26.9%, against 28.5% otherwise, so no effect.","Numérologie mesurée sur 5 226 courses : le favori au meilleur score de clés gagne 26,9 %, contre 28,5 % sinon : aucun effet."),
+horseNum:()=>L("Numerology (horse + driver + trainer + number, /19) measured on 5,239 races: the best score wins 12.6% of the time, against 13.4% by chance, so no effect.","Numérologie (cheval + driver + entraîneur + numéro, /19) mesurée sur 5 239 courses : le meilleur score gagne 12,6 % du temps, contre 13,4 % au hasard : aucun effet."),
 footMoney:()=>L("Odds movement: only 13 finished matches with an odds history so far, too few to measure; it fills in every day.","Variation des cotes : seulement 13 matchs terminés avec historique de cotes pour l’instant, trop peu pour mesurer ; cela se remplit chaque jour."),
 footNum:()=>L("Numerology measured on 7,523 matches: no gain (the model is right 50.6% of the time when numerology agrees, 49.9% when it does not).","Numérologie mesurée sur 7 523 matchs : aucun gain (le modèle a raison 50,6 % du temps quand elle est d’accord, 49,9 % sinon).")};
 /* ===== Variations de cotes (où vont les mises) ===== */
@@ -70,6 +70,11 @@ const k=dateKeys(d);let h=0;
 SYS.forEach(([id])=>{let t=null;try{if(id==="pythagorean"||id==="chaldean"){if(A)t=A.nameNumerology(name,id).total}else if(typeof val==="function")t=val(name,id)}catch(e){}if(t&&k.set.has(redN(t)))h++});
 if(Number.isFinite(n)&&k.set.has(redN(n)))h++;
 return h}
+/* Équation complète d'un partant : cheval (6 systèmes) + driver/jockey (6) + entraîneur (6) + numéro (1) = /19. */
+function score19(r,d){
+const hc=numHits(r.name,d),hj=r.j?numHits(r.j,d):0,ht=r.t?numHits(r.t,d):0,k=dateKeys(d),hn=k.set.has(redN(r.n))?1:0;
+let ord=null;try{if(typeof val==="function")ord=val(r.name,"ordinal")}catch(e){}
+return {n:r.n,name:r.name,j:r.j||"",t:r.t||"",hc,hj,ht,hn,tot:hc+hj+ht+hn,ord}}
 function footballMoves(m){
 const out=[null,null,null];
 trends().forEach(t=>{if(t.sport!=="Football"||!Number.isFinite(t.movementPct))return;const e=P.parseEvent(t.event);
@@ -93,8 +98,8 @@ const out=[{sig:L("Model + market logic (Benter)","Logique modèle + marché (Be
 const mv=rs.filter(r=>r.ref>1&&r.o>1).map(r=>({n:r.n,mv:(r.o/r.ref-1)*100})).sort((a,b)=>a.mv-b.mv);
 if(mv.length&&mv[0].mv<-1)out.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:"n° "+mv[0].n+" "+mv[0].mv.toFixed(0)+" %",agree:mv[0].n===top.n,proven:true,note:MEASURED.horseMoney});
 else out.push({sig:L("Odds movement (money)","Variation des cotes (mises)"),pick:mv.length?L("no clear move","pas de mouvement net"):rs.some(r=>r.ref>1)?L("morning odds only so far","seulement la cote du matin pour l’instant"):L("no odds yet","pas encore de cotes"),agree:null,proven:true,note:MEASURED.horseMoney});
-if(d){const sc=rs.map(r=>({n:r.n,h:numHits(r.name,d,r.n)})),mx=Math.max(...sc.map(x=>x.h)),best=sc.filter(x=>x.h===mx).map(x=>x.n);
-out.push({sig:L("Numerology / gematria","Numérologie / gématrie"),pick:"n° "+best.slice(0,4).join(", ")+(best.length>4?"…":"")+" · "+mx+L(" key hits"," clés"),agree:mx>0&&best.includes(top.n),note:MEASURED.horseNum})}
+if(d){const sc=rs.map(r=>({n:r.n,h:score19(r,d).tot})),mx=Math.max(...sc.map(x=>x.h)),best=sc.filter(x=>x.h===mx).map(x=>x.n);
+out.push({sig:L("Numerology / gematria (/19)","Numérologie / gématrie (/19)"),pick:"n° "+best.slice(0,4).join(", ")+(best.length>4?"…":"")+" · "+mx+"/19",agree:mx>0&&best.includes(top.n),note:MEASURED.horseNum})}
 return out}
 function compareMarkup(rows){
 const all=rows.filter(r=>r.agree===true).length,pr=rows.filter(r=>r.proven),yes=pr.filter(r=>r.agree===true).length;
@@ -245,7 +250,28 @@ $("rcbox").classList.remove("hide")}
 $("rnsel").value=String(ui);fillC3();$("rcsel").value=String(ci);pickC3();
 $("rcsel").dispatchEvent(new Event("change"));
 if(typeof runHorses==="function")runHorses()}catch(e){}}
-window.NumberReaderBest={npLine,nonRunners,compareMarkup,VALUE_EDGE,confClass,legend,explain,sportsPicks,sportItem,bestOf,bestHorse,horseLine,toModel,loadModel,racesFile,openRace,addDays,lgName};
+/* Tableau « équation numérologique » d'une course + historique des numéros et paires (benter-model.json). */
+function equationMarkup(c,d,model,benterRows){
+const rs=(c.runners||[]).filter(x=>!x.np).map(toModel);if(rs.length<2)return "";
+const k=dateKeys(d),rows=rs.map(r=>score19(r,d)).sort((a,b)=>b.tot-a.tot||a.n-b.n);
+const P=new Map((benterRows||[]).map(r=>[r.n,r.p]));
+const disc=String(c.disc||""),nums=model&&model.numbers&&model.numbers[disc]||{},pairs=model&&model.pairs&&model.pairs[disc]||{};
+const idx=n=>{const x=nums[n];return x&&x[1]>0?x[0]/x[1]:null};
+const dg=d.replace(/-/g,"").split(""),dsum=dg.join("+")+" = "+dg.reduce((a,x)=>a+ +x,0);
+let h='<details class="bp-why" open><summary>'+E(L("Numerological equation (gematria /19) and number history","Équation numérologique (gématrie /19) et historique des numéros"))+'</summary>'+
+'<p class="why">'+E(L("Date ","Date ")+d.split("-").reverse().join("/")+" : "+dsum+" → "+k.root+L(" · day "," · jour ")+(+d.slice(8))+" → "+redN(+d.slice(8))+L(" · month "," · mois ")+(+d.slice(5,7))+" → "+redN(+d.slice(5,7))+L(" → date keys "," → clés du jour ")+[...k.set].sort((a,b)=>a-b).join(", ")+". "+
+L("Each name (horse, driver, trainer) is computed in 6 systems (ordinal, reduction, reverse, Sumerian, Pythagorean, Chaldean); a value scores when it reduces to a key; +1 if the number reduces to a key.","Chaque nom (cheval, driver, entraîneur) est calculé sur 6 systèmes (ordinal, réduction, inversé, sumérien, pythagoricien, chaldéen) ; une valeur compte quand elle se réduit à une clé ; +1 si le numéro se réduit à une clé."))+'</p>'+
+'<div class="bk-table-wrap"><table class="calib bk-table"><thead><tr><th>'+E(L("No.","N°"))+'</th><th>'+E(L("Horse (ordinal)","Cheval (ordinal)"))+'</th><th>'+E(L("Horse","Cheval"))+'</th><th>'+E(L("Driver/jockey","Driver/jockey"))+'</th><th>'+E(L("Trainer","Entraîneur"))+'</th><th>'+E(L("No.","N°"))+'</th><th>/19</th><th>Benter</th><th>'+E(L("No. history","Historique n°"))+'</th></tr></thead><tbody>'+
+rows.map((r,i)=>{const ix=idx(r.n);return '<tr'+(i===0||r.tot===rows[0].tot?' class="bk-bet"':"")+'><td>'+r.n+'</td><td style="text-align:left">'+E(r.name)+(r.ord?' <small>('+r.ord+" → "+redN(r.ord)+')</small>':"")+'</td><td>'+r.hc+'/6</td><td style="text-align:left">'+E(r.j)+" "+r.hj+'/6</td><td style="text-align:left">'+E(r.t)+" "+r.ht+'/6</td><td>'+(r.hn?"✓":"–")+'</td><td><b>'+r.tot+'</b></td><td>'+(P.has(r.n)?pct(P.get(r.n)):"—")+'</td><td>'+(ix==null?"—":"×"+num(ix,2))+'</td></tr>'}).join("")+
+'</tbody></table></div>';
+// paires historiques parmi les partants de la course
+const run=rs.map(r=>r.n).sort((a,b)=>a-b),pl=[];
+for(let i=0;i<run.length;i++)for(let j=i+1;j<run.length;j++){const x=pairs[run[i]+"-"+run[j]];if(x&&x[1]>=5)pl.push({p:run[i]+"–"+run[j],o:x[0],e:x[1],lift:x[0]/x[1]})}
+pl.sort((a,b)=>b.lift-a.lift);
+if(pl.length)h+='<p class="why"><b>'+E(L("Number pairs most often in the first 2 ("+disc+"): ","Paires de numéros le plus souvent dans les 2 premiers ("+disc+") : "))+'</b>'+E(pl.slice(0,5).map(x=>x.p+" ×"+num(x.lift,2)+" ("+x.o+L(" times, "," fois, ")+num(x.e,1)+L(" expected)"," attendues)")).join(" · "))+'</p>';
+h+='<p class="why">'+E(L("“No. history” = wins of this number in "+disc+" / wins expected by chance (×1.00 = normal); it reflects the starting position and is already almost fully priced by the odds. Pairs: the most frequent pairs of one period do not repeat in the next (×1.4–2.5 then ×1.15), so they are chance. ","« Historique n° » = victoires de ce numéro en "+disc+" / victoires attendues au hasard (×1,00 = normal) ; cela reflète la position de départ et c’est déjà presque entièrement dans les cotes. Paires : les paires les plus fréquentes d’une période ne se répètent pas sur la suivante (×1,4 à 2,5 puis ×1,15) : c’est du hasard. ")+MEASURED.horseNum())+'</p></details>';
+return h}
+window.NumberReaderBest={equationMarkup,score19,npLine,nonRunners,compareMarkup,VALUE_EDGE,confClass,legend,explain,sportsPicks,sportItem,bestOf,bestHorse,horseLine,toModel,loadModel,racesFile,openRace,addDays,lgName};
 
 /* ===== Rendu ===== */
 let RUN=0;

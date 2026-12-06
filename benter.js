@@ -131,7 +131,11 @@
         const l = Math.max(0, Math.min(1, o.lambda));
         comb = softmax(q.map((qi, i) => (1 - l) * Math.log(qi) + l * Math.log(fund[i])));
       } else {
-        comb = softmax(s.map((si, i) => model.alpha * si + model.beta * Math.log(q[i])));
+        // cotes en direct (cote PMU du moment) : réglage calibré sur les cotes du départ ; sinon cotes du matin
+        const live = o.live !== undefined ? !!o.live : runners.every(r => r.o > 1 && r.or === r.o);
+        const a = live && Number.isFinite(model.alphaLive) ? model.alphaLive : model.alpha;
+        const b = live && Number.isFinite(model.betaLive) ? model.betaLive : model.beta;
+        comb = softmax(s.map((si, i) => a * si + b * Math.log(q[i])));
       }
     }
     const lang = o.lang === "fr" ? "fr" : "en";

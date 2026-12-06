@@ -106,7 +106,7 @@ const dd=all.map(x=>x.d).filter(x=>x<=y).sort().pop();
 if(model&&dd){const races=all.filter(x=>x.d===dd&&x.arr&&x.arr.length);
 let n=0,win=0,place=0;
 races.forEach(x=>{// cote de référence seulement : la cote finale n'était pas connue avant la course
-const rs=(x.rs||[]).filter(h=>!h.np).map(h=>Object.assign({},h,{o:h.or,ref:null}));
+const rs=(x.rs||[]).filter(h=>!h.np).map(h=>Object.assign({},h,{o:null,ref:null}));
 const b=NB.bestOf(rs,x,model,null);if(!b)return;n++;
 if((x.arr[0]||[]).includes(b.n))win++;
 if(x.arr.slice(0,3).flat().includes(b.n))place++});

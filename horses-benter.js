@@ -47,13 +47,15 @@ if(!MODEL){box.innerHTML=MODEL_ERR?'<p class="why">'+E(MODEL_ERR)+'</p>':"";retu
 const m=MODEL.metrics,k=m.kelly;
 const kpi=(v,l)=>'<div class="kpi"><b>'+v+'</b><span>'+E(l)+'</span></div>';
 box.innerHTML='<div class="kpis">'+
-kpi(pct(m.winnerHit.combined),L("winner found (Benter)","gagnant trouvé (Benter)"))+
+(m.live?kpi(pct(m.live.winnerHit.combined),L("winner found (Benter, live odds)","gagnant trouvé (Benter, cotes en direct)")):"")+
+kpi(pct(m.winnerHit.combined),L("winner found (morning odds)","gagnant trouvé (cotes du matin)"))+
 kpi(pct(m.winnerHit.market),L("favourite wins","le favori gagne"))+
 kpi(m.top5.combined.toFixed(2)+"/5",L("Benter top 5 in the first 5","top 5 Benter dans les 5 premiers"))+
 kpi((k.roi>=0?"+":"")+pct(k.roi),L("Kelly 25% ROI (test)","rendement Kelly 25 % (test)"))+'</div>'+
 '<details><summary>'+E(L("How precise is it? (measured on "+m.withOdds+" unseen races)","Quelle précision ? (mesurée sur "+m.withOdds+" courses jamais vues)"))+'</summary>'+
 '<table class="calib"><thead><tr><th></th><th>'+E(L("Random","Hasard"))+'</th><th>'+E(L("Odds only","Cotes seules"))+'</th><th>'+E(L("Model only","Modèle seul"))+'</th><th>Benter</th></tr></thead><tbody>'+
 '<tr><td>'+E(L("Winner found","Gagnant trouvé"))+'</td><td>'+pct(m.winnerHit.random)+'</td><td>'+pct(m.winnerHit.market)+'</td><td>'+pct(m.winnerHit.fundamental)+'</td><td><b>'+pct(m.winnerHit.combined)+'</b></td></tr>'+
+(m.live?'<tr><td>'+E(L("Winner found, live odds ("+m.live.races+" races)","Gagnant trouvé, cotes en direct ("+m.live.races+" courses)"))+'</td><td>—</td><td>'+pct(m.live.winnerHit.market)+'</td><td>—</td><td><b>'+pct(m.live.winnerHit.combined)+'</b></td></tr>':"")+
 '<tr><td>'+E(L("Fit (pseudo-R²)","Ajustement (pseudo-R²)"))+'</td><td>0</td><td>'+m.r2.market.toFixed(3)+'</td><td>'+m.r2.fundamental.toFixed(3)+'</td><td><b>'+m.r2.combined.toFixed(3)+'</b></td></tr>'+
 '<tr><td>'+E(L("Top 5 in first 5","Top 5 dans les 5 premiers"))+'</td><td>'+m.top5.random.toFixed(2)+'</td><td>'+m.top5.market.toFixed(2)+'</td><td>—</td><td><b>'+m.top5.combined.toFixed(2)+'</b></td></tr>'+
 '</tbody></table>'+
@@ -62,7 +64,7 @@ kpi((k.roi>=0?"+":"")+pct(k.roi),L("Kelly 25% ROI (test)","rendement Kelly 25 % 
 '<p class="why">'+E(L("Calibrated on "+MODEL.races+" French races ("+MODEL.period.join(" → ")+"), updated daily. Weights: α "+MODEL.alpha+" (model) · β "+MODEL.beta+" (odds).","Calibré sur "+MODEL.races+" courses françaises ("+MODEL.period.join(" → ")+"), mis à jour chaque jour. Poids : α "+MODEL.alpha+" (modèle) · β "+MODEL.beta+" (cotes)."))+'</p></details>'}
 
 /* Partant de races.json → format du modèle (identique à l'archive). */
-function toModel(x){return {n:x.n,name:x.name,o:x.odds,or:x.odds>1?x.odds:x.oddsRef,m:x.music,nc:x.nc,nv:x.nv,npl:x.npl,g:x.g,gy:x.gy,a:x.age,s:x.sex,j:x.jockey,t:x.trainer,df:x.df,hd:x.hd,av:x.av}}
+function toModel(x){return {n:x.n,name:x.name,o:x.odds,or:x.odds>1?x.odds:x.oddsRef,ref:x.oddsRef,m:x.music,nc:x.nc,nv:x.nv,npl:x.npl,g:x.g,gy:x.gy,a:x.age,s:x.sex,j:x.jockey,t:x.trainer,df:x.df,hd:x.hd,av:x.av}}
 function currentRace(){
 try{const u=RU[+$("rnsel").value],c=u&&u.courses[+$("rcsel").value];return c?{u,c}:null}catch(e){return null}}
 
@@ -92,6 +94,7 @@ out.innerHTML=
 '<div class="bk-table-wrap"><table class="calib bk-table"><thead><tr><th>'+E(L("No.","N°"))+'</th><th>'+E(L("Horse","Cheval"))+'</th><th>'+E(L("Odds","Cote"))+'</th><th>'+E(L("Market","Marché"))+'</th><th>'+E(L("Model","Modèle"))+'</th><th>Benter</th><th>'+E(L("Fair","Juste"))+'</th><th>'+E(L("Edge","Avantage"))+'</th><th>Kelly</th></tr></thead><tbody>'+
 order.map((r,ri)=>'<tr'+(r.stake>0?' class="bk-bet"':"")+'><td>'+r.n+'</td><td style="text-align:left">'+(ri===0?'<span class="bp-sign" title="'+E(L("Best bet","Meilleur pari"))+'">$</span>':"")+E(r.name)+(ri===0&&r.edge!=null&&r.edge>0.05?'<span class="bp-star">*</span>':"")+'<div class="why">'+E(r.reasons.map(x=>(x.v>=0?"+":"−")+" "+x.label).join(" · "))+'</div></td><td>'+(r.odds?r.odds.toFixed(1):"—")+'</td><td>'+(r.market!=null?pct(r.market):"—")+'</td><td>'+pct(r.fundamental)+'</td><td><b>'+pct(r.p)+'</b></td><td>'+r.fair.toFixed(1)+'</td><td class="'+(r.edge>0?"hit":r.edge!=null?"miss":"")+'">'+(r.edge!=null?(r.edge>=0?"+":"")+pct(r.edge,0):"—")+'</td><td>'+(r.stake>0?r.stake.toFixed(2)+" €":"—")+'</td></tr>').join("")+
 '</tbody></table></div>'+
+(window.NumberReaderBest&&window.NumberReaderBest.equationMarkup?window.NumberReaderBest.equationMarkup(c,keys().d,MODEL,rows):"")+
 '<p class="why">'+E(L("Fair odds = 1 ÷ Benter probability. Edge = probability × odds − 1. The odds move until the start, and PMU pays the final odds: refresh close to the race.","Cote juste = 1 ÷ probabilité Benter. Avantage = probabilité × cote − 1. Les cotes bougent jusqu’au départ et le PMU paie la cote finale : actualisez près de la course."))+'</p>';
 $("bk-save").onclick=saveLog}
 
