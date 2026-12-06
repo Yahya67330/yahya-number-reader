@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T11:43:32.858Z",
+ "updated": "2026-12-06T20:22:33.650Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -4365,10 +4365,10 @@
    "t": "11:30",
    "h": "Erzurum",
    "a": "Kocaelispor",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "seriea-401875017",
@@ -4377,10 +4377,10 @@
    "t": "12:30",
    "h": "Genoa",
    "a": "Torino",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "championship-401880122",
@@ -4389,10 +4389,10 @@
    "t": "13:00",
    "h": "Burnley",
    "a": "Preston",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "fa_cup-401933795",
@@ -4401,10 +4401,10 @@
    "t": "13:15",
    "h": "Salisbury",
    "a": "Blackpool",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "bundesliga2-401885035",
@@ -4413,10 +4413,10 @@
    "t": "13:30",
    "h": "Darmstadt",
    "a": "E Braunschweig",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "bundesliga2-401885037",
@@ -4425,10 +4425,10 @@
    "t": "13:30",
    "h": "St. Pauli",
    "a": "Heidenheim",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "bundesliga2-401885038",
@@ -4437,10 +4437,10 @@
    "t": "13:30",
    "h": "Wolfsburg",
    "a": "Magdeburg",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "laliga2-401883302",
@@ -4449,10 +4449,10 @@
    "t": "14:00",
    "h": "Celta Fortuna",
    "a": "Mallorca",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "laliga-401882781",
@@ -4461,10 +4461,10 @@
    "t": "14:00",
    "h": "Osasuna",
    "a": "Elche",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "superlig-401888230",
@@ -4473,10 +4473,10 @@
    "t": "14:00",
    "h": "Besiktas",
    "a": "Samsunspor",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 6,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "superlig-401888233",
@@ -4485,10 +4485,10 @@
    "t": "14:00",
    "h": "Genclerbirli",
    "a": "Eyupspor",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "ligue1-401876377",
@@ -4497,10 +4497,10 @@
    "t": "15:00",
    "h": "Troyes",
    "a": "Lyon",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "pl-401879212",
@@ -4509,10 +4509,10 @@
    "t": "15:00",
    "h": "Everton",
    "a": "Fulham",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "pl-401878748",
@@ -4521,10 +4521,10 @@
    "t": "15:00",
    "h": "Newcastle",
    "a": "Sunderland",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "seriea-401875029",
@@ -4533,10 +4533,10 @@
    "t": "15:00",
    "h": "Lazio",
    "a": "Atalanta",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "bundesliga-401884711",
@@ -4545,10 +4545,10 @@
    "t": "15:30",
    "h": "Schalke",
    "a": "Dortmund",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "fa_cup-401933792",
@@ -4557,10 +4557,10 @@
    "t": "15:30",
    "h": "AFC Fylde",
    "a": "Luton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "fa_cup-401933794",
@@ -4569,10 +4569,10 @@
    "t": "16:15",
    "h": "Crewe",
    "a": "Plymouth",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "laliga2-401883099",
@@ -4581,10 +4581,10 @@
    "t": "16:15",
    "h": "Castellón",
    "a": "Almería",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "laliga-401882785",
@@ -4593,10 +4593,10 @@
    "t": "16:15",
    "h": "Athletic",
    "a": "Real Madrid",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "superlig-401888366",
@@ -4605,10 +4605,10 @@
    "t": "17:00",
    "h": "Trabzonspor",
    "a": "Çorum FK",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "ligue1-401876380",
@@ -4617,10 +4617,10 @@
    "t": "17:15",
    "h": "Rennes",
    "a": "Brest",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 3,
+   "res": "H"
   },
   {
    "id": "bundesliga-401884710",
@@ -4629,10 +4629,10 @@
    "t": "17:30",
    "h": "Elversberg",
    "a": "Stuttgart",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "pl-401879209",
@@ -4641,10 +4641,10 @@
    "t": "17:30",
    "h": "Spurs",
    "a": "Arsenal",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "seriea-401875006",
@@ -4653,10 +4653,10 @@
    "t": "18:00",
    "h": "Juventus",
    "a": "Udinese",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "fa_cup-401933815",
@@ -4665,10 +4665,10 @@
    "t": "18:30",
    "h": "Plymouth",
    "a": "Barnet",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "laliga2-401882292",
@@ -4677,10 +4677,10 @@
    "t": "18:30",
    "h": "Ceuta",
    "a": "Albacete",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "laliga2-401882290",
@@ -4689,10 +4689,10 @@
    "t": "18:30",
    "h": "Gijón",
    "a": "Granada",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "laliga-401882782",
@@ -4701,10 +4701,10 @@
    "t": "18:30",
    "h": "Getafe",
    "a": "Valencia",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "ligue1-401876383",
@@ -4713,7 +4713,7 @@
    "t": "20:45",
    "h": "Marseille",
    "a": "Nice",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4725,7 +4725,7 @@
    "t": "20:45",
    "h": "Milan",
    "a": "Parma",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4737,7 +4737,7 @@
    "t": "21:00",
    "h": "Girona",
    "a": "Valladolid",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4749,7 +4749,7 @@
    "t": "21:00",
    "h": "Atlético",
    "a": "Betis",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -4761,7 +4761,7 @@
    "t": "21:00",
    "h": "Penguins",
    "a": "Sharks",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
