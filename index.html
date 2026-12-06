@@ -1041,7 +1041,7 @@ async function loadRivalryDay(){
   status.textContent="Loading local football fixtures for "+keys().d+"…";
   try{
     const sources=await loadLocalFixtureSources();
-    RIV_FIXTURES=sources.matches;
+    RIV_FIXTURES=sources.matches.filter(m=>["nba","nhl","mlb"].indexOf(m.lg)<0);
     RIV_FIXTURES_LOADED=true;
     renderRivalryDay();
     if(sources.openLigaError)status.textContent+=" OpenLigaDB data could not be loaded: "+sources.openLigaError;
@@ -1457,12 +1457,12 @@ showKeys();
     }
     const [fixtures,openLiga,history,races]=await Promise.all([read("fixtures.json"),read("openligadb.json"),read("history.json"),read("races.json")]);
     const fixturesCombined=OpenLigaDB.mergeMatches(fixtures&&fixtures.matches||[],openLiga&&openLiga.matches||[]);
-    fixturesCombined.forEach(match=>{
+    fixturesCombined.filter(match=>US.indexOf(match.lg)<0).forEach(match=>{
         ["h","a"].forEach(side=>{if(match[side])result.push({name:String(match[side]),team:String(match.lg||"Sports"),sport:String(match.lg||"Sports"),eventDate:String(match.date||"").slice(0,10),kind:"schedule",url:""})});
     });
     if(history){
       (history.m||[]).forEach(row=>{
-        if(!Array.isArray(row))return;
+        if(!Array.isArray(row)||US.indexOf(row[1])>=0)return;
         [row[2],row[3]].filter(Boolean).forEach(name=>result.push({name:String(name),team:String(row[1]||"Football"),sport:String(row[1]||"Football"),eventDate:String(row[0]||"").slice(0,10),kind:"stat/history",url:""}));
       });
     }

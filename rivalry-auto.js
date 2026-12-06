@@ -35,7 +35,7 @@ try{hi=await loadHist()}catch(e){}
 const pool=fx.filter(m=>m.st==="post"&&Number.isFinite(m.hs)&&Number.isFinite(m.as)).map(m=>({d:m.date,h:m.h,a:m.a,hs:m.hs,as:m.as,lg:m.lg}))
 .concat(hi.map(r=>({d:r[0],h:r[2],a:r[3],hs:r[4],as:r[5],lg:r[1]})));
 pool.forEach(x=>{x.nh=nrm(x.h);x.na=nrm(x.a)});
-const today=fx.filter(m=>m.date===d&&m.st!=="off").sort((x,y)=>lgn(x.lg).localeCompare(lgn(y.lg))||String(x.t||"").localeCompare(String(y.t||"")));
+const today=fx.filter(m=>m.date===d&&m.st!=="off"&&["nba","nhl","mlb"].indexOf(m.lg)<0).sort((x,y)=>lgn(x.lg).localeCompare(lgn(y.lg))||String(x.t||"").localeCompare(String(y.t||"")));
 const autos=[];
 for(let i=0;i<today.length;i++){if(i%5===4)await tick();autos.push(build(today[i],pool,d))}
 for(let i=RIV0.length-1;i>=0;i--)if(!RIV0[i].a||RIV0[i].auto||RIV0[i].a==="Arsenal")RIV0.splice(i,1);   // retire les anciens matchs du jour et l'ancien match Arsenal v Manchester City

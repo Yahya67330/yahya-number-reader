@@ -1,7 +1,7 @@
 /* ui.js : ergonomie du site.
    1) Menu groupé : Accueil · Paris · Football · Courses · Plus (barre fixe en bas sur téléphone) ;
       les onglets existants deviennent des sous-onglets du groupe choisi.
-   2) Date rapide : ◀ Hier · Aujourd'hui · Demain ▶ et le jour en toutes lettres.
+   2) Date rapide : Hier · Aujourd'hui · Demain et le jour en toutes lettres.
    3) Accueil : fraîcheur des données, Quinté+ du jour avec son $, les 3 paris les plus sûrs,
       le cheval le plus sûr du jour et le bilan d'hier (✓/✗).
    N'utilise que les fonctions déjà exposées (best-picks.js, auto-analysis.js, index.html). */
@@ -69,13 +69,11 @@ function dayLabel(d){try{return new Date(d+"T12:00:00").toLocaleDateString(FR()?
 function setDate(d){const el=$("date");if(!d||el.value===d)return;el.value=d;el.dispatchEvent(new Event("change"))}
 function paintDate(){
 const d=$("date").value||todayStr(),t=todayStr();
-dq.innerHTML='<button class="ghost" type="button" data-s="-1" aria-label="'+E(L("Previous day","Jour précédent"))+'">◀</button>'+
-'<button class="ghost" type="button" data-d="'+addDays(t,-1)+'"'+(d===addDays(t,-1)?' aria-pressed="true"':"")+'>'+E(L("Yesterday","Hier"))+'</button>'+
+dq.innerHTML='<button class="ghost" type="button" data-d="'+addDays(t,-1)+'"'+(d===addDays(t,-1)?' aria-pressed="true"':"")+'>'+E(L("Yesterday","Hier"))+'</button>'+
 '<button class="ghost" type="button" data-d="'+t+'"'+(d===t?' aria-pressed="true"':"")+'>'+E(L("Today","Aujourd’hui"))+'</button>'+
 '<button class="ghost" type="button" data-d="'+addDays(t,1)+'"'+(d===addDays(t,1)?' aria-pressed="true"':"")+'>'+E(L("Tomorrow","Demain"))+'</button>'+
-'<button class="ghost" type="button" data-s="1" aria-label="'+E(L("Next day","Jour suivant"))+'">▶</button>'+
 '<span class="dq-label">'+E(dayLabel(d))+'</span>';
-dq.querySelectorAll("button").forEach(b=>b.onclick=()=>setDate(b.dataset.d||addDays($("date").value||todayStr(),+b.dataset.s)))}
+dq.querySelectorAll("button").forEach(b=>b.onclick=()=>setDate(b.dataset.d))}
 $("date").addEventListener("change",()=>{paintDate();if(!dsec.classList.contains("hide"))renderDash()});
 
 /* ===== Accueil ===== */

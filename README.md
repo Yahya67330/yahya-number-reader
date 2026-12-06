@@ -58,7 +58,7 @@ https://yahya67330.github.io/yahya-number-reader/
 ## Ergonomie
 
 - **Menu groupé** (`ui.js`) : Accueil · Paris · Football · Courses · Plus ; les onglets existants deviennent des sous-onglets. Sur téléphone, le menu est une barre fixe en bas.
-- **Date rapide** : ◀ Hier · Aujourd’hui · Demain ▶ et le jour en toutes lettres.
+- **Date rapide** : Hier · Aujourd’hui · Demain et le jour en toutes lettres.
 - **Accueil** : fraîcheur des données, Quinté+ du jour avec son $, les 3 paris les plus sûrs, le cheval le plus sûr et le bilan d’hier (football : prédictions justes et $ par compétition ; chevaux $ gagnants et placés, d’après les arrivées archivées).
 - **Couleurs de confiance** : vert ≥ 65 %, orange 50–65 %, gris < 50 % (chevaux : ≥ 40 %, 25–40 %, < 25 %).
 - **Comparaison des signaux** sous chaque $ : logique du marché/modèle, variation des cotes (où vont les mises) et numérologie/gématrie, avec le nombre de signaux d’accord.
