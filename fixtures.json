@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T00:07:05.946Z",
+ "updated": "2026-12-07T02:28:15.162Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -5926,10 +5926,10 @@
    "t": "22:05",
    "h": "Cardinals",
    "a": "Eagles",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 39,
+   "as": 38,
+   "res": "H"
   },
   {
    "id": "nfl-401873105",
@@ -5938,10 +5938,10 @@
    "t": "22:25",
    "h": "Patriots",
    "a": "Bills",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 26,
+   "as": 24,
+   "res": "H"
   },
   {
    "id": "nfl-401873106",
@@ -5950,10 +5950,10 @@
    "t": "22:25",
    "h": "Vikings",
    "a": "Panthers",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 30,
+   "as": 17,
+   "res": "H"
   },
   {
    "id": "nba-401937097",
@@ -5962,10 +5962,10 @@
    "t": "23:00",
    "h": "Jazz",
    "a": "Bucks",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 136,
+   "as": 109,
+   "res": "H"
   },
   {
    "id": "nhl-401892872",
@@ -5974,10 +5974,10 @@
    "t": "23:00",
    "h": "Blues",
    "a": "Predators",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 4,
+   "res": "H"
   },
   {
    "id": "nba-401937098",
@@ -5986,10 +5986,10 @@
    "t": "00:00",
    "h": "Cavaliers",
    "a": "Magic",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 105,
+   "as": 118,
+   "res": "A"
   },
   {
    "id": "nba-401937099",
@@ -5998,10 +5998,10 @@
    "t": "00:00",
    "h": "Knicks",
    "a": "Wizards",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 112,
+   "as": 115,
+   "res": "A"
   },
   {
    "id": "nba-401937101",
@@ -6010,10 +6010,10 @@
    "t": "01:00",
    "h": "Thunder",
    "a": "Lakers",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 113,
+   "as": 117,
+   "res": "A"
   },
   {
    "id": "nba-401937100",
@@ -6022,7 +6022,7 @@
    "t": "01:00",
    "h": "Timberwolves",
    "a": "Clippers",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6046,7 +6046,7 @@
    "t": "01:00",
    "h": "Canadiens",
    "a": "Senators",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6058,7 +6058,7 @@
    "t": "02:00",
    "h": "Ducks",
    "a": "Jets",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6070,7 +6070,7 @@
    "t": "02:00",
    "h": "Kraken",
    "a": "Sabres",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6082,7 +6082,7 @@
    "t": "02:20",
    "h": "Steelers",
    "a": "Texans",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6094,7 +6094,7 @@
    "t": "03:00",
    "h": "Nuggets",
    "a": "Kings",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
