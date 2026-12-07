@@ -152,6 +152,24 @@ yesterday(d).then(h=>set("dash-y",h))}
 
 /* ===== Langue ===== */
 ["lang-en","lang-fr"].forEach(id=>{const b=$(id);if(b)b.addEventListener("click",()=>{paintGroups();sync();paintDate();dbtn.textContent=L("Home","Accueil");if(!dsec.classList.contains("hide"))renderDash()})});
+/* ===== Journal : résultats remplis tout seuls =====
+   Le journal vit dans ce navigateur : à l'ouverture du site, toutes les 30 min et au retour sur l'onglet,
+   les matchs terminés et les arrivées archivées (le robot archive les courses du jour à 23h45) sont reportés. */
+const todayIso=()=>{try{return today()}catch(e){return new Date().toISOString().slice(0,10)}};
+const pendingLog=()=>{try{const t=todayIso();return LOG.some(e=>e.mode==="h"?!!(e.race&&!(e.arrival&&e.arrival.length)&&e.race.d<=t):
+e.mode==="f"&&e.sport!=="Tennis"&&(e.items||[]).some(i=>!i.res&&String(i.d||e.date)<=t))}catch(e){return false}};
+let lastAuto=0;
+async function autoResults(force){
+if(!force&&Date.now()-lastAuto<15*60e3)return;
+lastAuto=Date.now();
+if(!pendingLog())return;
+const st=$("ckst"),before=st?st.textContent:"",snap=JSON.stringify(LOG);
+try{if(typeof checkResults==="function")await checkResults()}catch(e){}
+try{if(window.NumberReaderFillArrivals)await window.NumberReaderFillArrivals()}catch(e){}
+if(st)st.textContent=JSON.stringify(LOG)!==snap?L("Results updated automatically ("+new Date().toLocaleTimeString().slice(0,5)+").","Résultats mis à jour automatiquement ("+new Date().toLocaleTimeString().slice(0,5)+")."):before}
+setTimeout(()=>autoResults(true),5000);
+setInterval(()=>autoResults(),30*60e3);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")autoResults()});
 dbtn.textContent=L("Home","Accueil");
 paintGroups();paintDate();
 window.tab("d");

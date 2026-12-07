@@ -725,7 +725,7 @@
     ["Combined", "Combiné"],
     ["Total", "Total"],
     ["No local matches are available for this date.", "Aucun match local n’est disponible pour cette date."],
-    ["Automatic loading covers Basketball (NBA), Ice hockey (NHL), Baseball (MLB), American football (NFL) and Volleyball (FIVB, NCAA). For other sports, type the matches.", "Le chargement automatique couvre le basketball (NBA), le hockey sur glace (NHL), le baseball (MLB), le football américain (NFL) et le volley-ball (FIVB : ligues et compétitions internationales ; NCAA). Pour les autres sports, saisissez les matchs."],
+    ["Automatic loading covers Basketball (NBA), Ice hockey (NHL), Baseball (MLB), American football (NFL), Volleyball (FIVB, NCAA) and Rugby (Top 14, European cups, Six Nations, tests). For other sports, type the matches.", "Le chargement automatique couvre le basketball (NBA), le hockey sur glace (NHL), le baseball (MLB), le football américain (NFL) et le volley-ball (FIVB : ligues et compétitions internationales ; NCAA) et le rugby (Top 14, coupes d’Europe, Six Nations, tests). Pour les autres sports, saisissez les matchs."],
     ["No race found in races.json.", "Aucune course trouvée dans races.json."],
     ["No races for ", "Aucune course pour le "],
     ["Dates available: ", "Dates disponibles : "],

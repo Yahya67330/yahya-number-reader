@@ -158,7 +158,7 @@ if(pr.score)lines.push(L("Most likely score ","Score le plus probable ")+pr.scor
 return lines}
 /* Seuil de réussite mesurée pour proposer un pari $ dans les sports sans nul (NHL et MLB l'atteignent rarement). */
 const MIN_RATE=0.70;
-const otherSport=lg=>({vbiw:L("Volleyball","Volley-ball"),vbim:L("Volleyball","Volley-ball"),vbw:L("Volleyball","Volley-ball"),vbm:L("Volleyball","Volley-ball"),nba:L("Basketball","Basket-ball"),nhl:L("Ice hockey","Hockey sur glace"),mlb:L("Baseball","Baseball"),nfl:L("American football","Football américain")})[lg]||lg;
+const otherSport=lg=>({vbiw:L("Volleyball","Volley-ball"),vbim:L("Volleyball","Volley-ball"),vbw:L("Volleyball","Volley-ball"),vbm:L("Volleyball","Volley-ball"),nba:L("Basketball","Basket-ball"),nhl:L("Ice hockey","Hockey sur glace"),mlb:L("Baseball","Baseball"),nfl:L("American football","Football américain")})[lg]||(/^r/.test(lg)&&P&&P.WL_GROUP[lg]==="rugby"?"Rugby":lg);
 function otherWhy(x){
 const m=x.m,r=x.pr.win,team=x.i===0?m.h:m.a,lines=[];
 lines.push(L("Elo strength (from past results): "+m.h+" "+r.ratings[0]+" ("+r.games[0]+" matches) vs "+m.a+" "+r.ratings[1]+" ("+r.games[1]+" matches), home side favoured slightly.",
@@ -270,6 +270,18 @@ $("rnsel").value=String(ui);fillC3();$("rcsel").value=String(ci);pickC3();
 $("rcsel").dispatchEvent(new Event("change"));
 if(typeof runHorses==="function")runHorses()}catch(e){}}
 /* Tableau « équation numérologique » d'une course + historique des numéros et paires (benter-model.json). */
+/* Ordre du modèle (Benter) ; deux chevaux voisins à moins de 15 % d'écart de probabilité sont départagés par
+   le score /19 puis par la paire historique avec le cheval de tête. Ailleurs, l'ordre du modèle n'est pas touché. */
+function combinedScenario(rows19,benterRows,pairs){
+if(!benterRows||benterRows.length<2)return null;
+const S=new Map(rows19.map(r=>[r.n,r.tot])),B=benterRows.slice().sort((a,b)=>b.p-a.p).slice(0,Math.min(8,benterRows.length));
+const lift=(a,b)=>{const x=pairs[Math.min(a,b)+"-"+Math.max(a,b)];return x&&x[1]>=5?x[0]/x[1]:1};
+const o=B.map(r=>({n:r.n,p:r.p})),swaps=[];
+for(let i=0;i<Math.min(4,o.length-1);i++){const a=o[i],b=o[i+1];if(b.p<a.p*0.85)continue;
+const head=i===0?null:o[0].n,sa=(S.get(a.n)||0)+(head&&lift(head,a.n)>1.2?1:0),sb=(S.get(b.n)||0)+(head&&lift(head,b.n)>1.2?1:0);
+if(sb>sa){o[i]=b;o[i+1]=a;swaps.push(b.n+" > "+a.n)}}
+const top=o[0].n,cand=o.slice(1,5).map(r=>({n:r.n,lift:lift(top,r.n)})).filter(x=>x.lift>1).sort((a,b)=>b.lift-a.lift);
+return {order:o.slice(0,5).map(r=>r.n),swaps,partner:cand[0]||null}}
 function equationMarkup(c,d,model,benterRows){
 const rs=(c.runners||[]).filter(x=>!x.np).map(toModel);if(rs.length<2)return "";
 const k=dateKeys(d),rows=rs.map(r=>score19(r,d)).sort((a,b)=>b.tot-a.tot||a.n-b.n);
@@ -289,6 +301,11 @@ for(let i=0;i<run.length;i++)for(let j=i+1;j<run.length;j++){const x=pairs[run[i
 pl.sort((a,b)=>b.lift-a.lift);
 if(pl.length)h+='<p class="why"><b>'+E(L("Number pairs most often in the first 2 ("+disc+"): ","Paires de numéros le plus souvent dans les 2 premiers ("+disc+") : "))+'</b>'+E(pl.slice(0,5).map(x=>x.p+" ×"+num(x.lift,2)+" ("+x.o+L(" times, "," fois, ")+num(x.e,1)+L(" expected)"," attendues)")).join(" · "))+'</p>';
 h+='<p class="why">'+E(L("“No. history” = wins of this number in "+disc+" / wins expected by chance (×1.00 = normal); it reflects the starting position and is already almost fully priced by the odds. Pairs: the most frequent pairs of one period do not repeat in the next (×1.4–2.5 then ×1.15), so they are chance. ","« Historique n° » = victoires de ce numéro en "+disc+" / victoires attendues au hasard (×1,00 = normal) ; cela reflète la position de départ et c’est déjà presque entièrement dans les cotes. Paires : les paires les plus fréquentes d’une période ne se répètent pas sur la suivante (×1,4 à 2,5 puis ×1,15) : c’est du hasard. ")+MEASURED.horseNum())+'</p></details>';
+// scénario combiné : ordre du modèle, départagé par numérologie et paires seulement là où le modèle hésite
+const sc=combinedScenario(rows,benterRows,pairs);
+if(sc)h+='<p class="why"><b>'+E(L("Combined scenario (model + numerology + pairs): ","Scénario combiné (modèle + numérologie + paires) : "))+'</b>'+E(sc.order.join(" – "))+(sc.swaps.length?E(L(" · tie-breaks: "," · départages : ")+sc.swaps.join(", ")):E(L(" · same as the model (no close call)"," · identique au modèle (aucun écart serré)")))+(sc.partner?'<br>'+E(L("Best historical partner of no. "+sc.order[0]+": no. "+sc.partner.n+" (×"+num(sc.partner.lift,2)+" in the first 2)","Meilleur partenaire historique du n° "+sc.order[0]+" : n° "+sc.partner.n+" (×"+num(sc.partner.lift,2)+" dans les 2 premiers)")):"")+'</p>'+
+'<p class="why">'+E(L("Measured on 4,951 races: when the two favourites are close, breaking the tie by numerology finds the winner 21.4% of the time vs 20.6% for the model alone (967 races) — no loss, no proven gain. Numerology alone: 10.4% vs 9.7% at random. The $ bet stays on the model.",
+"Mesuré sur 4 951 courses : quand les deux favoris sont serrés, départager par la numérologie trouve le gagnant 21,4 % du temps contre 20,6 % pour le modèle seul (967 courses) : pas de perte, pas de gain prouvé. Numérologie seule : 10,4 % contre 9,7 % au hasard. Le pari $ reste celui du modèle."))+'</p>';
 return h}
 /* Onglet Sports : prédiction de chaque match chargé (sports sans nul), avec la réussite mesurée. */
 async function sportsPred(ms,d){

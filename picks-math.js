@@ -260,15 +260,20 @@
   /* ===== Sports sans match nul (volley-ball, NBA, NHL, MLB, NFL) : Elo victoire/défaite =====
      Réglages choisis sur 30-65 % de l'historique, vérifiés sur les 35 % suivants (jamais vus au réglage) :
      volley 73,1 % de vainqueurs (93,7 % quand le modèle dépasse 85 %), NBA 66,2 %, NFL 63,5 %,
-     NHL 56,2 %, MLB 54,3 %. Les notes sont séparées par ligue : « Italie » femmes ≠ « Italie » hommes. */
+     NHL 56,2 %, MLB 54,3 %, rugby 72,2 % (90,3 % au-delà de 85 %). Les notes sont séparées par ligue : « Italie » femmes ≠ « Italie » hommes. */
   const WL = {
     volley: { k: 60, hfa: 25, mov: 1, reg: 0 },
     nba: { k: 10, hfa: 25, mov: 1, reg: 0.5 },
     nhl: { k: 10, hfa: 50, mov: 0, reg: 0.5 },
     mlb: { k: 10, hfa: 25, mov: 0, reg: 0.5 },
-    nfl: { k: 20, hfa: 50, mov: 0.5, reg: 0.5 }
+    nfl: { k: 20, hfa: 50, mov: 0.5, reg: 0.5 },
+    rugby: { k: 20, hfa: 150, mov: 0.5, reg: 0 }
   };
-  const WL_GROUP = { vbiw: "volley", vbim: "volley", vbw: "volley", vbm: "volley", nba: "nba", nhl: "nhl", mlb: "mlb", nfl: "nfl" };
+  const WL_GROUP = { vbiw: "volley", vbim: "volley", vbw: "volley", vbm: "volley", nba: "nba", nhl: "nhl", mlb: "mlb", nfl: "nfl",
+    rtop14: "rugby", rccup: "rugby", rchal: "rugby", r6n: "rugby", rprem: "rugby", rurc: "rugby", rtest: "rugby", rwc: "rugby" };
+  /* Rugby : une seule note par club pour toutes les compétitions (Top 14 + coupes d'Europe). Volley : note par ligue. */
+  const WL_SHARED = { rugby: true };
+  const wlPool = lg => (WL_SHARED[WL_GROUP[lg]] ? WL_GROUP[lg] : lg);
   const WL_BUCKETS = [0.85, 0.75, 0.65, 0.55, 0.5];
   /* matches : [{date, lg, h, a, hs, as}] terminés ; seuls ceux d'avant `before` sont appris.
      calib[groupe] : réussite mesurée par tranche de confiance sur le dernier tiers (prédictions faites avant chaque match). */
@@ -278,7 +283,7 @@
       .sort((x, y) => x.date.localeCompare(y.date));
     // « VakifBank SK (TUR) » : le code pays entre parenthèses ferait confondre le club avec l'équipe nationale (Türkiye)
     const clean = n => String(n || "").replace(/\s*\([A-Z]{3}\)\s*$/, "");
-    const R = new Map(), G = new Map(), LAST = new Map(), key = (lg, n) => lg + ":" + teamTokens(clean(n)).join(" ");
+    const R = new Map(), G = new Map(), LAST = new Map(), key = (lg, n) => wlPool(lg) + ":" + teamTokens(clean(n)).join(" ");
     const get = t => (R.has(t) ? R.get(t) : 1500);
     const calib = {}, cut = rows.length ? rows[Math.floor(rows.length * 0.65)].date : "";
     rows.forEach(m => {
@@ -301,7 +306,7 @@
       const k = key(lg, name);
       if (R.has(k)) return k;
       if (cache.has(k)) return cache.get(k);
-      const hit = names.find(x => x.startsWith(lg + ":") && sameTeam(x.slice(lg.length + 1), clean(name))) || null;
+      const pool = wlPool(lg), hit = names.find(x => x.startsWith(pool + ":") && sameTeam(x.slice(pool.length + 1), clean(name))) || null;
       cache.set(k, hit);
       return hit;
     };

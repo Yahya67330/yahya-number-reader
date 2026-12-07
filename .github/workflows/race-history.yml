@@ -2,6 +2,8 @@ name: Race history and Benter model
 on:
   schedule:
     - cron: "15 6 * * *"
+    # fin de journée (23h45 Paris en hiver) : arrivées du jour pour le journal
+    - cron: "45 22 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,8 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Archive finished French races (last 3 days)
-        run: node fetch-race-history.mjs --days 3
+      - name: Archive finished French races (last 3 days, plus today in the evening run)
+        run: node fetch-race-history.mjs --days 3 ${{ github.event.schedule == '45 22 * * *' && '--today' || '' }}
       - name: Recalibrate the Benter model
         run: node train-benter.mjs
       - name: Commit archive and model

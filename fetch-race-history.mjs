@@ -96,7 +96,7 @@ export function readArchive(dir) {
   return files.flatMap(f => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).races || []; } catch (e) { return []; } });
 }
 
-export async function run({ days = 3, dir = path.join(process.env.NR_DIR || ".", "races-history"), fetchImpl = fetch, now = Date.now() } = {}) {
+export async function run({ days = 3, includeToday = false, dir = path.join(process.env.NR_DIR || ".", "races-history"), fetchImpl = fetch, now = Date.now() } = {}) {
   fs.mkdirSync(dir, { recursive: true });
   const byDay = new Map();
   for (const race of readArchive(dir)) {
@@ -106,7 +106,8 @@ export async function run({ days = 3, dir = path.join(process.env.NR_DIR || ".",
   const today = dateFmt.format(new Date(now));
   const touched = new Set();
   let added = 0;
-  for (let off = days; off >= 1; off--) {
+  // --today (passage du soir) : archive aussi les courses déjà courues du jour, pour remplir le journal le soir même
+  for (let off = days; off >= (includeToday ? 0 : 1); off--) {
     const iso = dateFmt.format(new Date(now - off * DAY));
     // un jour déjà archivé depuis plus de 2 jours est définitif : inutile de le relire
     if (byDay.has(iso) && off > 2) continue;
@@ -117,7 +118,7 @@ export async function run({ days = 3, dir = path.join(process.env.NR_DIR || ".",
   const cutoff = dateFmt.format(new Date(now - KEEP_DAYS * DAY));
   const months = new Map();
   for (const [d, rs] of [...byDay.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-    if (d < cutoff || d >= today) continue;
+    if (d < cutoff || d > today || (d === today && !includeToday)) continue;
     const m = d.slice(0, 7);
     if (!months.has(m)) months.set(m, []);
     months.get(m).push(...rs);
@@ -133,6 +134,6 @@ export async function run({ days = 3, dir = path.join(process.env.NR_DIR || ".",
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const i = process.argv.indexOf("--days");
-  run({ days: i > 0 ? Math.max(1, Math.min(KEEP_DAYS, Number(process.argv[i + 1]) || 3)) : 3 })
+  run({ days: i > 0 ? Math.max(1, Math.min(KEEP_DAYS, Number(process.argv[i + 1]) || 3)) : 3, includeToday: process.argv.includes("--today") })
     .catch(e => { console.error(e.message || e); process.exitCode = 1; });
 }

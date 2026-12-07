@@ -114,6 +114,7 @@ let n=0;
 entries.forEach(e=>{const r=races.find(x=>x.d===e.race.d&&x.r===e.race.r&&x.c===e.race.c);if(r&&r.arr.length){e.arrival=r.arr.flat().slice(0,5);n++}});
 if(n){persist();renderLog()}
 return n}
+window.NumberReaderFillArrivals=fillArrivals;
 const ck=$("ckres");
 if(ck)ck.addEventListener("click",()=>setTimeout(async()=>{const n=await fillArrivals();if(n){const s=$("ckst");if(s)s.textContent+=" "+n+L(" horse arrival(s) added."," arrivée(s) de course ajoutée(s).")}},50));
 
