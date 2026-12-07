@@ -1,4 +1,4 @@
-{"updated":"2026-12-07T02:28:15.234Z","m":[
+{"updated":"2026-12-07T13:06:23.660Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -42926,6 +42926,7 @@
 ["2026-12-06","vbim","Tokyo Great Bears","VOREAS HOKKAIDO",1,3],
 ["2026-12-06","vbim","WOLFDOGS NAGOYA","TORAY ARROWS SHIZUOKA",3,0],
 ["2026-12-06","vbim","ZAKSA Kędzierzyn-Koźle","PGE Projekt Warszawa",1,3],
+["2026-12-06","vbiw","#VolleyWrocław","KS DevelopRes Rzeszów",1,3],
 ["2026-12-06","vbiw","Aleeza Aichi","Toray Arrows Shiga",3,0],
 ["2026-12-06","vbiw","Astemo Rivale Ibaraki","Denso Airybees",2,3],
 ["2026-12-06","vbiw","Bamboo Shack LADY WARHAWKS","Elite BALLERS",1,3],
@@ -42942,5 +42943,12 @@
 ["2026-12-06","vbw","Vanderbilt","Indiana",1,3],
 ["2026-12-07","nba","Cavaliers","Magic",105,118],
 ["2026-12-07","nba","Knicks","Wizards",112,115],
-["2026-12-07","nba","Thunder","Lakers",113,117]
+["2026-12-07","nba","Nuggets","Kings",115,102],
+["2026-12-07","nba","Thunder","Lakers",113,117],
+["2026-12-07","nba","Timberwolves","Clippers",105,104],
+["2026-12-07","nfl","Steelers","Texans",13,10],
+["2026-12-07","nhl","Blackhawks","Oilers",2,4],
+["2026-12-07","nhl","Canadiens","Senators",1,2],
+["2026-12-07","nhl","Ducks","Jets",4,3],
+["2026-12-07","nhl","Kraken","Sabres",5,3]
 ]}

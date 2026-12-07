@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T02:28:15.162Z",
+ "updated": "2026-12-07T13:06:23.578Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -5672,10 +5672,10 @@
    "t": "18:00",
    "h": "#VolleyWrocław",
    "a": "KS DevelopRes Rzeszów",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A",
    "comp": "TAURON Liga Kobiet 2026/2027"
   },
   {
@@ -6022,10 +6022,10 @@
    "t": "01:00",
    "h": "Timberwolves",
    "a": "Clippers",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 105,
+   "as": 104,
+   "res": "H"
   },
   {
    "id": "nhl-401892874",
@@ -6034,10 +6034,10 @@
    "t": "01:00",
    "h": "Blackhawks",
    "a": "Oilers",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "nhl-401892873",
@@ -6046,10 +6046,10 @@
    "t": "01:00",
    "h": "Canadiens",
    "a": "Senators",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "nhl-401892875",
@@ -6058,10 +6058,10 @@
    "t": "02:00",
    "h": "Ducks",
    "a": "Jets",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 3,
+   "res": "H"
   },
   {
    "id": "nhl-401892876",
@@ -6070,10 +6070,10 @@
    "t": "02:00",
    "h": "Kraken",
    "a": "Sabres",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 3,
+   "res": "H"
   },
   {
    "id": "nfl-401873107",
@@ -6082,10 +6082,10 @@
    "t": "02:20",
    "h": "Steelers",
    "a": "Texans",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 13,
+   "as": 10,
+   "res": "H"
   },
   {
    "id": "nba-401937102",
@@ -6094,10 +6094,10 @@
    "t": "03:00",
    "h": "Nuggets",
    "a": "Kings",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 115,
+   "as": 102,
+   "res": "H"
   },
   {
    "id": "laliga2-401882293",
