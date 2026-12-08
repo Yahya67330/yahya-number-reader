@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T04:17:13.025Z",
+ "updated": "2026-12-08T18:08:09.682Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -6324,10 +6324,10 @@
    "t": "03:00",
    "h": "Canucks",
    "a": "Capitals",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "fivb-29131",
@@ -6336,10 +6336,10 @@
    "t": "14:00",
    "h": "NEC Red Rockets Kawasaki (JPN)",
    "a": "Eczacıbaşı Peron Istanbul (TUR)",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "FIVB Volleyball Women's Club World Championship 2026"
   },
   {
@@ -6349,10 +6349,10 @@
    "t": "17:30",
    "h": "VakifBank SK (TUR)",
    "a": "Zhetysu VC (KAZ)",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "FIVB Volleyball Women's Club World Championship 2026"
   },
   {
@@ -6362,7 +6362,7 @@
    "t": "18:00",
    "h": "Tinet Prata di Pordenone",
    "a": "Allianz Milano",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -6375,7 +6375,7 @@
    "t": "18:00",
    "h": "Vero Volley Monza",
    "a": "Cisterna Volley",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -6388,7 +6388,7 @@
    "t": "18:45",
    "h": "Viking FK",
    "a": "Feyenoord",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6400,7 +6400,7 @@
    "t": "18:45",
    "h": "Villarreal",
    "a": "Sabah",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6592,7 +6592,7 @@
    "t": "21:00",
    "h": "SESI Volei Bauru (BRA)",
    "a": "Al Ahly SC (EGY)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -6605,7 +6605,7 @@
    "t": "00:30",
    "h": "Osasco São Cristóvão Saúde (BRA)",
    "a": "Club Alianza Lima (PER)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -8219,30 +8219,6 @@
    "res": null
   },
   {
-   "id": "vbw-401933356",
-   "lg": "vbw",
-   "date": "2026-12-12",
-   "t": "06:00",
-   "h": "TBD",
-   "a": "TBD",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
-  },
-  {
-   "id": "vbw-401933357",
-   "lg": "vbw",
-   "date": "2026-12-12",
-   "t": "06:00",
-   "h": "TBD",
-   "a": "TBD",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
-  },
-  {
    "id": "superlig-401888221",
    "lg": "superlig",
    "date": "2026-12-12",
@@ -9038,6 +9014,18 @@
    "res": null
   },
   {
+   "id": "vbw-401933356",
+   "lg": "vbw",
+   "date": "2026-12-13",
+   "t": "00:30",
+   "h": "TBD",
+   "a": "TBD",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
    "id": "nba-401910091",
    "lg": "nba",
    "date": "2026-12-13",
@@ -9182,6 +9170,18 @@
    "res": null
   },
   {
+   "id": "vbw-401933357",
+   "lg": "vbw",
+   "date": "2026-12-13",
+   "t": "03:00",
+   "h": "TBD",
+   "a": "TBD",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
    "id": "nba-401910096",
    "lg": "nba",
    "date": "2026-12-13",
@@ -9224,30 +9224,6 @@
    "t": "04:00",
    "h": "Kraken",
    "a": "Predators",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
-  },
-  {
-   "id": "vbw-401933358",
-   "lg": "vbw",
-   "date": "2026-12-13",
-   "t": "06:00",
-   "h": "TBD",
-   "a": "TBD",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
-  },
-  {
-   "id": "vbw-401933359",
-   "lg": "vbw",
-   "date": "2026-12-13",
-   "t": "06:00",
-   "h": "TBD",
-   "a": "TBD",
    "st": "pre",
    "hs": null,
    "as": null,
@@ -9849,6 +9825,18 @@
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
+   "id": "vbw-401933358",
+   "lg": "vbw",
+   "date": "2026-12-13",
+   "t": "19:00",
+   "h": "TBD",
+   "a": "TBD",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
    "id": "bundesliga-401884702",
    "lg": "bundesliga",
    "date": "2026-12-13",
@@ -9952,6 +9940,18 @@
    "t": "21:30",
    "h": "Thunder",
    "a": "Raptors",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "vbw-401933359",
+   "lg": "vbw",
+   "date": "2026-12-13",
+   "t": "21:30",
+   "h": "TBD",
+   "a": "TBD",
    "st": "pre",
    "hs": null,
    "as": null,
