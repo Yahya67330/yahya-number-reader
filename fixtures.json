@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T00:45:55.708Z",
+ "updated": "2026-12-08T04:17:13.025Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -6240,10 +6240,10 @@
    "t": "01:00",
    "h": "Pacers",
    "a": "Heat",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 138,
+   "as": 110,
+   "res": "H"
   },
   {
    "id": "nhl-401892878",
@@ -6252,10 +6252,10 @@
    "t": "01:00",
    "h": "Lightning",
    "a": "Blue Jackets",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "nhl-401892879",
@@ -6264,10 +6264,10 @@
    "t": "01:00",
    "h": "Rangers",
    "a": "Devils",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 9,
+   "res": "A"
   },
   {
    "id": "nba-401937104",
@@ -6276,10 +6276,10 @@
    "t": "01:30",
    "h": "Raptors",
    "a": "Hornets",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 117,
+   "as": 111,
+   "res": "H"
   },
   {
    "id": "nba-401937105",
@@ -6288,10 +6288,10 @@
    "t": "02:00",
    "h": "Bulls",
    "a": "Nets",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 91,
+   "as": 118,
+   "res": "A"
   },
   {
    "id": "nba-401937106",
@@ -6300,10 +6300,10 @@
    "t": "02:00",
    "h": "Pelicans",
    "a": "Warriors",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 119,
+   "as": 120,
+   "res": "A"
   },
   {
    "id": "nfl-401873108",
@@ -6312,10 +6312,10 @@
    "t": "02:15",
    "h": "Seahawks",
    "a": "Cowboys",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 36,
+   "as": 10,
+   "res": "H"
   },
   {
    "id": "nhl-401892880",
@@ -6324,7 +6324,7 @@
    "t": "03:00",
    "h": "Canucks",
    "a": "Capitals",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
