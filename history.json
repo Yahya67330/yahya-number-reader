@@ -1,4 +1,4 @@
-{"updated":"2026-12-07T13:06:23.660Z","m":[
+{"updated":"2026-12-08T00:45:55.814Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -42941,6 +42941,11 @@
 ["2026-12-06","vbw","SMU","Illinois",3,2],
 ["2026-12-06","vbw","TCU","Texas",1,3],
 ["2026-12-06","vbw","Vanderbilt","Indiana",1,3],
+["2026-12-07","fa_cup","Guiseley","Notts County",2,4],
+["2026-12-07","laliga2","Burgos","Cádiz",4,3],
+["2026-12-07","laliga2","Córdoba","Las Palmas",4,1],
+["2026-12-07","laliga","Sevilla","Málaga",6,1],
+["2026-12-07","ligue2","Rodez Aveyron","Reims",0,1],
 ["2026-12-07","nba","Cavaliers","Magic",105,118],
 ["2026-12-07","nba","Knicks","Wizards",112,115],
 ["2026-12-07","nba","Nuggets","Kings",115,102],
@@ -42950,5 +42955,11 @@
 ["2026-12-07","nhl","Blackhawks","Oilers",2,4],
 ["2026-12-07","nhl","Canadiens","Senators",1,2],
 ["2026-12-07","nhl","Ducks","Jets",4,3],
-["2026-12-07","nhl","Kraken","Sabres",5,3]
+["2026-12-07","nhl","Islanders","Avalanche",1,2],
+["2026-12-07","nhl","Kraken","Sabres",5,3],
+["2026-12-07","seriea","Fiorentina","Cagliari",3,1],
+["2026-12-07","seriea","Venezia","Sassuolo",2,1],
+["2026-12-07","superlig","Kasimpasa","Goztepe",1,1],
+["2026-12-07","vbiw","NETLAND MKS Kalisz","BKS ZGO Bielsko-Biała",3,0],
+["2026-12-07","vbiw","PGE Budowlani Łódź","LOTTO Chemik Police",3,1]
 ]}
