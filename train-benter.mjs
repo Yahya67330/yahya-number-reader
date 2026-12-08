@@ -32,7 +32,7 @@ export function prepare(races) {
       const live = runners.map(x => (x.o > 1 ? x.o : null));
       const qLive = live.filter(Boolean).length === runners.length ? B.marketProbs(live) : null;
       const top5 = race.arr.flat().slice(0, 5);
-      rows.push({ d: race.d, X, win, q, qLive, final: runners.map(x => (x.o > 1 ? x.o : x.or > 1 ? x.or : null)), ref: odds, nums: runners.map(x => x.n), top5, quinte: !!race.q });
+      rows.push({ d: race.d, X, win, q, qLive, final: runners.map(x => (x.o > 1 ? x.o : x.or > 1 ? x.or : null)), ref: odds, liveOdds: live, nums: runners.map(x => x.n), top5, quinte: !!race.q });
     }
     // mise à jour des tables après la journée
     for (const race of batch) {
@@ -48,6 +48,31 @@ export function prepare(races) {
     }
   }
   return { rows, jockeys, trainers };
+}
+
+/* Biais favori/outsider : cherche l'exposant tau qui maximise la vraisemblance du marché seul
+   sur la tranche de combinaison B (jamais utilisée pour le test). oddsOf(r) = cotes brutes.
+   Régularisé vers 1 : tau ≠ 1 n'est retenu que s'il bat nettement tau = 1 (marge relative),
+   sinon on garde 1 (aucune correction) pour ne pas dégrader le marché hors échantillon. */
+function fitTau(rows, oddsOf) {
+  const data = rows.map(r => oddsOf(r)).map((od, i) => ({ od, win: rows[i].win }))
+    .filter(x => x.od && x.od.filter(o => o > 1).length >= 2);
+  if (data.length < 50) return 1;
+  const llOf = tau => {
+    let ll = 0;
+    for (const x of data) { const q = B.marketProbs(x.od, tau); if (q) ll += Math.log(Math.max(1e-12, q[x.win])); }
+    return ll;
+  };
+  const base = llOf(1);
+  let best = 1, bestLL = base;
+  for (let tau = 0.7; tau <= 1.6001; tau += 0.05) {
+    if (Math.abs(tau - 1) < 1e-9) continue;
+    const ll = llOf(tau);
+    if (ll > bestLL) { bestLL = ll; best = tau; }
+  }
+  // garder 1 si le gain est négligeable (< 0,3 % de la log-vraisemblance) : évite le surajustement de tau
+  if (best !== 1 && (bestLL - base) / Math.abs(base) < 0.003) best = 1;
+  return Math.round(best * 100) / 100;
 }
 
 function fitAll(train, combine) {
@@ -79,19 +104,31 @@ function evaluate(test, m) {
   R.top5 = { races: t5.length, random: t5.reduce((a, r) => a + 25 / r.X.length, 0) / t5.length, market: overlap(r => r.q), combined: overlap(comb) };
   // Kelly : décision avec la cote de référence (connue avant la course), paiement à la cote finale.
   let bank = 100, staked = 0, ret = 0, bets = 0, wins = 0, peak = 100, dd = 0;
+  // CLV (closing line value) : la cote prise (référence) bat-elle la cote de clôture (au départ) ?
+  // Un CLV moyen positif et significatif valide l'avantage du modèle indépendamment du prélèvement du PMU.
+  let clvN = 0, clvPos = 0, clvSum = 0, clvSumSq = 0;
   for (const r of T) {
     const p = comb(r);
     const rows = p.map((pi, i) => ({ p: pi, odds: r.ref[i] }));
     const f = B.kelly(rows, 0.25, 0.25, 0.05);
+    const hasClose = r.liveOdds && r.liveOdds.filter(o => o > 1).length >= 2;
     f.forEach((fi, i) => {
       if (!fi) return;
       const st = bank * fi; bets++; staked += st; bank -= st;
       if (i === r.win) { const pay = st * (r.final[i] || r.ref[i]); ret += pay; bank += pay; wins++; }
+      const take = r.ref[i], close = hasClose ? r.liveOdds[i] : null;
+      if (take > 1 && close > 1) { const clv = take / close - 1; clvN++; if (clv > 0) clvPos++; clvSum += clv; clvSumSq += clv * clv; }
     });
     peak = Math.max(peak, bank); dd = Math.max(dd, (peak - bank) / peak);
   }
   R.kelly = { fraction: 0.25, bets, wins, staked: Math.round(staked * 100) / 100, returned: Math.round(ret * 100) / 100,
     roi: staked ? (ret - staked) / staked : 0, bankroll: Math.round(bank * 100) / 100, maxDrawdown: dd };
+  if (clvN >= 1) {
+    const mean = clvSum / clvN, variance = clvN > 1 ? Math.max(0, (clvSumSq - clvN * mean * mean) / (clvN - 1)) : 0;
+    const se = clvN > 1 ? Math.sqrt(variance / clvN) : 0;
+    R.clv = { bets: clvN, positive: clvPos, posRate: clvPos / clvN, mean: mean,
+      t: se > 0 ? mean / se : 0 };
+  }
   // mesures avec les cotes en direct (dernière cote PMU avant le départ)
   const TL = test.filter(r => r.qLive);
   if (TL.length) {
@@ -132,8 +169,18 @@ export function train(races) {
   const { rows, jockeys, trainers } = prepare(races);
   if (rows.length < 200) throw new Error("Not enough archived races to train (" + rows.length + ").");
   const a = Math.floor(rows.length * 0.6), b = Math.floor(rows.length * 0.8);
+  // Correction du biais favori/outsider : exposant calibré sur la tranche B (cotes de référence et cotes du départ).
+  const tauRef = fitTau(rows.slice(a, b), r => r.ref);
+  const tauLive = fitTau(rows.slice(a, b).filter(r => r.liveOdds && r.liveOdds.filter(o => o > 1).length >= 2), r => r.liveOdds);
+  const oddsBias = { ref: tauRef, live: tauLive };
+  // Même condition que prepare() : une probabilité de marché n'est calculée que si TOUS les partants ont une cote.
+  rows.forEach(r => {
+    r.q = r.ref && r.ref.length && r.ref.every(o => o > 1) ? B.marketProbs(r.ref, tauRef) : null;
+    r.qLive = r.liveOdds && r.liveOdds.length && r.liveOdds.every(o => o > 1) ? B.marketProbs(r.liveOdds, tauLive) : null;
+  });
   const evalModel = fitAll(rows.slice(0, a), rows.slice(a, b));
   const metrics = evaluate(rows.slice(b), evalModel);
+  metrics.oddsBias = oddsBias;
   const c = Math.floor(rows.length * 0.8);
   const final = fitAll(rows.slice(0, c), rows.slice(c));
   const keep = t => Object.fromEntries(Object.entries(t).filter(([, e]) => e[1] >= 8).map(([k, e]) => [k, e]));
@@ -147,6 +194,7 @@ export function train(races) {
     beta: Math.round(final.beta * 10000) / 10000,
     alphaLive: Math.round(final.alphaLive * 10000) / 10000,
     betaLive: Math.round(final.betaLive * 10000) / 10000,
+    oddsBias,
     metrics,
     jockeys: keep(jockeys),
     trainers: keep(trainers),

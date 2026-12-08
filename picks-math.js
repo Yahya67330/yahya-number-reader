@@ -151,6 +151,18 @@
 
   function argmax(a) { let i = 0; a.forEach((x, j) => { if (x > a[i]) i = j; }); return i; }
 
+  /* Intervalle de confiance de Wilson (score) pour une proportion hits/n.
+     Mieux adapté que l'intervalle normal aux petits échantillons et aux taux proches de 0 ou 1 :
+     il reste dans [0, 1] et s'élargit quand n est faible. z = 1,96 → 95 %. */
+  function wilson(hits, n, z) {
+    if (!(n > 0)) return null;
+    z = Number.isFinite(z) ? z : 1.96;
+    const p = hits / n, z2 = z * z, d = 1 + z2 / n;
+    const centre = (p + z2 / (2 * n)) / d;
+    const half = (z * Math.sqrt((p * (1 - p) + z2 / (4 * n)) / n)) / d;
+    return { p, lo: Math.max(0, centre - half), hi: Math.min(1, centre + half), half: half };
+  }
+
   /* entries : [{probs, winner}] → bilan de précision des choix du consensus. */
   function trackRecord(entries) {
     const done = (entries || []).filter(e => e.winner >= 0);
@@ -351,5 +363,5 @@
     return { lh: Math.round(best.lh * 100) / 100, la: Math.round(best.la * 100) / 100, top: grid.slice(0, 3) };
   }
 
-  return { WL, WL_GROUP, winModel, GOALS, goalsProbs, devigPower, median, consensus, teamTokens, sameTeam, parseEvent, consensusFromRecords, resultIndex, brier, argmax, trackRecord, ELO, eloProbs, eloModel, scoreModel };
+  return { WL, WL_GROUP, winModel, GOALS, goalsProbs, devigPower, median, consensus, teamTokens, sameTeam, parseEvent, consensusFromRecords, resultIndex, brier, argmax, wilson, trackRecord, ELO, eloProbs, eloModel, scoreModel };
 });

@@ -44,14 +44,15 @@ try{localStorage.setItem(SKEY,JSON.stringify(s))}catch(e){}}
 function paintMetrics(){
 const box=$("bk-metrics");if(!box)return;
 if(!MODEL){box.innerHTML=MODEL_ERR?'<p class="why">'+E(MODEL_ERR)+'</p>':"";return}
-const m=MODEL.metrics,k=m.kelly;
+const m=MODEL.metrics,k=m.kelly,cl=m.clv;
 const kpi=(v,l)=>'<div class="kpi"><b>'+v+'</b><span>'+E(l)+'</span></div>';
 box.innerHTML='<div class="kpis">'+
 (m.live?kpi(pct(m.live.winnerHit.combined),L("winner found (Benter, live odds)","gagnant trouvé (Benter, cotes en direct)")):"")+
 kpi(pct(m.winnerHit.combined),L("winner found (morning odds)","gagnant trouvé (cotes du matin)"))+
 kpi(pct(m.winnerHit.market),L("favourite wins","le favori gagne"))+
 kpi(m.top5.combined.toFixed(2)+"/5",L("Benter top 5 in the first 5","top 5 Benter dans les 5 premiers"))+
-kpi((k.roi>=0?"+":"")+pct(k.roi),L("Kelly 25% ROI (test)","rendement Kelly 25 % (test)"))+'</div>'+
+kpi((k.roi>=0?"+":"")+pct(k.roi),L("Kelly 25% ROI (test)","rendement Kelly 25 % (test)"))+
+(cl?kpi(pct(cl.posRate,0),L("Kelly bets that beat the closing odds","paris Kelly battant la cote de clôture")):"")+'</div>'+
 '<details><summary>'+E(L("How precise is it? (measured on "+m.withOdds+" unseen races)","Quelle précision ? (mesurée sur "+m.withOdds+" courses jamais vues)"))+'</summary>'+
 '<table class="calib"><thead><tr><th></th><th>'+E(L("Random","Hasard"))+'</th><th>'+E(L("Odds only","Cotes seules"))+'</th><th>'+E(L("Model only","Modèle seul"))+'</th><th>Benter</th></tr></thead><tbody>'+
 '<tr><td>'+E(L("Winner found","Gagnant trouvé"))+'</td><td>'+pct(m.winnerHit.random)+'</td><td>'+pct(m.winnerHit.market)+'</td><td>'+pct(m.winnerHit.fundamental)+'</td><td><b>'+pct(m.winnerHit.combined)+'</b></td></tr>'+
@@ -61,10 +62,12 @@ kpi((k.roi>=0?"+":"")+pct(k.roi),L("Kelly 25% ROI (test)","rendement Kelly 25 % 
 '</tbody></table>'+
 '<p class="why">'+E(L("Test period "+m.period.join(" → ")+", races the model never saw. Benter’s criterion: the combined fit must beat the odds-only fit. Kelly 25% simulation (decision on the reference odds, paid at the final odds): "+k.bets+" bets, "+k.wins+" won, bankroll 100 → "+k.bankroll+", worst drawdown "+pct(k.maxDrawdown,0)+". PMU pools keep about 15–25% of stakes, so a positive long-run return is rare; past results do not guarantee future ones.",
 "Période de test "+m.period.join(" → ")+", sur des courses que le modèle n’a jamais vues. Critère de Benter : l’ajustement combiné doit battre celui des cotes seules. Simulation Kelly 25 % (décision sur la cote de référence, paiement à la cote finale) : "+k.bets+" paris, "+k.wins+" gagnés, bankroll 100 → "+k.bankroll+", pire baisse "+pct(k.maxDrawdown,0)+". Le PMU prélève environ 15 à 25 % des mises : un rendement positif durable est rare, et les résultats passés ne garantissent rien."))+'</p>'+
+(cl?'<p class="why"><b>'+E(L("Closing line value (CLV) — profitability test. ","Valeur à la clôture (CLV) — test de rentabilité. "))+'</b>'+E(L("For each Kelly bet it compares the odds taken (reference) with the odds at the off. Beating the close means the money came in for that runner afterwards: over the long run it is the recognised sign of a real edge, independent of the PMU takeout that drags the raw return down. Over the "+cl.bets+" Kelly bets, "+pct(cl.posRate,0)+" beat the closing odds, average CLV "+(cl.mean>=0?"+":"")+pct(cl.mean)+" (t = "+cl.t.toFixed(1)+"). A positive CLV with t above about 2 validates the Benter + Kelly selections even when the net return stays negative.",
+"Pour chaque pari Kelly, on compare la cote prise (référence) à la cote au départ. Battre la clôture signifie que les mises sont venues sur ce partant ensuite : sur la durée, c’est le signe reconnu d’un vrai avantage, indépendant du prélèvement du PMU qui plombe le rendement brut. Sur les "+cl.bets+" paris Kelly, "+pct(cl.posRate,0)+" battent la cote de clôture, CLV moyen "+(cl.mean>=0?"+":"")+pct(cl.mean)+" (t = "+cl.t.toFixed(1)+"). Un CLV positif avec t supérieur à environ 2 valide la partie Benter + Kelly même quand le rendement net reste négatif."))+'</p>':"")+
 '<p class="why">'+E(L("Calibrated on "+MODEL.races+" French races ("+MODEL.period.join(" → ")+"), updated daily. Weights: α "+MODEL.alpha+" (model) · β "+MODEL.beta+" (odds).","Calibré sur "+MODEL.races+" courses françaises ("+MODEL.period.join(" → ")+"), mis à jour chaque jour. Poids : α "+MODEL.alpha+" (modèle) · β "+MODEL.beta+" (cotes)."))+'</p></details>'}
 
 /* Partant de races.json → format du modèle (identique à l'archive). */
-function toModel(x){return {n:x.n,name:x.name,o:x.odds,or:x.odds>1?x.odds:x.oddsRef,ref:x.oddsRef,m:x.music,nc:x.nc,nv:x.nv,npl:x.npl,g:x.g,gy:x.gy,a:x.age,s:x.sex,j:x.jockey,t:x.trainer,df:x.df,hd:x.hd,av:x.av}}
+function toModel(x){return {n:x.n,name:x.name,o:x.odds,or:x.odds>1?x.odds:x.oddsRef,ref:x.oddsRef,m:x.music,nc:x.nc,nv:x.nv,npl:x.npl,g:x.g,gy:x.gy,gp:x.gp,a:x.age,s:x.sex,j:x.jockey,t:x.trainer,df:x.df,hd:x.hd,c:x.c,av:x.av}}
 function currentRace(){
 try{const u=RU[+$("rnsel").value],c=u&&u.courses[+$("rcsel").value];return c?{u,c}:null}catch(e){return null}}
 

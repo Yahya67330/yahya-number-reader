@@ -15,6 +15,8 @@ const FR=()=>document.documentElement.lang==="fr";
 const L=(en,fr)=>FR()?fr:en;
 const E=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct=x=>Math.round(x*100)+"%";
+/* Intervalle de confiance à 95 % (Wilson) d'un taux de réussite mesuré sur n matchs, pour signaler les petits échantillons. */
+const ciTxt=(rate,n)=>{const w=P&&P.wilson?P.wilson(Math.round(rate*n),n):null;return w?" ["+pct(w.lo)+"–"+pct(w.hi)+"]":"";};
 const num=(x,d=1)=>FR()?x.toFixed(d).replace(".",","):x.toFixed(d);
 const WINDOW_DAYS=3,VALUE_EDGE=0.05;
 const addDays=(d,n)=>{const t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
@@ -163,8 +165,8 @@ function otherWhy(x){
 const m=x.m,r=x.pr.win,team=x.i===0?m.h:m.a,lines=[];
 lines.push(L("Elo strength (from past results): "+m.h+" "+r.ratings[0]+" ("+r.games[0]+" matches) vs "+m.a+" "+r.ratings[1]+" ("+r.games[1]+" matches), home side favoured slightly.",
 "Force Elo (tirée des anciens résultats) : "+m.h+" "+r.ratings[0]+" ("+r.games[0]+" matchs) contre "+m.a+" "+r.ratings[1]+" ("+r.games[1]+" matchs), léger avantage à domicile."));
-lines.push(L("Measured: when this model was this confident in this sport, it was right "+pct(r.measured.rate)+" of the time ("+r.measured.n+" past matches, predicted before each match).",
-"Mesuré : quand ce modèle donnait ce niveau de confiance dans ce sport, il avait raison "+pct(r.measured.rate)+" du temps ("+r.measured.n+" matchs passés, prédits avant chaque match)."));
+lines.push(L("Measured: when this model was this confident in this sport, it was right "+pct(r.measured.rate)+ciTxt(r.measured.rate,r.measured.n)+" of the time ("+r.measured.n+" past matches, predicted before each match; the bracket is the 95% confidence interval).",
+"Mesuré : quand ce modèle donnait ce niveau de confiance dans ce sport, il avait raison "+pct(r.measured.rate)+ciTxt(r.measured.rate,r.measured.n)+" du temps ("+r.measured.n+" matchs passés, prédits avant chaque match ; entre crochets, l’intervalle de confiance à 95 %)."));
 if(r.sport)lines.push(L("All matches in this sport: "+pct(r.sport.rate)+" winners found.","Tous les matchs de ce sport : "+pct(r.sport.rate)+" de vainqueurs trouvés."));
 const g=gematria(team,m.date);if(g){lines.push(g);lines.push(NUM_NOTE())}
 return lines}
@@ -210,7 +212,7 @@ return '<p class="why">'+E(L("Matches from "+d+" to "+addDays(d,WINDOW_DAYS-1)+"
 /* ===== Courses ===== */
 let MODEL=null,MODEL_P=null;
 const loadModel=()=>MODEL_P||(MODEL_P=fetch("benter-model.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(m=>MODEL=m).catch(()=>null));
-function toModel(x){return {n:x.n,name:x.name,o:x.odds,or:x.odds>1?x.odds:x.oddsRef,ref:x.oddsRef,m:x.music,nc:x.nc,nv:x.nv,npl:x.npl,g:x.g,gy:x.gy,a:x.age,s:x.sex,j:x.jockey,t:x.trainer,df:x.df,hd:x.hd,av:x.av}}
+function toModel(x){return {n:x.n,name:x.name,o:x.odds,or:x.odds>1?x.odds:x.oddsRef,ref:x.oddsRef,m:x.music,nc:x.nc,nv:x.nv,npl:x.npl,g:x.g,gy:x.gy,gp:x.gp,a:x.age,s:x.sex,j:x.jockey,t:x.trainer,df:x.df,hd:x.hd,c:x.c,av:x.av}}
 /* Meilleur cheval : premier de l'ordre Benter. rs = partants au format du modèle (races.json → toModel, ou archive). */
 function bestOf(rs,race,model,d){
 if(rs.length<2||!B||!model)return null;
@@ -323,7 +325,7 @@ box.innerHTML='<h3>'+E(L("Model prediction","Prédiction du modèle"))+'</h3><p 
 rows.map(({m,r})=>{const fav=r.p>=0.5?m.h:m.a,p=Math.max(r.p,1-r.p),c=cls(r),best=c!=="conf-lo"&&r.measured.rate>=MIN_RATE;
 const res=NP.resultOf(m),ok=res<0?"":' · <span class="'+((res===0)===(r.p>=0.5)?"hit":"miss")+'">'+E(m.hs+"–"+m.as+((res===0)===(r.p>=0.5)?" ✓":" ✗"))+'</span>';
 return '<li class="'+c+'">'+(best?'<span class="bp-sign">$</span>':"")+'<b>'+E(m.h+" v "+m.a)+'</b>'+(m.comp?' <span class="pred-src">'+E(m.comp)+'</span>':"")+
-'<div class="call"><span class="'+c+'">'+E(L(fav+" to win",fav+" gagne")+" · "+pct(p))+'</span><span class="pred-src">'+E(r.reliable&&r.measured?L("right ","réussi ")+pct(r.measured.rate)+L(" of the time"," du temps"):L("few past matches: unreliable","peu de matchs connus : peu fiable"))+'</span>'+ok+'</div></li>'}).join("")+'</ul>'}
+'<div class="call"><span class="'+c+'">'+E(L(fav+" to win",fav+" gagne")+" · "+pct(p))+'</span><span class="pred-src">'+E(r.reliable&&r.measured?L("right ","réussi ")+pct(r.measured.rate)+ciTxt(r.measured.rate,r.measured.n)+L(" of the time"," du temps"):L("few past matches: unreliable","peu de matchs connus : peu fiable"))+'</span>'+ok+'</div></li>'}).join("")+'</ul>'}
 window.NumberReaderBest={sportsPred,equationMarkup,score19,npLine,nonRunners,compareMarkup,VALUE_EDGE,confClass,legend,explain,sportsPicks,sportItem,bestOf,bestHorse,horseLine,toModel,loadModel,racesFile,openRace,addDays,lgName};
 
 /* ===== Rendu ===== */

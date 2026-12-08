@@ -14,17 +14,17 @@
   "use strict";
 
   const FEATURES = [
-    "form", "formBest", "formDq", "formStarts", "winRate", "placeRate", "earnPerStart", "earnYear",
-    "age", "female", "handicap", "unshod", "trainerOpinion", "jockeyRate", "trainerRate", "debut"
+    "form", "formBest", "formDq", "formStarts", "winRate", "placeRate", "earnPerStart", "earnYear", "earnPrev",
+    "age", "female", "handicap", "draw", "unshod", "trainerOpinion", "jockeyRate", "trainerRate", "debut"
   ];
   const LABELS = {
     en: { form: "recent form", formBest: "best recent finish", formDq: "recent disqualifications", formStarts: "recent runs",
-      winRate: "career win rate", placeRate: "career place rate", earnPerStart: "earnings per start", earnYear: "earnings this year",
-      age: "age", female: "mare", handicap: "distance handicap", unshod: "unshod (trot)", trainerOpinion: "trainer’s opinion",
+      winRate: "career win rate", placeRate: "career place rate", earnPerStart: "earnings per start", earnYear: "earnings this year", earnPrev: "earnings last year",
+      age: "age", female: "mare", handicap: "distance handicap", draw: "draw / rail (flat)", unshod: "unshod (trot)", trainerOpinion: "trainer’s opinion",
       jockeyRate: "jockey/driver win rate", trainerRate: "trainer win rate", debut: "first run" },
     fr: { form: "forme récente", formBest: "meilleure place récente", formDq: "disqualifications récentes", formStarts: "courses récentes",
-      winRate: "taux de victoire en carrière", placeRate: "taux de places en carrière", earnPerStart: "gains par course", earnYear: "gains de l’année",
-      age: "âge", female: "femelle", handicap: "recul (handicap de distance)", unshod: "déferré (trot)", trainerOpinion: "avis de l’entraîneur",
+      winRate: "taux de victoire en carrière", placeRate: "taux de places en carrière", earnPerStart: "gains par course", earnYear: "gains de l’année", earnPrev: "gains de l’an dernier",
+      age: "âge", female: "femelle", handicap: "recul (handicap de distance)", draw: "corde / position (plat)", unshod: "déferré (trot)", trainerOpinion: "avis de l’entraîneur",
       jockeyRate: "réussite du jockey/driver", trainerRate: "réussite de l’entraîneur", debut: "inédit" }
   };
 
@@ -74,9 +74,11 @@
       placeRate: shrink(r.npl, nc, 0.35, 5),
       earnPerStart: Math.log1p((Number(r.g) || 0) / Math.max(nc, 1) / 100),
       earnYear: Math.log1p((Number(r.gy) || 0) / 100),
+      earnPrev: Math.log1p((Number(r.gp) || 0) / 100),
       age: Number(r.a) || null,
       female: /FEM|JUM/.test(sex) ? 1 : 0,
       handicap: Number.isFinite(hd) && Number.isFinite(dist) && hd > dist ? (hd - dist) / 25 : 0,
+      draw: Number.isFinite(Number(r.c)) && Number(r.c) > 0 ? Number(r.c) : null,
       unshod: /ANTERIEURS_POSTERIEURS|4/.test(df) ? 2 : /DEFERRE/.test(df) ? 1 : 0,
       trainerOpinion: av === "POSITIF" ? 1 : av === "NEGATIF" ? -1 : 0,
       jockeyRate: table(stats && stats.jockeys, r.j),
@@ -105,14 +107,19 @@
   }
   const dot = (w, x) => w.reduce((a, wi, i) => a + wi * x[i], 0);
 
-  /* Probabilités du marché sans marge (cotes PMU : la marge est le prélèvement du pari mutuel). */
-  function marketProbs(odds) {
+  /* Probabilités du marché sans marge (cotes PMU : la marge est le prélèvement du pari mutuel).
+     tau > 1 corrige le biais favori/outsider du pari mutuel : les gros outsiders sont surjoués, donc leur
+     probabilité implicite (1/cote) est gonflée. On élève les probabilités implicites à la puissance tau puis
+     on renormalise : les favoris remontent, les outsiders baissent. tau = 1 → simple normalisation (sans correction).
+     tau est calibré hors échantillon par train-benter.mjs (model.oddsBias). */
+  function marketProbs(odds, tau) {
     const inv = odds.map(o => (Number.isFinite(o) && o > 1 ? 1 / o : null));
     const known = inv.filter(x => x != null);
     if (known.length < 2) return null;
     const fill = Math.min(...known) / 2; // un partant sans cote est traité comme un outsider
-    const v = inv.map(x => (x == null ? fill : x)), t = v.reduce((a, b) => a + b, 0);
-    return v.map(x => x / t);
+    const t = Number.isFinite(tau) && tau > 0 ? tau : 1;
+    const v = inv.map(x => Math.pow(x == null ? fill : x, t)), s = v.reduce((a, b) => a + b, 0);
+    return v.map(x => x / s);
   }
 
   /* Prédiction pour une course. model = contenu de benter-model.json.
@@ -123,16 +130,18 @@
     const X = raceMatrix(runners, race, model);
     const s = X.map(x => dot(model.w, x));
     const fund = softmax(s);
+    // cotes en direct (cote PMU du moment) : réglage et correction de biais calibrés près du départ ; sinon cotes du matin
+    const live = o.live !== undefined ? !!o.live : runners.every(r => r.o > 1 && r.or === r.o);
+    const bias = model.oddsBias || {};
+    const tau = live && Number.isFinite(bias.live) ? bias.live : Number.isFinite(bias.ref) ? bias.ref : 1;
     const odds = runners.map(r => (Number.isFinite(r.or) && r.or > 1 ? r.or : Number.isFinite(r.o) && r.o > 1 ? r.o : null));
-    const q = marketProbs(odds);
+    const q = marketProbs(odds, tau);
     let comb = fund;
     if (q) {
       if (Number.isFinite(o.lambda)) {
         const l = Math.max(0, Math.min(1, o.lambda));
         comb = softmax(q.map((qi, i) => (1 - l) * Math.log(qi) + l * Math.log(fund[i])));
       } else {
-        // cotes en direct (cote PMU du moment) : réglage calibré sur les cotes du départ ; sinon cotes du matin
-        const live = o.live !== undefined ? !!o.live : runners.every(r => r.o > 1 && r.or === r.o);
         const a = live && Number.isFinite(model.alphaLive) ? model.alphaLive : model.alpha;
         const b = live && Number.isFinite(model.betaLive) ? model.betaLive : model.beta;
         comb = softmax(s.map((si, i) => a * si + b * Math.log(q[i])));

@@ -56,8 +56,10 @@ const runner = p => ({
   npl: p.nombrePlaces ?? null,
   g: p.gainsParticipant ? p.gainsParticipant.gainsCarriere ?? null : null,
   gy: p.gainsParticipant ? p.gainsParticipant.gainsAnneeEnCours ?? null : null,
+  gp: p.gainsParticipant ? p.gainsParticipant.gainsAnneePrecedente ?? null : null,
   df: p.deferre || "",
   hd: p.handicapDistance ?? null,
+  c: p.placeCorde ?? null,
   av: p.avisEntraineur || "",
 });
 
