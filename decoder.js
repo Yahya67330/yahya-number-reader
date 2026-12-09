@@ -8,7 +8,7 @@ window.addEventListener("unhandledrejection",e=>{const m=e.reason&&e.reason.mess
 (function(){
 const html=`<div class="card full" id="dc-card">
   <h3>Match decoder sheet</h3>
-  <p class="note">Every game of the selected date is listed with its prediction (bookmaker consensus or Elo model). Open a game to build its numerology sheet: the actors (teams, coaches, referee and each side's line-up, loaded automatically for this match with real shirt numbers once the teams are announced, about an hour before kickoff), their dates and shirt numbers, gematria, prime/triangular ranks (e.g. 73 = 21st prime), concatenations (a player born 2/10 → 210) and a test against random numbers. Likely scorers are flagged automatically when their shirt number or age resonates with today's keys (e.g. a day 22 lights up a no. 11/22/33). Add goal minutes and career totals in “Extra target numbers”, and any extra names in “Scorers to check”. The numerology part does not change the prediction.</p>
+  <p class="note">Every game of the selected date is listed with its prediction (bookmaker consensus or Elo model). Open a game to build its numerology sheet: the actors (teams, coaches, referee and each side's line-up, loaded automatically for this match with real shirt numbers once the teams are announced, about an hour before kickoff), their dates and shirt numbers, gematria, prime/triangular ranks (e.g. 73 = 21st prime), concatenations (a player born 2/10 → 210) and a test against random numbers. Likely scorers are flagged automatically when their shirt number or age resonates with the keys of the day shown (day, month and digit root of its date — these update every time you change the date; e.g. a day 22 lights up a no. 11/22/33). Add goal minutes and career totals in “Extra target numbers”, and any extra names in “Scorers to check”. The numerology part does not change the prediction.</p>
   <label for="dc-match" hidden>Game of the day</label>
   <select id="dc-match" hidden><option value="">Loading…</option></select>
   <p class="note" id="dc-status" aria-live="polite"></p>
@@ -167,7 +167,7 @@ async function loadLineup(m){
 if(!m)return[];
 const eid=String(m.id||"").split("-").pop(),path=ESPN_SOCCER[m.lg];
 if(!path||!/^\d+$/.test(eid))return[];
-if(LCACHE[eid])return LCACHE[eid];
+if(LCACHE[eid]&&LCACHE[eid].length)return LCACHE[eid];// on ne garde pas en cache une compo vide : elle sera rechargée quand elle sera publiée
 try{
 const r=await fetch("https://site.api.espn.com/apis/site/v2/sports/"+path+"/summary?event="+eid);
 if(!r.ok)return[];
@@ -175,7 +175,7 @@ const d=await r.json(),out=[];
 (d.rosters||[]).forEach(t=>{const team=t.team&&(t.team.displayName||t.team.name||t.team.shortDisplayName)||"";
 (t.roster||[]).forEach(p=>{const name=p.athlete&&(p.athlete.displayName||p.athlete.fullName||p.athlete.shortName),nb=p.jersey;
 if(name&&/^\d{1,3}$/.test(String(nb)))out.push({name:String(name),team:String(team),number:String(nb)})})});
-LCACHE[eid]=out;return out;
+if(out.length)LCACHE[eid]=out;return out;
 }catch(e){return[]}
 }
 // Charge automatiquement la compo de la rencontre i, puis recalcule sa fiche avec les vrais numéros.
@@ -315,7 +315,7 @@ const p=g("fin").value.split("\n")[0].split(/\s+(?:vs?\.?|-|–|—)\s+/i),k=MS.
 await batch();prefetch();
 }
 g("dc-match").onchange=autofill;g("dc-score").addEventListener("input",()=>{SCORE_DIRTY=!!g("dc-score").value.trim()});["lang-en","lang-fr"].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener("click",()=>{if(MS.length)batch()})});
-document.getElementById("date").addEventListener("change",loadMatches);
+document.getElementById("date").addEventListener("change",()=>{LINEUP=[];LINEUP_KEY="";loadMatches()});
 document.getElementById("t-a").addEventListener("click",()=>{if(!MS.length)loadMatches()});
 loadMatches();
 g("dc-run").onclick=()=>MS.length?batch():loadMatches();
