@@ -8,7 +8,7 @@ window.addEventListener("unhandledrejection",e=>{const m=e.reason&&e.reason.mess
 (function(){
 const html=`<div class="card full" id="dc-card">
   <h3>Match decoder sheet</h3>
-  <p class="note">Every game of the selected date is listed with its prediction (bookmaker consensus or Elo model). Open a game to build its numerology sheet: the actors (teams, coaches, referee and your saved players), their dates and shirt numbers, gematria, prime/triangular ranks (e.g. 73 = 21st prime), concatenations (a player born 2/10 → 210) and a test against random numbers. Add goal minutes and career totals in “Extra target numbers”, and candidate scorers (name, shirt number, age) to flag those whose number or age resonates with today’s keys. The numerology part does not change the prediction.</p>
+  <p class="note">Every game of the selected date is listed with its prediction (bookmaker consensus or Elo model). Open a game to build its numerology sheet: the actors (teams, coaches, referee and each side's line-up, loaded automatically for this match with real shirt numbers once the teams are announced, about an hour before kickoff), their dates and shirt numbers, gematria, prime/triangular ranks (e.g. 73 = 21st prime), concatenations (a player born 2/10 → 210) and a test against random numbers. Likely scorers are flagged automatically when their shirt number or age resonates with today's keys (e.g. a day 22 lights up a no. 11/22/33). Add goal minutes and career totals in “Extra target numbers”, and any extra names in “Scorers to check”. The numerology part does not change the prediction.</p>
   <label for="dc-match" hidden>Game of the day</label>
   <select id="dc-match" hidden><option value="">Loading…</option></select>
   <p class="note" id="dc-status" aria-live="polite"></p>
@@ -88,6 +88,9 @@ o.push(ln)})}
 const roster=(()=>{try{return JSON.parse(localStorage.getItem("nreader-football-roster")||"[]")}catch(e){return[]}})();
 const ht=g("dc-home").value,awt=g("dc-away").value;
 const PLY=(Array.isArray(roster)?roster:[]).filter(p=>p&&p.name&&(ht&&same(p.team,ht)||awt&&same(p.team,awt)));
+// Compo officielle chargée automatiquement pour CETTE rencontre (vrais numéros de maillot, ESPN).
+if(LINEUP.length&&LINEUP_KEY===nrm(ht)+"|"+nrm(awt)+"|"+date){const have=new Set(PLY.map(p=>nrm(p.name)));
+LINEUP.forEach(p=>{if(p&&p.name&&!have.has(nrm(p.name))){PLY.push(p);have.add(nrm(p.name))}})}
 if(PLY.length){o.push("",L("PLAYERS","JOUEURS"));PLY.slice(0,50).forEach(p=>{
 let ln="  "+p.name+(p.number?" n°"+p.number:"")+" ("+p.team+")";
 if(/^\d{1,6}$/.test(String(p.number))){const nb=+p.number;if(nb>0){add(p.name+" shirt no.",nb);ln+=" : "+L("shirt ","maillot ")+nb}}
@@ -155,6 +158,37 @@ const mem=()=>{try{return JSON.parse(localStorage.getItem(CK)||"{}")||{}}catch(e
 function saveCoach(){const c=g("dc-coach").value.trim();if(!c)return;const t=g("dc-cteam").value==="h"?g("dc-home").value:g("dc-away").value;if(!t)return;
 const M=mem();M[nk(t)]={coach:c,birth:g("dc-cb").value};try{localStorage.setItem(CK,JSON.stringify(M))}catch(e){}}
 const lastOf=a=>a.reduce((b,x)=>!b||x.d>b.d?x:b,null);
+// ===== Compositions automatiques (ESPN, avec numéros de maillot) =====
+// Les lineups ESPN n'apparaissent qu'à l'approche du coup d'envoi (≈1 h avant) et restent après le match.
+const ESPN_SOCCER={ligue1:"soccer/fra.1",coupe_de_france:"soccer/fra.coupe_de_france",pl:"soccer/eng.1",fa_cup:"soccer/eng.fa",seriea:"soccer/ita.1",coppa_italia:"soccer/ita.coppa_italia",bundesliga:"soccer/ger.1",dfb_pokal:"soccer/ger.dfb_pokal",laliga:"soccer/esp.1",copa_del_rey:"soccer/esp.copa_del_rey",ligue2:"soccer/fra.2",bundesliga2:"soccer/ger.2",championship:"soccer/eng.2",laliga2:"soccer/esp.2",superlig:"soccer/tur.1",ucl:"soccer/uefa.champions",uel:"soccer/uefa.europa",uecl:"soccer/uefa.europa.conf"};
+let LINEUP=[],LINEUP_KEY="";
+const LCACHE={};
+async function loadLineup(m){
+if(!m)return[];
+const eid=String(m.id||"").split("-").pop(),path=ESPN_SOCCER[m.lg];
+if(!path||!/^\d+$/.test(eid))return[];
+if(LCACHE[eid])return LCACHE[eid];
+try{
+const r=await fetch("https://site.api.espn.com/apis/site/v2/sports/"+path+"/summary?event="+eid);
+if(!r.ok)return[];
+const d=await r.json(),out=[];
+(d.rosters||[]).forEach(t=>{const team=t.team&&(t.team.displayName||t.team.name||t.team.shortDisplayName)||"";
+(t.roster||[]).forEach(p=>{const name=p.athlete&&(p.athlete.displayName||p.athlete.fullName||p.athlete.shortName),nb=p.jersey;
+if(name&&/^\d{1,3}$/.test(String(nb)))out.push({name:String(name),team:String(team),number:String(nb)})})});
+LCACHE[eid]=out;return out;
+}catch(e){return[]}
+}
+// Charge automatiquement la compo de la rencontre i, puis recalcule sa fiche avec les vrais numéros.
+async function ensureLineup(i){
+const m=MS[i];if(!m)return;
+const key=nrm(m.h)+"|"+nrm(m.a)+"|"+keys().d;
+if(LINEUP_KEY===key&&LINEUP.length)return;
+const lu=await loadLineup(m);
+if(!lu.length||keys().d!==key.split("|").pop())return;
+LINEUP=lu;LINEUP_KEY=key;
+SHEETS.delete(i);
+sheet(i);
+}
 function autofill(){
 const m=MS[+g("dc-match").value];if(!m)return;
 const d=keys().d,h=m.h,a=m.a;g("dc-home").value=h;g("dc-away").value=a;
@@ -224,7 +258,7 @@ const tip=pr?' <span class="pred-src">'+esc(lab[k]+" "+Math.round(pr.probs[k]*10
 return '<details class="card" data-i="'+i+'"><summary><b>'+esc((m.t?m.t+" ":"")+m.h+" v "+m.a)+'</b> <span class="vals">'+esc(lgnA(m.lg))+'</span>'+tip+'</summary>'+
 (pr&&window.NumberReaderPredict.markup?window.NumberReaderPredict.markup(pr,m):"")+
 '<div class="why dc-top"></div><pre class="why dc-pre" style="white-space:pre-wrap;font:13px/1.55 ui-monospace,monospace">'+esc(L("Building the sheet…","Calcul de la fiche…"))+'</pre></details>'}).join("");
-box.querySelectorAll("details[data-i]").forEach(el=>el.addEventListener("toggle",()=>{if(el.open)setTimeout(()=>sheet(+el.dataset.i),0)}));
+box.querySelectorAll("details[data-i]").forEach(el=>el.addEventListener("toggle",()=>{if(el.open){const i=+el.dataset.i;setTimeout(()=>sheet(i),0);ensureLineup(i)}}));
 st.textContent=MS.length+L(" games for "," matchs pour le ")+d+L(". Sheets are built automatically in the background; tap a game to open it.",". Les fiches se calculent automatiquement en arrière-plan ; touchez un match pour l’ouvrir.");
 background();
 }
