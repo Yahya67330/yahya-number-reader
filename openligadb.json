@@ -2,7 +2,7 @@
  "source": "OpenLigaDB (https://www.openligadb.de)",
  "license": "ODbL 1.0",
  "licenseUrl": "https://www.openligadb.de/lizenz",
- "updated": "2026-12-09T03:41:11.760Z",
+ "updated": "2026-12-09T20:40:53.304Z",
  "matches": [
   {
    "id": "opendb-ucl-87469",
@@ -755,10 +755,10 @@
    "t": "18:45",
    "h": "Real Betis",
    "a": "Como 1907",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "opendb-ucl-87488",
@@ -767,10 +767,10 @@
    "t": "18:45",
    "h": "Slovan Bratislava",
    "a": "Shakhtar Donetsk",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "opendb-ucl-87490",

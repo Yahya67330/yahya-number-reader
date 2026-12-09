@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T03:41:37.304Z",
+ "updated": "2026-12-09T20:41:22.647Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -6702,10 +6702,10 @@
    "t": "02:00",
    "h": "Blues",
    "a": "Avalanche",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "nhl-401892888",
@@ -6714,10 +6714,10 @@
    "t": "02:00",
    "h": "Flames",
    "a": "Predators",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 6,
+   "as": 5,
+   "res": "H"
   },
   {
    "id": "nhl-401892889",
@@ -6738,10 +6738,10 @@
    "t": "03:30",
    "h": "Grizzlies",
    "a": "Spurs",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 91,
+   "as": 109,
+   "res": "A"
   },
   {
    "id": "nhl-401892890",
@@ -6750,10 +6750,10 @@
    "t": "04:00",
    "h": "Sharks",
    "a": "Kraken",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 4,
+   "res": "H"
   },
   {
    "id": "fivb-29135",
@@ -6762,10 +6762,10 @@
    "t": "14:00",
    "h": "VakifBank SK (TUR)",
    "a": "Al Ahly SC (EGY)",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "FIVB Volleyball Women's Club World Championship 2026"
   },
   {
@@ -6775,10 +6775,10 @@
    "t": "17:30",
    "h": "NEC Red Rockets Kawasaki (JPN)",
    "a": "Club Alianza Lima (PER)",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "FIVB Volleyball Women's Club World Championship 2026"
   },
   {
@@ -6788,10 +6788,10 @@
    "t": "18:45",
    "h": "Betis",
    "a": "Como",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "ucl-401915282",
@@ -6800,10 +6800,10 @@
    "t": "18:45",
    "h": "S Bratislava",
    "a": "Shakhtar",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "laliga-401882849",
@@ -6812,10 +6812,10 @@
    "t": "20:00",
    "h": "Rayo",
    "a": "Athletic",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 5,
+   "res": "A"
   },
   {
    "id": "championship-401880104",
@@ -6824,7 +6824,7 @@
    "t": "20:45",
    "h": "Derby",
    "a": "Bristol City",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6836,7 +6836,7 @@
    "t": "20:45",
    "h": "Lincoln City",
    "a": "Stoke",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6848,7 +6848,7 @@
    "t": "20:45",
    "h": "Preston",
    "a": "Portsmouth",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6860,7 +6860,7 @@
    "t": "21:00",
    "h": "Southampton",
    "a": "Burnley",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6872,7 +6872,7 @@
    "t": "21:00",
    "h": "Castellón",
    "a": "Eibar",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6884,7 +6884,7 @@
    "t": "21:00",
    "h": "FC Andorra",
    "a": "Mallorca",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6896,7 +6896,7 @@
    "t": "21:00",
    "h": "Granada",
    "a": "Tenerife",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6908,7 +6908,7 @@
    "t": "21:00",
    "h": "Arsenal",
    "a": "Real Madrid",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6920,7 +6920,7 @@
    "t": "21:00",
    "h": "Dortmund",
    "a": "Inter Milan",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6932,7 +6932,7 @@
    "t": "21:00",
    "h": "LASK Linz",
    "a": "Fenerbahce",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6944,7 +6944,7 @@
    "t": "21:00",
    "h": "Lens",
    "a": "Bodo/Glimt",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6956,7 +6956,7 @@
    "t": "21:00",
    "h": "Liverpool",
    "a": "FC Porto",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6968,7 +6968,7 @@
    "t": "21:00",
    "h": "PSV",
    "a": "Atlético",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6980,7 +6980,7 @@
    "t": "21:00",
    "h": "Stuttgart",
    "a": "Lille",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6992,7 +6992,7 @@
    "t": "21:00",
    "h": "SESI Volei Bauru (BRA)",
    "a": "Zhetysu VC (KAZ)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -7005,7 +7005,7 @@
    "t": "00:30",
    "h": "Osasco São Cristóvão Saúde (BRA)",
    "a": "Eczacıbaşı Peron Istanbul (TUR)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -8187,8 +8187,8 @@
    "lg": "nba",
    "date": "2026-12-12",
    "t": "02:00",
-   "h": "TBD",
-   "a": "TBD",
+   "h": "Celtics",
+   "a": "Spurs",
    "st": "pre",
    "hs": null,
    "as": null,
