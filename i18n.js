@@ -224,6 +224,7 @@
     ["Enter a player's team exactly as it appears in the match. Birthday, debut date, and age are optional; they are used by the sports matching filters below.", "Saisissez le nom de l’équipe exactement comme il apparaît dans le match. La date de naissance, la date des débuts et l’âge sont facultatifs; ils sont utilisés par les filtres sportifs ci-dessous."],
     ["Player name", "Nom du joueur"],
     ["Team", "Équipe"],
+    ["All teams", "Toutes les équipes"],
     ["Shirt number", "Numéro de maillot"],
     ["Age (optional)", "Âge (facultatif)"],
     ["Birthday (optional)", "Date de naissance (facultatif)"],

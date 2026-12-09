@@ -328,12 +328,20 @@ const rows=ms.map(m=>({m,r:W.predict(m.lg,m.h,m.a)})).filter(o=>o.r).sort((a,b)=
 if(!rows.length)return;
 const cls=r=>!r.reliable||!r.measured?"conf-lo":r.measured.rate>=0.8?"conf-hi":r.measured.rate>=MIN_RATE?"conf-mid":"conf-lo";
 const sp=rows[0].r.sport;
+const teams=[...new Set(rows.flatMap(({m})=>[m.h,m.a]))].sort((a,b)=>a.localeCompare(b));
+let TM=(document.getElementById("sp-tm")||{}).value||"all";
+const render=()=>{
+const list=rows.filter(({m})=>TM==="all"||m.h===TM||m.a===TM);
 box.innerHTML='<h3>'+E(L("Model prediction","Prédiction du modèle"))+'</h3><p class="why">'+E(L("Elo win/loss model learnt from past results. “Right X%” is how often it was right at that confidence level (measured on past matches, each predicted before it was played)."+(sp?" Whole sport: "+pct(sp.rate)+" winners found.":""),
-"Modèle Elo victoire/défaite appris sur les anciens résultats. « Réussi X % » indique combien de fois il avait raison à ce niveau de confiance (mesuré sur les matchs passés, chacun prédit avant d’être joué)."+(sp?" Sur tout ce sport : "+pct(sp.rate)+" de vainqueurs trouvés.":"")))+'</p><ul class="bp-list">'+
-rows.map(({m,r})=>{const fav=r.p>=0.5?m.h:m.a,p=Math.max(r.p,1-r.p),c=cls(r),best=c!=="conf-lo"&&r.measured.rate>=MIN_RATE;
+"Modèle Elo victoire/défaite appris sur les anciens résultats. « Réussi X % » indique combien de fois il avait raison à ce niveau de confiance (mesuré sur les matchs passés, chacun prédit avant d’être joué)."+(sp?" Sur tout ce sport : "+pct(sp.rate)+" de vainqueurs trouvés.":"")))+'</p>'+
+'<div class="toolbar"><div><label for="sp-tm">'+E(L("Team","Équipe"))+'</label><select id="sp-tm"><option value="all">'+E(L("All teams","Toutes les équipes"))+' ('+teams.length+')</option>'+teams.map(t=>'<option value="'+E(t)+'"'+(t===TM?" selected":"")+'>'+E(t)+'</option>').join("")+'</select></div></div>'+
+'<ul class="bp-list">'+
+list.map(({m,r})=>{const fav=r.p>=0.5?m.h:m.a,p=Math.max(r.p,1-r.p),c=cls(r),best=c!=="conf-lo"&&r.measured.rate>=MIN_RATE;
 const res=NP.resultOf(m),ok=res<0?"":' · <span class="'+((res===0)===(r.p>=0.5)?"hit":"miss")+'">'+E(m.hs+"–"+m.as+((res===0)===(r.p>=0.5)?" ✓":" ✗"))+'</span>';
 return '<li class="'+c+'">'+(best?'<span class="bp-sign">$</span>':"")+'<b>'+E(m.h+" v "+m.a)+'</b>'+(m.comp?' <span class="pred-src">'+E(m.comp)+'</span>':"")+
-'<div class="call"><span class="'+c+'">'+E(L(fav+" to win",fav+" gagne")+" · "+pct(p))+'</span><span class="pred-src">'+E(r.reliable&&r.measured?L("right ","réussi ")+pct(r.measured.rate)+ciTxt(r.measured.rate,r.measured.n)+L(" of the time"," du temps"):L("few past matches: unreliable","peu de matchs connus : peu fiable"))+'</span>'+ok+'</div></li>'}).join("")+'</ul>'}
+'<div class="call"><span class="'+c+'">'+E(L(fav+" to win",fav+" gagne")+" · "+pct(p))+'</span><span class="pred-src">'+E(r.reliable&&r.measured?L("right ","réussi ")+pct(r.measured.rate)+ciTxt(r.measured.rate,r.measured.n)+L(" of the time"," du temps"):L("few past matches: unreliable","peu de matchs connus : peu fiable"))+'</span>'+ok+'</div></li>'}).join("")+'</ul>';
+const s=document.getElementById("sp-tm");if(s)s.onchange=()=>{TM=s.value;render()};};
+render()}
 window.NumberReaderBest={sportsPred,equationMarkup,score19,npLine,nonRunners,compareMarkup,VALUE_EDGE,confClass,legend,explain,sportsPicks,sportItem,bestOf,bestHorse,horseLine,toModel,loadModel,racesFile,openRace,addDays,lgName};
 
 /* ===== Rendu ===== */

@@ -598,17 +598,24 @@ function runFootball(){
     items.push({h,a,hv,av,hr,ar,call,why});
   });
   lastF={date:k.d,items:items.filter(i=>!i.err)};
-  let marketIndex=0;
-  $("outf").innerHTML=items.length?items.map(i=>i.err?
-    '<div class="card"><div class="why">Could not read “'+esc(i.line)+'”. Use “Home v Away”.</div></div>':
-    '<div class="card"><div class="row"><span class="teams">'+esc(i.h)+" v "+esc(i.a)+'</span></div>'+
-    '<div class="vals">'+esc(i.h)+" "+i.hv+" → "+i.hr+" · "+esc(i.a)+" "+i.av+" → "+i.ar+'</div>'+
-    '<div class="call"><span>'+(i.call==="H"?esc(i.h):i.call==="A"?esc(i.a):"Draw")+'</span></div><div class="why">'+i.why+'</div>'+
-    '<div data-football-odds-index="'+marketIndex+++'"></div></div>'
-  ).join("")+'<button class="ghost" id="savef">Save these picks to the log</button>':
-  '<p class="note">Add at least one match.</p>';
-  renderFootballOddsContexts();
-  const b=$("savef");if(b)b.onclick=()=>saveF(b);
+  const fTeams=[...new Set(lastF.items.flatMap(i=>[i.h,i.a]))].sort((a,b)=>a.localeCompare(b));
+  function paintF(){
+    const tm=($("outf-tm")||{}).value||"all";
+    const shown=items.filter(i=>tm==="all"?true:(!i.err&&(i.h===tm||i.a===tm)));
+    const toolbar=fTeams.length>1?'<div class="toolbar"><div><label for="outf-tm">'+translateOddsText("Team")+'</label><select id="outf-tm"><option value="all">'+translateOddsText("All teams")+' ('+fTeams.length+')</option>'+fTeams.map(t=>'<option value="'+esc(t)+'"'+(t===tm?" selected":"")+'>'+esc(t)+'</option>').join("")+'</select></div></div>':"";
+    $("outf").innerHTML=items.length?toolbar+shown.map(i=>i.err?
+      '<div class="card"><div class="why">Could not read “'+esc(i.line)+'”. Use “Home v Away”.</div></div>':
+      '<div class="card"><div class="row"><span class="teams">'+esc(i.h)+" v "+esc(i.a)+'</span></div>'+
+      '<div class="vals">'+esc(i.h)+" "+i.hv+" → "+i.hr+" · "+esc(i.a)+" "+i.av+" → "+i.ar+'</div>'+
+      '<div class="call"><span>'+(i.call==="H"?esc(i.h):i.call==="A"?esc(i.a):"Draw")+'</span></div><div class="why">'+i.why+'</div>'+
+      '<div data-football-odds-index="'+lastF.items.indexOf(i)+'"></div></div>'
+    ).join("")+'<button class="ghost" id="savef">Save these picks to the log</button>':
+    '<p class="note">Add at least one match.</p>';
+    renderFootballOddsContexts();
+    const b=$("savef");if(b)b.onclick=()=>saveF(b);
+    const s=$("outf-tm");if(s)s.onchange=paintF;
+  }
+  paintF();
 }
 function saveF(b){
   if(!lastF||!lastF.items.length)return;
