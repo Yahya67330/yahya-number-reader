@@ -239,7 +239,7 @@ function bestOf(rs,race,model,d){
 if(rs.length<2||!B||!model)return null;
 const rows=B.predictRace(rs,race,model,{lang:FR()?"fr":"en"}).sort((a,b)=>b.p-a.p);
 const top=rows[0],run=rs.find(r=>r.n===top.n)||{};
-const b=Object.assign({},top,{value:top.edge!=null&&top.edge>VALUE_EDGE,runners:rs.length,second:rows[1],order:rows.slice(0,5).map(r=>r.n)});
+const b=Object.assign({},top,{value:top.edge!=null&&top.edge>VALUE_EDGE,runners:rs.length,second:rows[1],order:rows.slice(0,5).map(r=>r.n),pvec:rows.map(r=>({n:r.n,name:r.name,p:r.p}))});
 const lines=[L("Benter probability "+pct(top.p)+" (model alone "+pct(top.fundamental)+(top.market!=null?", odds alone "+pct(top.market):", no odds yet")+").",
 "Probabilité Benter "+pct(top.p)+" (modèle seul "+pct(top.fundamental)+(top.market!=null?", cotes seules "+pct(top.market):", pas encore de cotes")+").")];
 const plus=top.reasons.filter(r=>r.v>0).map(r=>r.label),minus=top.reasons.filter(r=>r.v<0).map(r=>r.label);
@@ -259,9 +259,64 @@ b.why=lines;b.cmp=compareHorse(rs,rows,top,d);return b}
 /* Non-partants : écartés de tous les calculs (Benter, cotes, Kelly, numérologie) et affichés à part. */
 const nonRunners=c=>(c.runners||[]).filter(x=>x.np);
 function npLine(c){const np=nonRunners(c);return np.length?'<div class="why np-line">🚫 '+E(L("Non-runner"+(np.length>1?"s":"")+" (removed from the calculation): ","Non-partant"+(np.length>1?"s":"")+" (retiré"+(np.length>1?"s":"")+" du calcul) : ")+np.map(x=>"n° "+x.n+" "+x.name).join(", "))+'</div>':""}
-function bestHorse(c,model,d){const b=bestOf((c.runners||[]).filter(x=>!x.np).map(toModel),c,model,d);if(b){b.nonRunners=nonRunners(c).map(x=>x.n);if(b.nonRunners.length)b.why.push(L("Non-runners removed before the calculation: no. ","Non-partants retirés avant le calcul : n° ")+b.nonRunners.join(", ")+".")}return b}
+function bestHorse(c,model,d){const b=bestOf((c.runners||[]).filter(x=>!x.np).map(toModel),c,model,d);if(b){b.quinte=!!c.quinte;b.nonRunners=nonRunners(c).map(x=>x.n);if(b.nonRunners.length)b.why.push(L("Non-runners removed before the calculation: no. ","Non-partants retirés avant le calcul : n° ")+b.nonRunners.join(", ")+".")}return b}
+/* ===== Synthèse : les trois méthodes réunies en une seule recommandation ===== */
+/* 1) ligne « 3 méthodes en 1 » : Benter (modèle + marché, seul avantage prouvé) guidé, confirmé ou non par
+      les mises (prouvé) ; la numérologie est montrée mais pas comptée (effet non prouvé).
+   2) conseil par type de pari : à partir des SEULES probabilités de victoire Benter, on estime la chance de
+      chaque pari PMU avec le modèle de Harville (on simule l'arrivée : P(i gagne)=p_i, on retire le gagnant,
+      on recommence), et on adapte les types proposés et le nombre de places au nombre de partants. */
+function harvilleProbs(pvec,runners){
+const cand=pvec.slice(0,Math.min(pvec.length,9)),q=cand.map(r=>r.p),n=cand.length;
+const P={win:0,plc2:0,plc3:0,cpG:0,cpP:0,trio:0,deux4:0,m4:0,q5:0};
+const used=new Array(n).fill(false),seq=[],K=Math.min(5,n);
+(function dfs(prob,sum){
+if(seq.length>=K)return;
+for(let i=0;i<n;i++){if(used[i])continue;const den=1-sum;if(den<=1e-9)continue;
+const pp=prob*q[i]/den;seq.push(i);used[i]=true;const dd=seq.length,st=new Set(seq);
+if(dd===1){if(i===0){P.win+=pp;P.plc2+=pp;P.plc3+=pp}}
+else if(dd===2){if(st.has(0)&&st.has(1))P.cpG+=pp;if(seq[1]===0){P.plc2+=pp;P.plc3+=pp}}
+else if(dd===3){if(st.has(0)&&st.has(1)&&st.has(2))P.trio+=pp;if(st.has(0)&&st.has(1))P.cpP+=pp;if(seq[2]===0)P.plc3+=pp}
+else if(dd===4){let ov=0;for(let x=0;x<4;x++)if(st.has(x))ov++;if(ov>=2)P.deux4+=pp;if(ov===4)P.m4+=pp}
+else if(dd===5){let ov=0;for(let x=0;x<5;x++)if(st.has(x))ov++;if(ov===5)P.q5+=pp}
+dfs(pp,sum+q[i]);used[i]=false;seq.pop()}
+})(1,0);
+return P}
+function betAdvice(b){
+if(!b.pvec||b.pvec.length<2)return "";
+const P=harvilleProbs(b.pvec,b.runners),R=b.runners,nm=b.pvec,name=i=>nm[i]?"n° "+nm[i].n:"",places=R>=8?3:2;
+const col=p=>p>=0.6?"#8fd0b0":p>=0.35?"#f2c271":"#a7a2b5";
+const rows=[
+{k:"g",lab:L("Win (Simple Gagnant)","Simple Gagnant"),p:P.win,sel:name(0),av:R>=2},
+{k:"p",lab:L("Place (Simple Placé, top "+places+")","Simple Placé ("+places+" places)"),p:places===3?P.plc3:P.plc2,sel:name(0),av:R>=4},
+{k:"cpp",lab:L("Couplé Placé","Couplé Placé"),p:P.cpP,sel:name(0)+" + "+name(1),av:R>=8},
+{k:"cpg",lab:L("Couplé Gagnant","Couplé Gagnant"),p:P.cpG,sel:name(0)+" + "+name(1),av:R>=8},
+{k:"t",lab:L("Trio","Trio"),p:P.trio,sel:[0,1,2].map(name).join(" "),av:R>=8},
+{k:"2s4",lab:L("2 out of 4","2 sur 4"),p:P.deux4,sel:[0,1,2,3].map(name).join(" "),av:R>=8},
+{k:"m4",lab:L("Multi (base 4)","Multi (base 4)"),p:P.m4,sel:[0,1,2,3].map(name).join(" "),av:!!b.quinte||R>=14},
+{k:"q5",lab:L("Quinté+ (any order)","Quinté+ (désordre)"),p:P.q5,sel:[0,1,2,3,4].map(name).join(" "),av:!!b.quinte}];
+const avail=rows.filter(r=>r.av&&r.sel.indexOf("undefined")<0&&!/n° $/.test(r.sel)),has=k=>avail.some(r=>r.k===k);
+let rec=P.win>=0.40&&has("g")?"g":has("p")&&(places===3?P.plc3:P.plc2)>=0.55?"p":has("cpp")&&P.cpP>=0.5?"cpp":has("p")?"p":"g";
+const td="padding:3px 4px;border-top:1px solid rgba(255,255,255,.05)";
+return '<div style="margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);font-size:13px">'+
+'<div style="font-weight:700;margin-bottom:4px">🎯 '+E(L("Suggested bets","Conseil de jeu"))+' <span class="pred-src">'+E(R+L(" runners · "+places+" places paid"," partants · "+places+" places payées"))+'</span></div>'+
+'<table style="width:100%;border-collapse:collapse"><tbody>'+
+avail.map(r=>'<tr'+(r.k===rec?' style="background:rgba(117,182,153,.1)"':"")+'><td style="'+td+'">'+(r.k===rec?"★ ":"")+E(r.lab)+'</td><td style="'+td+';color:var(--muted)">'+E(r.sel)+'</td><td style="'+td+';text-align:right"><b style="color:'+col(r.p)+'">'+pct(r.p)+'</b></td></tr>').join("")+
+'</tbody></table><div class="why" style="margin-top:4px">'+E(L("Estimated chance the bet lands, from the Benter win probabilities (Harville model). Which bets and how many places are actually offered depend on the PMU programme and the declared field. Not betting advice.","Chance estimée que le pari passe, d’après les probabilités de victoire Benter (modèle de Harville). Les paris réellement proposés et le nombre de places dépendent du programme PMU et du nombre de partants déclarés. Pas un conseil de pari."))+'</div></div>'}
+function synthHorse(b){
+const cmp=b.cmp||[];if(!cmp.length)return "";
+const steamR=cmp[1],numR=cmp[2],proven=cmp.filter(r=>r.proven),pa=proven.filter(r=>r.agree===true);
+const aligned=proven.length>=2&&pa.length===proven.length;
+const col=aligned?"#75b699":b.p>=0.25?"#e0a54a":"#6f6a7d";
+const bits=[L("Benter (model + market) ","Benter (modèle + marché) ")+"n° "+b.n+" "+pct(b.p)];
+if(steamR)bits.push(steamR.agree===true?L("money confirms","les mises confirment"):steamR.agree===false?L("money leans elsewhere","les mises penchent ailleurs"):L("no clear money move","pas de mouvement net des mises"));
+if(numR)bits.push(L("numerology ","numérologie ")+(numR.agree===true?L("agrees","d’accord"):L("disagrees","pas d’accord"))+L(" (not counted)"," (non compté)"));
+const verdict=aligned?L("Proven signals aligned — measured 41% wins when the favourite also has the biggest odds drop (vs 27%).","Signaux prouvés alignés — mesuré 41 % de victoires quand le favori a aussi la plus forte baisse de cote (contre 27 %).")
+:steamR&&steamR.agree===false?L("Model leads but the money prefers another runner: more caution.","Le modèle guide mais les mises préfèrent un autre partant : prudence accrue.")
+:L("Model-led pick (the only method with a proven edge); numerology is shown but not counted.","Choix guidé par le modèle (seule méthode à l’avantage prouvé) ; la numérologie est montrée mais non comptée.");
+return '<div class="why" style="margin-top:8px;padding:6px 10px;border-left:3px solid '+col+';background:rgba(255,255,255,.02);border-radius:8px"><b>🔗 '+E(L("3 methods in one","3 méthodes en 1"))+' :</b> '+E(bits.join(" · "))+'<br>'+E(verdict)+'</div>'}
 function horseLine(b){
-return '<div class="call"><span class="'+confClass(b.p,"horse")+'"><span class="bp-sign">$</span>'+E("n° "+b.n+" "+b.name)+(b.value?'<span class="bp-star" title="'+E(L("value","valeur"))+'">*</span>':"")+' · '+pct(b.p)+'</span><span class="pred-src">'+E((b.odds?L("odds ","cote ")+num(b.odds)+" · ":"")+L("fair odds ","cote juste ")+num(b.fair)+" · "+b.runners+L(" runners"," partants"))+'</span></div>'+(b.cmp?compareMarkup(b.cmp):"")+explain(b.why)}
+return '<div class="call"><span class="'+confClass(b.p,"horse")+'"><span class="bp-sign">$</span>'+E("n° "+b.n+" "+b.name)+(b.value?'<span class="bp-star" title="'+E(L("value","valeur"))+'">*</span>':"")+' · '+pct(b.p)+'</span><span class="pred-src">'+E((b.odds?L("odds ","cote ")+num(b.odds)+" · ":"")+L("fair odds ","cote juste ")+num(b.fair)+" · "+b.runners+L(" runners"," partants"))+'</span></div>'+synthHorse(b)+betAdvice(b)+(b.cmp?'<details class="bp-why"><summary>'+E(L("Method by method","Détail par méthode"))+'</summary>'+compareMarkup(b.cmp)+'</details>':"")+explain(b.why)}
 let RACES=null;
 async function racesFile(){if(!RACES)RACES=fetch("races.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);const j=await RACES;RACES=null;return j}
 let DAY=null;
