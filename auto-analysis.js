@@ -112,14 +112,18 @@ AUTO=out.sort((x,y)=>y.conf-x.conf);SHOW=20;
 paintAuto()}
 function paintAuto(){
 const box=$("fa-auto");if(!box)return;
-const date=keys().d,sel=($("fa-auto-lg")||{}).value||"all";
+const date=keys().d,sel=($("fa-auto-lg")||{}).value||"all",tm=($("fa-auto-tm")||{}).value||"all";
 if(!AUTO.length){box.innerHTML='<p class="note">'+E(L("No local football match on "+date+". Pick another date at the top of the page.","Aucun match de football local le "+date+". Choisissez une autre date en haut de la page."))+'</p>';return}
 const leagues=[...new Set(AUTO.map(x=>x.m.lg))].sort((a,b)=>lgName(a).localeCompare(lgName(b)));
-const list=AUTO.filter(x=>sel==="all"||x.m.lg===sel);
+const inLg=AUTO.filter(x=>sel==="all"||x.m.lg===sel);
+const teams=[...new Set(inLg.flatMap(x=>[x.m.h,x.m.a]))].sort((a,b)=>a.localeCompare(b));
+const list=inLg.filter(x=>tm==="all"||x.m.h===tm||x.m.a===tm);
 const done=list.filter(x=>x.res>=0&&x.pr),ok=done.filter(x=>P.argmax(x.pr.probs)===x.res).length;
 const bt=MODELS.get(date)&&MODELS.get(date).backtest;
 let h='<div class="toolbar"><div><label for="fa-auto-lg">'+E(L("Competition","Compétition"))+'</label><select id="fa-auto-lg"><option value="all">'+E(L("All competitions","Toutes les compétitions"))+' ('+AUTO.length+')</option>'+
-leagues.map(l=>'<option value="'+E(l)+'"'+(l===sel?" selected":"")+'>'+E(lgName(l))+' ('+AUTO.filter(x=>x.m.lg===l).length+')</option>').join("")+'</select></div></div>';
+leagues.map(l=>'<option value="'+E(l)+'"'+(l===sel?" selected":"")+'>'+E(lgName(l))+' ('+AUTO.filter(x=>x.m.lg===l).length+')</option>').join("")+'</select></div>'+
+'<div><label for="fa-auto-tm">'+E(L("Team","Équipe"))+'</label><select id="fa-auto-tm"><option value="all">'+E(L("All teams","Toutes les équipes"))+' ('+teams.length+')</option>'+
+teams.map(t=>'<option value="'+E(t)+'"'+(t===tm?" selected":"")+'>'+E(t)+'</option>').join("")+'</select></div></div>';
 h+='<p class="note">'+E(list.length+L(" matches on "," matchs le ")+date+L(", sorted by confidence.",", triés par confiance."))+
 (bt&&bt.n?" "+E(L("Elo model measured on "+bt.n.toLocaleString("en")+" past matches: "+pct(bt.hitRate)+" winners found (always picking the home side: about 44%; random: 33%).","Modèle Elo mesuré sur "+bt.n.toLocaleString("fr")+" matchs passés : "+pct(bt.hitRate)+" de vainqueurs trouvés (toujours domicile : environ 44 % ; hasard : 33 %).")):"")+
 (done.length?" "+E(L("Finished today: "+ok+"/"+done.length+" predictions correct.","Terminés aujourd’hui : "+ok+"/"+done.length+" prédictions justes.")):"")+'</p>';
@@ -137,7 +141,8 @@ if(list.length>SHOW)h+='<button class="ghost" id="fa-auto-more" type="button">'+
 h+='<button class="ghost" id="fa-auto-save" type="button">'+E(L("Save these predictions to the log","Enregistrer ces prédictions dans le journal"))+'</button>';
 h+='<p class="why">'+E(L("Player coincidences use the roster saved on this device (section “Players” below); local match files contain no lineups.","Les coïncidences joueurs utilisent l’effectif enregistré sur cet appareil (section « Joueurs » ci-dessous) ; les fichiers de matchs ne contiennent pas les compositions."))+'</p>';
 box.innerHTML=h;
-$("fa-auto-lg").onchange=()=>{SHOW=20;paintAuto()};
+$("fa-auto-lg").onchange=()=>{SHOW=20;const t=$("fa-auto-tm");if(t)t.value="all";paintAuto()};
+const tsel=$("fa-auto-tm");if(tsel)tsel.onchange=()=>{SHOW=20;paintAuto()};
 const more=$("fa-auto-more");if(more)more.onclick=()=>{SHOW+=20;paintAuto()};
 $("fa-auto-save").onclick=()=>saveLog(list)}
 function saveLog(list){

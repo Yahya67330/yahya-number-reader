@@ -183,6 +183,8 @@ td.ci{font-weight:400}
 details>summary{cursor:pointer;color:var(--accent-2);font-weight:600;margin-top:10px}
 .op-adv{margin-top:6px}
 .fa-manual{margin-top:14px;padding-top:4px;border-top:1px solid rgba(255,255,255,.06)}
+.fa-fold{margin-top:0;border-top:0}
+summary.fold-head{font-size:17px;font-weight:700;color:var(--ink);margin:0}
 .pred-bar{display:flex;height:8px;margin-top:10px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.06)}
 .pred-bar i{display:block;height:100%}
 .pred-bar .ph{background:var(--accent)}.pred-bar .pd{background:#6f7896}.pred-bar .pa{background:#8fb4d9}
@@ -442,7 +444,7 @@ Lyon v Monaco</textarea>
         </details>
       </div>
       <div class="card full">
-        <h3>Reusable sports matching</h3>
+        <details class="fa-manual fa-fold"><summary class="fold-head">Reusable sports matching</summary>
         <p class="note">Runs automatically for the selected date: teams playing that day, players from your roster and manual records whose birthday or debut falls on that day. Open the filters to refine the search.</p>
         <div id="match-auto" aria-live="polite"></div>
         <details class="fa-manual"><summary>Search filters and saved presets</summary>
@@ -487,6 +489,7 @@ Lyon v Monaco</textarea>
         <div id="record-list" class="record-list" aria-live="polite"></div>
         </details>
         <p id="match-data-status" class="note"></p>
+        </details>
       </div>
     </div>
   </section>
