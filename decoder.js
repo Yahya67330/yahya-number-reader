@@ -8,7 +8,7 @@ window.addEventListener("unhandledrejection",e=>{const m=e.reason&&e.reason.mess
 (function(){
 const html=`<div class="card full" id="dc-card">
   <h3>Match decoder sheet</h3>
-  <p class="note">Every game of the selected date is listed with its prediction (bookmaker consensus or Elo model). Open a game to build its numerology sheet: the actors (teams, coaches, referee and your saved players), their dates and shirt numbers, gematria, prime/triangular ranks (e.g. 73 = 21st prime), concatenations (a player born 2/10 → 210) and a test against random numbers. Add goal minutes and career totals in “Extra target numbers”. The numerology part does not change the prediction.</p>
+  <p class="note">Every game of the selected date is listed with its prediction (bookmaker consensus or Elo model). Open a game to build its numerology sheet: the actors (teams, coaches, referee and your saved players), their dates and shirt numbers, gematria, prime/triangular ranks (e.g. 73 = 21st prime), concatenations (a player born 2/10 → 210) and a test against random numbers. Add goal minutes and career totals in “Extra target numbers”, and candidate scorers (name, shirt number, age) to flag those whose number or age resonates with today’s keys. The numerology part does not change the prediction.</p>
   <label for="dc-match" hidden>Game of the day</label>
   <select id="dc-match" hidden><option value="">Loading…</option></select>
   <p class="note" id="dc-status" aria-live="polite"></p>
@@ -28,6 +28,7 @@ const html=`<div class="card full" id="dc-card">
     <div class="full"><label for="dc-rec">Records (label;W-D-L, one per line)</label><textarea id="dc-rec" rows="3" placeholder="Coach vs team;4-7-15"></textarea></div>
     <div class="full"><label for="dc-words">Extra words for gematria (one per line)</label><textarea id="dc-words" rows="3" placeholder="Pope Francis"></textarea></div>
     <div class="full"><label for="dc-targets">Extra target numbers: goal minutes, career totals, shirt numbers… (comma separated)</label><input id="dc-targets" placeholder="73, 210, 21"></div>
+    <div class="full"><label for="dc-scorers">Scorers to check (one per line: name, shirt number, age)</label><textarea id="dc-scorers" rows="2" placeholder="Pepe 11 41"></textarea></div>
   </div>
   <label class="inline-field"><input type="checkbox" id="dc-world" checked> Include world dates (pandemic, election, Queen, Pope)</label>
   <button class="go" id="dc-run" type="button">Rebuild all games</button>
@@ -95,6 +96,19 @@ ln+=" · "+age+L(" days · born day "," jours · né jour ")+bd+L(" · birthday 
 add(p.name+" age (days)",age);add(p.name+" birth day",bd);add(p.name+" days to birthday",to);add(p.name+" born day·month",+(""+bda+bmo))}
 if(okd(p.debut)){const dd=Math.abs(gap(p.debut,date));add(p.name+" since debut (days)",dd);ln+=L(" · debut "," · débuts ")+dd+L(" d ago"," j")}
 o.push(ln)})}
+// Buteurs : numéro de maillot et âge d'un joueur résonnent-ils avec les clés du jour (jour, mois, racine) ?
+const KD=[d,m,dr(sum)],KS=new Set(KD),rep=n=>n>=11&&/^(\d)\1+$/.test(String(n));
+const reso=v=>{const h=[];if(!(v>0))return h;if(KS.has(v))h.push(L("= key ","= clé ")+v);else if(v>9&&KS.has(dr(v)))h.push(L("reduces to ","réduit à ")+dr(v));if(rep(v))h.push(L("master number ","nombre maître ")+v);return h};
+const SCO=[];
+PLY.forEach(p=>{const nb=/^\d{1,3}$/.test(String(p.number))?+p.number:null,age=okd(p.birthday)?Math.floor(gap(p.birthday,date)/365.25):null;SCO.push({name:p.name,team:p.team,nb,age})});
+(g("dc-scorers")?g("dc-scorers").value:"").split("\n").map(s=>s.trim()).filter(Boolean).forEach(line=>{
+const nums=(line.match(/\d+/g)||[]).map(Number),name=line.replace(/\d+/g,"").replace(/[;,]/g," ").trim()||line;
+const nb=nums[0]!=null?nums[0]:null,age=nums[1]!=null?nums[1]:null;
+if(nb>0)add(name+" no.",nb);if(age>0)add(name+" age",age);SCO.push({name,team:"",nb,age})});
+if(SCO.length){o.push("",L("SCORERS (shirt number & age vs today)","BUTEURS (numéro & âge vs la date)"));
+const scored=SCO.map(s=>{const h=[...reso(s.nb).map(x=>L("no. ","n° ")+x),...reso(s.age).map(x=>L("age ","âge ")+x)];return {s,h}}).sort((a,b)=>b.h.length-a.h.length);
+scored.slice(0,25).forEach(({s,h})=>o.push("  "+s.name+(s.nb!=null?" n°"+s.nb:"")+(s.age!=null?" ("+s.age+L(" y"," ans")+")":"")+(s.team?" ["+s.team+"]":"")+(h.length?" : "+h.join(" · ")+" ✓":" : "+L("no date resonance","aucune résonance"))));
+o.push("  "+L("Numbers resonating with today's keys ("+KD.join(", ")+") are flagged. Fun only, not a prediction.","Les nombres résonnant avec les clés du jour ("+KD.join(", ")+") sont signalés. Pour le plaisir, pas une prédiction."))}
 const rec=lines("dc-rec");
 if(rec.length){o.push("",L("RECORDS","BILANS"));rec.forEach(([l,s])=>{const n=s.split(/\D+/).filter(Boolean);if(n.length<2)return;
 const cc=+n.join(""),pts=n.length===3?3*n[0]+ +n[1]:null,dd=[];
