@@ -2,116 +2,8 @@
  "source": "OpenLigaDB (https://www.openligadb.de)",
  "license": "ODbL 1.0",
  "licenseUrl": "https://www.openligadb.de/lizenz",
- "updated": "2026-12-02T23:15:23.642Z",
+ "updated": "2026-12-09T03:41:11.760Z",
  "matches": [
-  {
-   "id": "opendb-ucl-87461",
-   "lg": "ucl",
-   "date": "2026-11-24",
-   "t": "18:45",
-   "h": "FK Bodö/Glimt",
-   "a": "LASK",
-   "st": "post",
-   "hs": 1,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-ucl-87460",
-   "lg": "ucl",
-   "date": "2026-11-24",
-   "t": "18:45",
-   "h": "Galatasaray Istanbul",
-   "a": "Aston Villa",
-   "st": "post",
-   "hs": 1,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-ucl-87468",
-   "lg": "ucl",
-   "date": "2026-11-24",
-   "t": "21:00",
-   "h": "Como 1907",
-   "a": "AEK Athen",
-   "st": "post",
-   "hs": 1,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-ucl-87464",
-   "lg": "ucl",
-   "date": "2026-11-24",
-   "t": "21:00",
-   "h": "FC Arsenal",
-   "a": "Borussia Dortmund",
-   "st": "post",
-   "hs": 1,
-   "as": 1,
-   "res": "D"
-  },
-  {
-   "id": "opendb-ucl-87465",
-   "lg": "ucl",
-   "date": "2026-11-24",
-   "t": "21:00",
-   "h": "Feyenoord Rotterdam",
-   "a": "FC Porto",
-   "st": "post",
-   "hs": 0,
-   "as": 1,
-   "res": "A"
-  },
-  {
-   "id": "opendb-ucl-87463",
-   "lg": "ucl",
-   "date": "2026-11-24",
-   "t": "21:00",
-   "h": "Manchester City",
-   "a": "SSC Napoli",
-   "st": "post",
-   "hs": 2,
-   "as": 2,
-   "res": "D"
-  },
-  {
-   "id": "opendb-ucl-87467",
-   "lg": "ucl",
-   "date": "2026-11-24",
-   "t": "21:00",
-   "h": "RB Leipzig",
-   "a": "RC Lens",
-   "st": "post",
-   "hs": 3,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "opendb-ucl-87462",
-   "lg": "ucl",
-   "date": "2026-11-24",
-   "t": "21:00",
-   "h": "Real Madrid",
-   "a": "PSV Eindhoven",
-   "st": "post",
-   "hs": 5,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "opendb-ucl-87466",
-   "lg": "ucl",
-   "date": "2026-11-24",
-   "t": "21:00",
-   "h": "Slovan Bratislava",
-   "a": "Real Betis",
-   "st": "post",
-   "hs": 0,
-   "as": 2,
-   "res": "A"
-  },
   {
    "id": "opendb-ucl-87469",
    "lg": "ucl",
@@ -755,10 +647,10 @@
    "t": "18:45",
    "h": "Viking",
    "a": "Feyenoord Rotterdam",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "opendb-ucl-87478",
@@ -767,10 +659,10 @@
    "t": "18:45",
    "h": "Villarreal CF",
    "a": "Sabah",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "opendb-ucl-87486",
@@ -779,10 +671,10 @@
    "t": "21:00",
    "h": "AEK Athen",
    "a": "Galatasaray Istanbul",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 3,
+   "res": "D"
   },
   {
    "id": "opendb-ucl-87484",
@@ -791,10 +683,10 @@
    "t": "21:00",
    "h": "AS Rom",
    "a": "Sporting CP",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "opendb-ucl-87481",
@@ -803,10 +695,10 @@
    "t": "21:00",
    "h": "Aston Villa",
    "a": "Paris St. Germain",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "opendb-ucl-87480",
@@ -815,10 +707,10 @@
    "t": "21:00",
    "h": "FC Barcelona",
    "a": "Manchester City",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "opendb-ucl-87482",
@@ -827,10 +719,10 @@
    "t": "21:00",
    "h": "FC Bayern München",
    "a": "Slavia Prag",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 5,
+   "res": "A"
   },
   {
    "id": "opendb-ucl-87485",
@@ -839,10 +731,10 @@
    "t": "21:00",
    "h": "Manchester United FC",
    "a": "RB Leipzig",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "opendb-ucl-87483",
@@ -851,10 +743,10 @@
    "t": "21:00",
    "h": "SSC Napoli",
    "a": "FC Brügge",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "opendb-ucl-87487",
