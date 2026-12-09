@@ -168,8 +168,16 @@ lines.push(L("Elo strength (from past results): "+m.h+" "+r.ratings[0]+" ("+r.ga
 lines.push(L("Measured: when this model was this confident in this sport, it was right "+pct(r.measured.rate)+ciTxt(r.measured.rate,r.measured.n)+" of the time ("+r.measured.n+" past matches, predicted before each match; the bracket is the 95% confidence interval).",
 "Mesuré : quand ce modèle donnait ce niveau de confiance dans ce sport, il avait raison "+pct(r.measured.rate)+ciTxt(r.measured.rate,r.measured.n)+" du temps ("+r.measured.n+" matchs passés, prédits avant chaque match ; entre crochets, l’intervalle de confiance à 95 %)."));
 if(r.sport)lines.push(L("All matches in this sport: "+pct(r.sport.rate)+" winners found.","Tous les matchs de ce sport : "+pct(r.sport.rate)+" de vainqueurs trouvés."));
+lines.push(L("Gap with the other outcome: "+Math.round(Math.abs(2*x.p-1)*100)+" points. The bigger the gap, the clearer the pick.","Écart avec l’autre issue : "+Math.round(Math.abs(2*x.p-1)*100)+" points. Plus l’écart est grand, plus le choix est net."));
 const g=gematria(team,m.date);if(g){lines.push(g);lines.push(NUM_NOTE())}
 return lines}
+/* Comparaison des signaux pour les sports sans nul (modèle Elo vs numérologie-gématrie). */
+function compareOther(x){
+const m=x.m,lab=[m.h,"",m.a],i=x.i,rows=[];
+rows.push({sig:L("Model logic (Elo)","Logique du modèle (Elo)"),pick:lab[i]+" "+pct(x.p),agree:true,proven:true});
+const hh=numHits(m.h,m.date),ha=numHits(m.a,m.date),nj=hh>ha?0:ha>hh?2:1;
+rows.push({sig:L("Numerology / gematria","Numérologie / gématrie"),pick:(nj===1?L("Even","Égalité"):lab[nj])+" · "+hh+"–"+ha+L(" key hits"," clés"),agree:nj===i,note:NUM_NOTE});
+return rows}
 async function sportsPicks(d,days){
 const out=[],end=addDays(d,(days||WINDOW_DAYS)-1);
 const NP=window.NumberReaderPredict;
@@ -187,7 +195,7 @@ D.fx.filter(m=>m.date>=d&&m.date<=end&&m.st!=="off"&&m.h&&m.a&&P.WL_GROUP[m.lg])
 const r=W.predict(m.lg,m.h,m.a);if(!r||!r.reliable||!r.measured||r.measured.rate<MIN_RATE)return;
 const i=r.p>=0.5?0:2,p=Math.max(r.p,1-r.p),k=m.lg+"|"+(m.comp||"");
 const cur=bw.get(k);if(!cur||p>cur.p)bw.set(k,{sport:otherSport(m.lg),comp:otherSport(m.lg)+" · "+(m.comp||lgName(m.lg)),m,i,p,pr:{probs:r.probs,source:"elo",win:r},res:NP.resultOf(m)})});
-bw.forEach(x=>{x.why=otherWhy(x);out.push(x)})}}catch(e){}
+bw.forEach(x=>{x.why=otherWhy(x);x.cmp=compareOther(x);out.push(x)})}}catch(e){}
 // autres sports (CSV ou flux publiés) : consensus des cotes
 try{
 if(P&&typeof oddsRecords!=="undefined"){

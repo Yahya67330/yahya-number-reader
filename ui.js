@@ -26,12 +26,11 @@ const dsec=document.createElement("section");dsec.id="p-d";dsec.className="hide"
 ($("p-b")||$("p-f")).before(dsec);
 
 /* ===== Menu groupé ===== */
+/* Deux mondes : « Modèle IA / Data science » (prédictions mesurées, ressources) et
+   « Numérologie & Gématrie » (clés, dates, coïncidences, connexions). L'accueil ouvre le monde IA. */
 const GROUPS=[
-{id:"home",i:"🏠",en:"Home",fr:"Accueil",tabs:["d"]},
-{id:"bets",i:"$",en:"Bets",fr:"Paris",tabs:["b","p"]},
-{id:"foot",i:"⚽",en:"Football",fr:"Football",tabs:["f","a","r"]},
-{id:"horse",i:"🏇",en:"Horses",fr:"Courses",tabs:["h"]},
-{id:"more",i:"☰",en:"More",fr:"Plus",tabs:["o","s","t","l"]}];
+{id:"ia",i:"📊",en:"AI model / Data science",fr:"Modèle IA / Data science",tabs:["d","b","p","f","h","s","o","l"]},
+{id:"num",i:"🔮",en:"Numerology & Gematria",fr:"Numérologie & Gématrie",tabs:["a","r","t"]}];
 const groupOf=w=>GROUPS.find(g=>g.tabs.includes(w))||GROUPS[GROUPS.length-1];
 const gnav=document.createElement("nav");
 gnav.className="groups";

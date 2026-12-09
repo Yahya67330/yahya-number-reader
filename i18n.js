@@ -28,8 +28,6 @@
     ["Sports", "Sports"],
     ["Log", "Journal"],
     ["Tools", "Outils"],
-    ["AI model / Data science", "Modèle IA / Data science"],
-    ["Numerology & Gematria", "Numérologie & Gématrie"],
     ["Analysis / Numerology", "Analyse / Numérologie"],
     ["Rivalry", "Rivalités"],
     ["Odds trends", "Tendances des cotes"],

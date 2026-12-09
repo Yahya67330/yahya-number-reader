@@ -100,16 +100,6 @@ nav button[aria-selected="true"]{
   color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));
   box-shadow:0 6px 18px rgba(207,178,115,.24);
 }
-.worlds{display:flex;gap:8px;margin:22px 0 0}
-.world{
-  flex:1;padding:14px 12px;font-size:15px;font-weight:800;letter-spacing:.02em;cursor:pointer;
-  color:var(--muted);background:rgba(21,31,51,.75);border:1px solid var(--line);border-radius:14px;transition:.2s;
-}
-.world:hover{color:var(--ink)}
-.world[aria-pressed="true"]{color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:var(--accent);box-shadow:0 6px 18px rgba(207,178,115,.24)}
-.worlds+nav{margin-top:10px}
-nav.world-ia button[data-world="num"]{display:none}
-nav.world-num button[data-world="ia"]{display:none}
 .analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .analysis-grid>.card{margin-top:12px;min-width:0}
 .analysis-grid .full{grid-column:1/-1}
@@ -248,9 +238,9 @@ details>summary{cursor:pointer;color:var(--accent-2);font-weight:600;margin-top:
 .bp-why ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
 .bp-why li{margin:3px 0}
 nav.groups{margin:18px 0 0}
-nav.groups button{min-width:64px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 6px}
+nav.groups button{flex:1 1 0;min-width:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 8px}
 nav.groups .gi{font-size:18px;line-height:1}
-nav.groups .gl{font-size:12px}
+nav.groups .gl{font-size:13px;font-weight:700;text-align:center;line-height:1.15}
 nav.subtabs{margin-top:8px}
 .date-quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
 .date-quick button{padding:6px 12px;font-size:14px}
@@ -286,19 +276,15 @@ nav.subtabs{margin-top:8px}
   <label for="cipher">Cipher</label>
   <select id="cipher"></select>
 
-  <div class="worlds" role="group" aria-label="Section worlds">
-    <button type="button" id="w-ia" class="world" aria-pressed="true">AI model / Data science</button>
-    <button type="button" id="w-num" class="world" aria-pressed="false">Numerology &amp; Gematria</button>
-  </div>
-  <nav role="tablist" aria-label="App sections" class="world-ia">
-    <button role="tab" id="t-f" data-world="ia" aria-controls="p-f" aria-selected="true">Football</button>
-    <button role="tab" id="t-h" data-world="ia" aria-controls="p-h" aria-selected="false">Horses</button>
-    <button role="tab" id="t-s" data-world="ia" aria-controls="p-s" aria-selected="false">Sports</button>
-    <button role="tab" id="t-o" data-world="ia" aria-controls="p-o" aria-selected="false">Odds trends</button>
-    <button role="tab" id="t-l" data-world="ia" aria-controls="p-l" aria-selected="false">Log</button>
-    <button role="tab" id="t-t" data-world="num" aria-controls="p-t" aria-selected="false">Tools</button>
-    <button role="tab" id="t-a" data-world="num" aria-selected="false" aria-controls="p-a">Analysis / Numerology</button>
-    <button role="tab" id="t-r" data-world="num" aria-controls="p-r" aria-selected="false">Rivalry</button>
+  <nav role="tablist" aria-label="App sections">
+    <button role="tab" id="t-f" aria-controls="p-f" aria-selected="true">Football</button>
+    <button role="tab" id="t-h" aria-controls="p-h" aria-selected="false">Horses</button>
+    <button role="tab" id="t-s" aria-controls="p-s" aria-selected="false">Sports</button>
+    <button role="tab" id="t-o" aria-controls="p-o" aria-selected="false">Odds trends</button>
+    <button role="tab" id="t-l" aria-controls="p-l" aria-selected="false">Log</button>
+    <button role="tab" id="t-t" aria-controls="p-t" aria-selected="false">Tools</button>
+    <button role="tab" id="t-a" aria-selected="false" aria-controls="p-a">Analysis / Numerology</button>
+    <button role="tab" id="t-r" aria-controls="p-r" aria-selected="false">Rivalry</button>
   </nav>
 
   <section id="p-f">
@@ -916,16 +902,6 @@ function tab(w){
   });
   if(w==="l")renderLog();
 }
-/* Deux mondes : « Modèle IA / Data Science » (f,h,s,o,l) et « Numérologie & Gématrie » (t,a,r). */
-function world(wd){
-  const nav=document.querySelector('nav[role="tablist"]');
-  nav.classList.toggle("world-ia",wd==="ia");
-  nav.classList.toggle("world-num",wd==="num");
-  $("w-ia").setAttribute("aria-pressed",wd==="ia");
-  $("w-num").setAttribute("aria-pressed",wd==="num");
-  const current=nav.querySelector('[role="tab"][aria-selected="true"]');
-  if(!current||current.dataset.world!==wd)tab(wd==="ia"?"f":"t");
-}
 document.querySelector('nav[role="tablist"]').addEventListener("keydown",event=>{
   const tabs=[...document.querySelectorAll('nav[role="tablist"] [role="tab"]')].filter(b=>b.offsetParent!==null),index=tabs.indexOf(event.target);
   if(index<0)return;
@@ -941,7 +917,6 @@ tab("f");
 Object.keys(CIPHERS).forEach(k=>$("cipher").add(new Option(CIPHERS[k].n,k)));
 $("date").value=today();$("date").onchange=showKeys;
 $("t-f").onclick=()=>tab("f");$("t-h").onclick=()=>tab("h");$("t-l").onclick=()=>tab("l");
-$("w-ia").onclick=()=>world("ia");$("w-num").onclick=()=>world("num");world("ia");
 function cipherCompare(){
   const nm=$("cname").value.trim(),k=keys();
   $("ccout").innerHTML=nm?Object.keys(CIPHERS).map(c=>{const v=val(nm,c),r=red(v);
