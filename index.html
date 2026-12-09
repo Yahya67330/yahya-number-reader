@@ -100,6 +100,16 @@ nav button[aria-selected="true"]{
   color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));
   box-shadow:0 6px 18px rgba(207,178,115,.24);
 }
+.worlds{display:flex;gap:8px;margin:22px 0 0}
+.world{
+  flex:1;padding:14px 12px;font-size:15px;font-weight:800;letter-spacing:.02em;cursor:pointer;
+  color:var(--muted);background:rgba(21,31,51,.75);border:1px solid var(--line);border-radius:14px;transition:.2s;
+}
+.world:hover{color:var(--ink)}
+.world[aria-pressed="true"]{color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:var(--accent);box-shadow:0 6px 18px rgba(207,178,115,.24)}
+.worlds+nav{margin-top:10px}
+nav.world-ia button[data-world="num"]{display:none}
+nav.world-num button[data-world="ia"]{display:none}
 .analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .analysis-grid>.card{margin-top:12px;min-width:0}
 .analysis-grid .full{grid-column:1/-1}
@@ -276,15 +286,19 @@ nav.subtabs{margin-top:8px}
   <label for="cipher">Cipher</label>
   <select id="cipher"></select>
 
-  <nav role="tablist" aria-label="App sections">
-    <button role="tab" id="t-f" aria-controls="p-f" aria-selected="true">Football</button>
-    <button role="tab" id="t-h" aria-controls="p-h" aria-selected="false">Horses</button>
-    <button role="tab" id="t-s" aria-controls="p-s" aria-selected="false">Sports</button>
-    <button role="tab" id="t-o" aria-controls="p-o" aria-selected="false">Odds trends</button>
-    <button role="tab" id="t-l" aria-controls="p-l" aria-selected="false">Log</button>
-    <button role="tab" id="t-t" aria-controls="p-t" aria-selected="false">Tools</button>
-    <button role="tab" id="t-a" aria-selected="false" aria-controls="p-a">Analysis / Numerology</button>
-    <button role="tab" id="t-r" aria-controls="p-r" aria-selected="false">Rivalry</button>
+  <div class="worlds" role="group" aria-label="Section worlds">
+    <button type="button" id="w-ia" class="world" aria-pressed="true">AI model / Data science</button>
+    <button type="button" id="w-num" class="world" aria-pressed="false">Numerology &amp; Gematria</button>
+  </div>
+  <nav role="tablist" aria-label="App sections" class="world-ia">
+    <button role="tab" id="t-f" data-world="ia" aria-controls="p-f" aria-selected="true">Football</button>
+    <button role="tab" id="t-h" data-world="ia" aria-controls="p-h" aria-selected="false">Horses</button>
+    <button role="tab" id="t-s" data-world="ia" aria-controls="p-s" aria-selected="false">Sports</button>
+    <button role="tab" id="t-o" data-world="ia" aria-controls="p-o" aria-selected="false">Odds trends</button>
+    <button role="tab" id="t-l" data-world="ia" aria-controls="p-l" aria-selected="false">Log</button>
+    <button role="tab" id="t-t" data-world="num" aria-controls="p-t" aria-selected="false">Tools</button>
+    <button role="tab" id="t-a" data-world="num" aria-selected="false" aria-controls="p-a">Analysis / Numerology</button>
+    <button role="tab" id="t-r" data-world="num" aria-controls="p-r" aria-selected="false">Rivalry</button>
   </nav>
 
   <section id="p-f">
@@ -902,8 +916,18 @@ function tab(w){
   });
   if(w==="l")renderLog();
 }
+/* Deux mondes : « Modèle IA / Data Science » (f,h,s,o,l) et « Numérologie & Gématrie » (t,a,r). */
+function world(wd){
+  const nav=document.querySelector('nav[role="tablist"]');
+  nav.classList.toggle("world-ia",wd==="ia");
+  nav.classList.toggle("world-num",wd==="num");
+  $("w-ia").setAttribute("aria-pressed",wd==="ia");
+  $("w-num").setAttribute("aria-pressed",wd==="num");
+  const current=nav.querySelector('[role="tab"][aria-selected="true"]');
+  if(!current||current.dataset.world!==wd)tab(wd==="ia"?"f":"t");
+}
 document.querySelector('nav[role="tablist"]').addEventListener("keydown",event=>{
-  const tabs=[...document.querySelectorAll('nav[role="tablist"] [role="tab"]')],index=tabs.indexOf(event.target);
+  const tabs=[...document.querySelectorAll('nav[role="tablist"] [role="tab"]')].filter(b=>b.offsetParent!==null),index=tabs.indexOf(event.target);
   if(index<0)return;
   let next=index;
   if(event.key==="ArrowRight")next=(index+1)%tabs.length;
@@ -917,6 +941,7 @@ tab("f");
 Object.keys(CIPHERS).forEach(k=>$("cipher").add(new Option(CIPHERS[k].n,k)));
 $("date").value=today();$("date").onchange=showKeys;
 $("t-f").onclick=()=>tab("f");$("t-h").onclick=()=>tab("h");$("t-l").onclick=()=>tab("l");
+$("w-ia").onclick=()=>world("ia");$("w-num").onclick=()=>world("num");world("ia");
 function cipherCompare(){
   const nm=$("cname").value.trim(),k=keys();
   $("ccout").innerHTML=nm?Object.keys(CIPHERS).map(c=>{const v=val(nm,c),r=red(v);
@@ -924,7 +949,9 @@ function cipherCompare(){
 }
 function allNames(){
   const a=[];
-  $("fin").value.split("\n").forEach(l=>l.split(/\s+(?:vs?\.?|-|–|—)\s+/i).forEach(x=>{if(x.trim())a.push(x.trim())}));
+  /* Football, Sports et Tennis : « Équipe A v Équipe B » → deux noms. Courses : « 7 Nom » → le nom. */
+  const vs=id=>{const el=$(id);if(el)el.value.split("\n").forEach(l=>l.split(/\s+(?:vs?\.?|-|–|—)\s+/i).forEach(x=>{if(x.trim())a.push(x.trim())}))};
+  vs("fin");vs("spin");vs("nin");
   $("hin").value.split("\n").forEach(l=>{const m=l.trim().match(/^(\d+)[\s.:)\-]+(.+)$/),x=m?m[2]:l.trim();if(x)a.push(x)});
   return a;
 }
@@ -937,7 +964,7 @@ function coincidences(){
     if(tot.has(v)){hits++;found.push(n+" · "+CIPHERS[c].n+": total "+v)}
   }));
   const exp=ns.length*4*(k.set.size/9+0.03);
-  $("coout").innerHTML=ns.length?'<div class="card top"><div class="ticket">'+hits+' of '+checks+' checks hit</div><div class="why">About '+exp.toFixed(1)+' would hit by chance. '+(hits>exp*1.5?'A bit above chance, but this is a single day.':'That is normal for this many options.')+'</div></div>'+found.map(f=>'<div class="card"><div class="why">'+esc(f)+'</div></div>').join(""):'<p class="note">Add names in the Football or Horses tab first.</p>';
+  $("coout").innerHTML=ns.length?'<div class="card top"><div class="ticket">'+hits+' of '+checks+' checks hit</div><div class="why">About '+exp.toFixed(1)+' would hit by chance. '+(hits>exp*1.5?'A bit above chance, but this is a single day.':'That is normal for this many options.')+'</div></div>'+found.map(f=>'<div class="card"><div class="why">'+esc(f)+'</div></div>').join(""):'<p class="note">Add names in the Football, Horses, Sports or Tennis tab first.</p>';
 }
 function dateMatch(){
   const k=keys(),t=new Date(k.d+"T00:00:00");
