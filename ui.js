@@ -29,7 +29,7 @@ const dsec=document.createElement("section");dsec.id="p-d";dsec.className="hide"
 /* Deux mondes : « Modèle IA / Data science » (prédictions mesurées, ressources) et
    « Numérologie & Gématrie » (clés, dates, coïncidences, connexions). L'accueil ouvre le monde IA. */
 const GROUPS=[
-{id:"ia",i:"📊",en:"AI model / Data science",fr:"Modèle IA / Data science",tabs:["d","b","p","f","h","s","o","l"]},
+{id:"ia",i:"📊",en:"AI model / Data science",fr:"Modèle IA / Data science",tabs:["d","b","k","p","f","h","s","o","l"]},
 {id:"num",i:"🔮",en:"Numerology & Gematria",fr:"Numérologie & Gématrie",tabs:["a","r","t"]}];
 const groupOf=w=>GROUPS.find(g=>g.tabs.includes(w))||GROUPS[GROUPS.length-1];
 const gnav=document.createElement("nav");

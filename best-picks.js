@@ -120,17 +120,30 @@ btn.setAttribute("role","tab");btn.id="t-b";btn.setAttribute("aria-controls","p-
 $("t-f").before(btn);
 const sec=document.createElement("section");sec.id="p-b";sec.className="hide";sec.setAttribute("role","tabpanel");sec.setAttribute("aria-labelledby","t-b");
 $("p-f").before(sec);
+// Onglet séparé pour les paris hippiques (à part du sport).
+const btnh=document.createElement("button");
+btnh.setAttribute("role","tab");btnh.id="t-k";btnh.setAttribute("aria-controls","p-k");btnh.setAttribute("aria-selected","false");btnh.tabIndex=-1;
+btn.after(btnh);
+const sech=document.createElement("section");sech.id="p-k";sech.className="hide";sech.setAttribute("role","tabpanel");sech.setAttribute("aria-labelledby","t-k");
+sec.after(sech);
 function shell(){
-btn.textContent=L("$ Best bets","$ Meilleurs paris");
-sec.innerHTML='<h2>'+E(L("$ Best bets of the day","$ Meilleurs paris du jour"))+'</h2>'+
-'<p class="note">'+E(L("One pick per competition, all sports, and one horse per race, marked $. It is the most likely outcome according to the measured models (bookmaker consensus, Elo, Benter). * = value: the estimated probability beats the odds by at least 5%. Not a certainty, not betting advice: bet only what you can afford to lose.",
-"Un pick par compétition, tous sports confondus, et un cheval par course, marqués $. C’est l’issue la plus probable selon les modèles mesurés (consensus des bookmakers, Elo, Benter). * = valeur : la probabilité estimée dépasse la cote d’au moins 5 %. Ce n’est ni une certitude ni un conseil de pari : ne misez que ce que vous pouvez perdre."))+'</p>'+
-'<div class="card" id="bp-sports"><h3>'+E(L("Sports: best pick per competition","Sports : meilleur pick par compétition"))+'</h3>'+legend("sport")+'<div id="bp-sports-out"></div></div>'+
+btn.textContent=L("$ Sports bets","$ Paris sportifs");
+btnh.textContent=L("$ Horse bets","$ Paris hippiques");
+sec.innerHTML='<h2>'+E(L("$ Best sports bets of the day","$ Meilleurs paris sportifs du jour"))+'</h2>'+
+'<p class="note">'+E(L("One pick per competition, all sports, marked $. It is the most likely outcome according to the measured models (bookmaker consensus, Elo). * = value: the estimated probability beats the odds by at least 5%. Not a certainty, not betting advice: bet only what you can afford to lose. Horse racing has its own tab, “$ Horse bets”.",
+"Un pick par compétition, tous sports confondus, marqués $. C’est l’issue la plus probable selon les modèles mesurés (consensus des bookmakers, Elo). * = valeur : la probabilité estimée dépasse la cote d’au moins 5 %. Ce n’est ni une certitude ni un conseil de pari : ne misez que ce que vous pouvez perdre. Les courses hippiques ont leur propre onglet, « $ Paris hippiques »."))+'</p>'+
+'<div class="card" id="bp-sports"><h3>'+E(L("Sports: best pick per competition","Sports : meilleur pick par compétition"))+'</h3>'+legend("sport")+'<div id="bp-sports-out"></div></div>';
+sech.innerHTML='<h2>'+E(L("$ Best horse bets of the day","$ Meilleurs paris hippiques du jour"))+'</h2>'+
+'<p class="note">'+E(L("One horse per race, marked $: the first of the Benter order (model + market odds). * = value: the estimated probability beats the odds by at least 5%. Not a certainty, not betting advice: bet only what you can afford to lose. Tap “Open” for the full race analysis in the Races tab.",
+"Un cheval par course, marqué $ : le premier de l’ordre Benter (modèle + cotes du marché). * = valeur : la probabilité estimée dépasse la cote d’au moins 5 %. Ce n’est ni une certitude ni un conseil de pari : ne misez que ce que vous pouvez perdre. Touchez « Ouvrir » pour l’analyse complète de la course dans l’onglet Courses."))+'</p>'+
 '<div class="card" id="bp-horses"><h3>'+E(L("Horse racing: best horse per race","Courses hippiques : meilleur cheval par course"))+'</h3>'+legend("horse")+'<div id="bp-horses-out"></div></div>'}
 shell();
 const _tab=window.tab;
-window.tab=function(w){_tab(w);const on=w==="b";sec.classList.toggle("hide",!on);btn.setAttribute("aria-selected",on);btn.tabIndex=on?0:-1;if(on)render()};
+window.tab=function(w){_tab(w);
+const onB=w==="b";sec.classList.toggle("hide",!onB);btn.setAttribute("aria-selected",onB);btn.tabIndex=onB?0:-1;if(onB)renderSports();
+const onK=w==="k";sech.classList.toggle("hide",!onK);btnh.setAttribute("aria-selected",onK);btnh.tabIndex=onK?0:-1;if(onK)renderHorses()};
 btn.onclick=()=>window.tab("b");
+btnh.onclick=()=>window.tab("k");
 
 /* ===== Sports ===== */
 /* Forme : 5 derniers résultats de l'équipe avant la date (V/N/D en français, W/D/L en anglais). */
@@ -346,17 +359,20 @@ window.NumberReaderBest={sportsPred,equationMarkup,score19,npLine,nonRunners,com
 
 /* ===== Rendu ===== */
 let RUN=0;
-async function render(){
-const run=++RUN,d=keys().d,so=$("bp-sports-out"),ho=$("bp-horses-out");
-so.innerHTML=ho.innerHTML='<p class="why">'+E(L("Calculating…","Calcul…"))+'</p>';
-const [s,h]=await Promise.all([
-sportsPicks(d).then(l=>sportsMarkup(l,d)).catch(e=>'<p class="why">'+E(L("Could not compute the picks: ","Impossible de calculer les picks : ")+(e.message||e))+'</p>'),
-horsesMarkup(d).catch(e=>'<p class="why">'+E(L("Could not load the races: ","Impossible de charger les courses : ")+(e.message||e))+'</p>')]);
-if(run!==RUN)return;
-so.innerHTML=s;ho.innerHTML=h;
-const day=DAY;
-ho.querySelectorAll(".bp-go").forEach(b=>b.onclick=()=>openRace(day,+b.dataset.u,+b.dataset.c))}
-$("date").addEventListener("change",()=>{if(!sec.classList.contains("hide"))render()});
-["lang-en","lang-fr"].forEach(id=>{const b=$(id);if(b)b.addEventListener("click",()=>{shell();if(!sec.classList.contains("hide"))render()})});
+async function renderSports(){
+const run=++RUN,d=keys().d,so=$("bp-sports-out");if(!so)return;
+so.innerHTML='<p class="why">'+E(L("Calculating…","Calcul…"))+'</p>';
+const s=await sportsPicks(d).then(l=>sportsMarkup(l,d)).catch(e=>'<p class="why">'+E(L("Could not compute the picks: ","Impossible de calculer les picks : ")+(e.message||e))+'</p>');
+if(run!==RUN)return;so.innerHTML=s}
+let RUNH=0;
+async function renderHorses(){
+const run=++RUNH,d=keys().d,ho=$("bp-horses-out");if(!ho)return;
+ho.innerHTML='<p class="why">'+E(L("Calculating…","Calcul…"))+'</p>';
+const h=await horsesMarkup(d).catch(e=>'<p class="why">'+E(L("Could not load the races: ","Impossible de charger les courses : ")+(e.message||e))+'</p>');
+if(run!==RUNH)return;ho.innerHTML=h;
+const day=DAY;ho.querySelectorAll(".bp-go").forEach(b=>b.onclick=()=>openRace(day,+b.dataset.u,+b.dataset.c))}
+function renderActive(){if(!sec.classList.contains("hide"))renderSports();if(!sech.classList.contains("hide"))renderHorses()}
+$("date").addEventListener("change",renderActive);
+["lang-en","lang-fr"].forEach(id=>{const b=$(id);if(b)b.addEventListener("click",()=>{shell();renderActive()})});
 loadModel();
 })();
