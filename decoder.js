@@ -8,7 +8,7 @@ window.addEventListener("unhandledrejection",e=>{const m=e.reason&&e.reason.mess
 (function(){
 const html=`<div class="card full" id="dc-card">
   <h3>Match decoder sheet</h3>
-  <p class="note">Every game of the selected date is listed with its prediction (bookmaker consensus or Elo model). Open a game to build its numerology sheet: gaps between dates, gematria, ranks and a test against random numbers. The numerology part does not change the prediction.</p>
+  <p class="note">Every game of the selected date is listed with its prediction (bookmaker consensus or Elo model). Open a game to build its numerology sheet: the actors (teams, coaches, referee and your saved players), their dates and shirt numbers, gematria, prime/triangular ranks (e.g. 73 = 21st prime), concatenations (a player born 2/10 → 210) and a test against random numbers. Add goal minutes and career totals in “Extra target numbers”. The numerology part does not change the prediction.</p>
   <label for="dc-match" hidden>Game of the day</label>
   <select id="dc-match" hidden><option value="">Loading…</option></select>
   <p class="note" id="dc-status" aria-live="polite"></p>
@@ -27,7 +27,7 @@ const html=`<div class="card full" id="dc-card">
     <div class="full"><label for="dc-dates">Reference dates (label;YYYY-MM-DD, one per line)</label><textarea id="dc-dates" rows="3" placeholder="Last draw;2026-10-30"></textarea></div>
     <div class="full"><label for="dc-rec">Records (label;W-D-L, one per line)</label><textarea id="dc-rec" rows="3" placeholder="Coach vs team;4-7-15"></textarea></div>
     <div class="full"><label for="dc-words">Extra words for gematria (one per line)</label><textarea id="dc-words" rows="3" placeholder="Pope Francis"></textarea></div>
-    <div class="full"><label for="dc-targets">Extra target numbers (comma separated)</label><input id="dc-targets" placeholder="26, 33"></div>
+    <div class="full"><label for="dc-targets">Extra target numbers: goal minutes, career totals, shirt numbers… (comma separated)</label><input id="dc-targets" placeholder="73, 210, 21"></div>
   </div>
   <label class="inline-field"><input type="checkbox" id="dc-world" checked> Include world dates (pandemic, election, Queen, Pope)</label>
   <button class="go" id="dc-run" type="button">Rebuild all games</button>
@@ -83,6 +83,18 @@ if(okd(c.birth)){const age=gap(c.birth,date),bd=doy(c.birth);let nx=y+"-"+c.birt
 ln+=" : "+age+L(" days · born on day "," jours · né le jour ")+bd+L(" · birthday in "," · anniversaire dans ")+to+L(" d"," j")+" · "+ymd(c.birth,date);
 add(c.coach+" age (days)",age);add(c.coach+" birth day",bd);add(c.coach+" days to birthday",to)}
 o.push(ln)})}
+// Joueurs : effectif enregistré sur l'appareil (onglet Analyse) pour les deux équipes du match.
+const roster=(()=>{try{return JSON.parse(localStorage.getItem("nreader-football-roster")||"[]")}catch(e){return[]}})();
+const ht=g("dc-home").value,awt=g("dc-away").value;
+const PLY=(Array.isArray(roster)?roster:[]).filter(p=>p&&p.name&&(ht&&same(p.team,ht)||awt&&same(p.team,awt)));
+if(PLY.length){o.push("",L("PLAYERS","JOUEURS"));PLY.slice(0,50).forEach(p=>{
+let ln="  "+p.name+(p.number?" n°"+p.number:"")+" ("+p.team+")";
+if(/^\d{1,6}$/.test(String(p.number))){const nb=+p.number;if(nb>0){add(p.name+" shirt no.",nb);ln+=" : "+L("shirt ","maillot ")+nb}}
+if(okd(p.birthday)){const age=gap(p.birthday,date),bd=doy(p.birthday),bda=+p.birthday.slice(8,10),bmo=+p.birthday.slice(5,7);let nx=y+"-"+p.birthday.slice(5);if(U(nx)<U(date))nx=(y+1)+"-"+p.birthday.slice(5);const to=gap(date,nx);
+ln+=" · "+age+L(" days · born day "," jours · né jour ")+bd+L(" · birthday in "," · anniversaire dans ")+to+L(" d"," j");
+add(p.name+" age (days)",age);add(p.name+" birth day",bd);add(p.name+" days to birthday",to);add(p.name+" born day·month",+(""+bda+bmo))}
+if(okd(p.debut)){const dd=Math.abs(gap(p.debut,date));add(p.name+" since debut (days)",dd);ln+=L(" · debut "," · débuts ")+dd+L(" d ago"," j")}
+o.push(ln)})}
 const rec=lines("dc-rec");
 if(rec.length){o.push("",L("RECORDS","BILANS"));rec.forEach(([l,s])=>{const n=s.split(/\D+/).filter(Boolean);if(n.length<2)return;
 const cc=+n.join(""),pts=n.length===3?3*n[0]+ +n[1]:null,dd=[];
@@ -90,7 +102,7 @@ for(let i=1;i<n.length;i++){const mo=+n.slice(0,i).join(""),da=+n.slice(i).join(
 o.push("  "+l+" "+s+" : "+cc+(pts!==null?" · "+L("points ","points ")+pts:"")+(dd.length?" · "+L("date: ","date : ")+dd.join(" / "):""));
 add(l+" (concat)",cc);if(pts!==null)add(l+" (points)",pts)})}
 // Gématrie : réutilise val() et CIPHERS du site
-const names=[["",g("dc-home").value],["",g("dc-away").value],...coachList().map(c=>["",c.coach]),["",g("dc-ref").value]];
+const names=[["",g("dc-home").value],["",g("dc-away").value],...coachList().map(c=>["",c.coach]),["",g("dc-ref").value],...PLY.map(p=>["",p.name])];
 const words=["Queen","Satan","War","Draw","Time","Covid",...g("dc-words").value.split("\n").map(x=>x.trim()).filter(Boolean)].map(w=>["",w]);
 o.push("",L("GEMATRIA","GÉMATRIE"));
 [...names,...words].forEach(([,n])=>{if(!letters(n))return;
