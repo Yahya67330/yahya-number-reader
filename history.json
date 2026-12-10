@@ -1,4 +1,4 @@
-{"updated":"2026-12-09T20:41:22.715Z","m":[
+{"updated":"2026-12-10T09:27:56.581Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -42992,6 +42992,13 @@
 ["2026-12-08","vbiw","NEC Red Rockets Kawasaki (JPN)","Eczacıbaşı Peron Istanbul (TUR)",0,3],
 ["2026-12-08","vbiw","SESI Volei Bauru (BRA)","Al Ahly SC (EGY)",3,0],
 ["2026-12-08","vbiw","VakifBank SK (TUR)","Zhetysu VC (KAZ)",3,0],
+["2026-12-09","championship","Derby","Bristol City",3,0],
+["2026-12-09","championship","Lincoln City","Stoke",2,0],
+["2026-12-09","championship","Preston","Portsmouth",0,1],
+["2026-12-09","championship","Southampton","Burnley",1,1],
+["2026-12-09","laliga2","Castellón","Eibar",2,0],
+["2026-12-09","laliga2","FC Andorra","Mallorca",1,0],
+["2026-12-09","laliga2","Granada","Tenerife",0,2],
 ["2026-12-09","laliga","Rayo","Athletic",0,5],
 ["2026-12-09","nba","Grizzlies","Spurs",91,109],
 ["2026-12-09","nba","Hawks","Celtics",97,111],
@@ -43005,9 +43012,21 @@
 ["2026-12-09","nhl","Senators","Ducks",6,1],
 ["2026-12-09","nhl","Sharks","Kraken",5,4],
 ["2026-12-09","nhl","Wild","Oilers",1,5],
+["2026-12-09","ucl","Arsenal","Real Madrid",2,4],
 ["2026-12-09","ucl","Betis","Como",0,0],
+["2026-12-09","ucl","Dortmund","Inter Milan",2,1],
+["2026-12-09","ucl","LASK Linz","Fenerbahce",2,2],
+["2026-12-09","ucl","Lens","Bodo/Glimt",4,0],
+["2026-12-09","ucl","Liverpool","FC Porto",1,2],
+["2026-12-09","ucl","PSV","Atlético",1,1],
 ["2026-12-09","ucl","S Bratislava","Shakhtar",0,3],
+["2026-12-09","ucl","Stuttgart","Lille",0,1],
 ["2026-12-09","vbiw","NEC Red Rockets Kawasaki (JPN)","Club Alianza Lima (PER)",3,2],
 ["2026-12-09","vbiw","Osasco São Cristóvão Saúde (BRA)","Club Alianza Lima (PER)",3,0],
-["2026-12-09","vbiw","VakifBank SK (TUR)","Al Ahly SC (EGY)",3,0]
+["2026-12-09","vbiw","SESI Volei Bauru (BRA)","Zhetysu VC (KAZ)",3,0],
+["2026-12-09","vbiw","VakifBank SK (TUR)","Al Ahly SC (EGY)",3,0],
+["2026-12-10","nhl","Devils","Red Wings",7,1],
+["2026-12-10","nhl","Kings","Sharks",6,3],
+["2026-12-10","nhl","Stars","Maple Leafs",3,0],
+["2026-12-10","vbiw","Osasco São Cristóvão Saúde (BRA)","Eczacıbaşı Peron Istanbul (TUR)",0,3]
 ]}

@@ -2,116 +2,8 @@
  "source": "OpenLigaDB (https://www.openligadb.de)",
  "license": "ODbL 1.0",
  "licenseUrl": "https://www.openligadb.de/lizenz",
- "updated": "2026-12-09T20:40:53.304Z",
+ "updated": "2026-12-10T09:27:42.790Z",
  "matches": [
-  {
-   "id": "opendb-ucl-87469",
-   "lg": "ucl",
-   "date": "2026-11-25",
-   "t": "18:45",
-   "h": "Sabah",
-   "a": "FC Barcelona",
-   "st": "post",
-   "hs": 1,
-   "as": 4,
-   "res": "A"
-  },
-  {
-   "id": "opendb-ucl-87470",
-   "lg": "ucl",
-   "date": "2026-11-25",
-   "t": "18:45",
-   "h": "Slavia Prag",
-   "a": "Villarreal CF",
-   "st": "post",
-   "hs": 0,
-   "as": 1,
-   "res": "A"
-  },
-  {
-   "id": "opendb-ucl-87472",
-   "lg": "ucl",
-   "date": "2026-11-25",
-   "t": "21:00",
-   "h": "Atletico Madrid",
-   "a": "Viking",
-   "st": "post",
-   "hs": 2,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-ucl-87474",
-   "lg": "ucl",
-   "date": "2026-11-25",
-   "t": "21:00",
-   "h": "FC Brügge",
-   "a": "FC Liverpool",
-   "st": "post",
-   "hs": 0,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "opendb-ucl-87471",
-   "lg": "ucl",
-   "date": "2026-11-25",
-   "t": "21:00",
-   "h": "Inter Mailand",
-   "a": "VfB Stuttgart",
-   "st": "post",
-   "hs": 2,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-ucl-87475",
-   "lg": "ucl",
-   "date": "2026-11-25",
-   "t": "21:00",
-   "h": "Lille OSC",
-   "a": "FC Bayern München",
-   "st": "post",
-   "hs": 2,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "opendb-ucl-87473",
-   "lg": "ucl",
-   "date": "2026-11-25",
-   "t": "21:00",
-   "h": "Paris St. Germain",
-   "a": "AS Rom",
-   "st": "post",
-   "hs": 2,
-   "as": 2,
-   "res": "D"
-  },
-  {
-   "id": "opendb-ucl-87477",
-   "lg": "ucl",
-   "date": "2026-11-25",
-   "t": "21:00",
-   "h": "Shakhtar Donetsk",
-   "a": "Fenerbahçe SK",
-   "st": "post",
-   "hs": 0,
-   "as": 1,
-   "res": "A"
-  },
-  {
-   "id": "opendb-ucl-87476",
-   "lg": "ucl",
-   "date": "2026-11-25",
-   "t": "21:00",
-   "h": "Sporting CP",
-   "a": "Manchester United FC",
-   "st": "post",
-   "hs": 2,
-   "as": 2,
-   "res": "D"
-  },
   {
    "id": "opendb-uecl-88333",
    "lg": "uecl",
@@ -779,10 +671,10 @@
    "t": "21:00",
    "h": "Borussia Dortmund",
    "a": "Inter Mailand",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "opendb-ucl-87489",
@@ -791,10 +683,10 @@
    "t": "21:00",
    "h": "FC Arsenal",
    "a": "Real Madrid",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "opendb-ucl-87492",
@@ -803,10 +695,10 @@
    "t": "21:00",
    "h": "FC Liverpool",
    "a": "FC Porto",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "opendb-ucl-87494",
@@ -815,10 +707,10 @@
    "t": "21:00",
    "h": "LASK",
    "a": "Fenerbahçe SK",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "opendb-ucl-87491",
@@ -827,10 +719,10 @@
    "t": "21:00",
    "h": "PSV Eindhoven",
    "a": "Atletico Madrid",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "opendb-ucl-87493",
@@ -839,10 +731,10 @@
    "t": "21:00",
    "h": "RC Lens",
    "a": "FK Bodö/Glimt",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "opendb-ucl-87495",
@@ -851,10 +743,10 @@
    "t": "21:00",
    "h": "VfB Stuttgart",
    "a": "Lille OSC",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "opendb-uecl-88351",
