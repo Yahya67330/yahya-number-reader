@@ -2,440 +2,8 @@
  "source": "OpenLigaDB (https://www.openligadb.de)",
  "license": "ODbL 1.0",
  "licenseUrl": "https://www.openligadb.de/lizenz",
- "updated": "2026-12-10T09:27:42.790Z",
+ "updated": "2026-12-11T05:47:13.900Z",
  "matches": [
-  {
-   "id": "opendb-uecl-88333",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "16:30",
-   "h": "FK Kairat",
-   "a": "Mjällby AIF",
-   "st": "post",
-   "hs": 1,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uecl-88334",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "Ajax Amsterdam",
-   "a": "FC Thun",
-   "st": "post",
-   "hs": 4,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uecl-88342",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "Brann",
-   "a": "AGF Aarhus",
-   "st": "post",
-   "hs": 1,
-   "as": 4,
-   "res": "A"
-  },
-  {
-   "id": "opendb-uecl-88335",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "Brighton & Hove Albion F.C.",
-   "a": "Universitatea Craiova",
-   "st": "post",
-   "hs": 4,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uecl-88336",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "FC Iberia 1999 Tiflis",
-   "a": "FC Getafe",
-   "st": "post",
-   "hs": 1,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uecl-88337",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "FK Jablonec",
-   "a": "FC Lugano",
-   "st": "post",
-   "hs": 1,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uecl-88338",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "FK Kauno Žalgiris",
-   "a": "Riga FC",
-   "st": "post",
-   "hs": 2,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uecl-88339",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "Heart of Midlothian FC",
-   "a": "AS Monaco",
-   "st": "post",
-   "hs": 2,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "opendb-uecl-88340",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "KF Egnatia",
-   "a": "Lincoln Red Imps",
-   "st": "post",
-   "hs": 2,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uecl-88341",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "Paphos FC",
-   "a": "FC Midtjylland",
-   "st": "post",
-   "hs": 0,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "opendb-uel-87838",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "Besiktas Istanbul",
-   "a": "Hapoel Beer Scheva",
-   "st": "post",
-   "hs": 2,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uel-87844",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "Celta Vigo",
-   "a": "AFC Bournemouth",
-   "st": "post",
-   "hs": 1,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "opendb-uel-87750",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "Dinamo Zagreb",
-   "a": "Bayer 04 Leverkusen",
-   "st": "post",
-   "hs": 0,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "opendb-uel-87839",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "FC Red Bull Salzburg",
-   "a": "FC Ararat-Armenia",
-   "st": "post",
-   "hs": 2,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uel-87841",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "Olympiakos Piräus",
-   "a": "AC Mailand",
-   "st": "post",
-   "hs": 2,
-   "as": 4,
-   "res": "A"
-  },
-  {
-   "id": "opendb-uel-87842",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "Olympique Marseille",
-   "a": "Levski Sofia",
-   "st": "post",
-   "hs": 1,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uel-87843",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "Union Saint-Gilloise",
-   "a": "Lech Poznan",
-   "st": "post",
-   "hs": 2,
-   "as": 2,
-   "res": "D"
-  },
-  {
-   "id": "opendb-uel-87840",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "18:45",
-   "h": "Viktoria Pilsen",
-   "a": "Benfica Lissabon",
-   "st": "post",
-   "hs": 4,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uecl-88344",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "Borac Banja Luka",
-   "a": "Atalanta Bergamo",
-   "st": "post",
-   "hs": 2,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "opendb-uecl-88343",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "FC Nordsjaelland",
-   "a": "Panathinaikos FC",
-   "st": "post",
-   "hs": 3,
-   "as": 2,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uecl-88345",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "Hajduk Split",
-   "a": "VV Sint-Truiden",
-   "st": "post",
-   "hs": 0,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "opendb-uecl-88346",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "Inter Club d'Escaldes",
-   "a": "FC Kopenhagen",
-   "st": "post",
-   "hs": 2,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uecl-88347",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "KAA Gent",
-   "a": "Roter Stern Belgrad",
-   "st": "post",
-   "hs": 1,
-   "as": 1,
-   "res": "D"
-  },
-  {
-   "id": "opendb-uecl-88350",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "SC Freiburg",
-   "a": "FC Twente Enschede",
-   "st": "post",
-   "hs": 2,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uecl-88349",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "Sporting Braga",
-   "a": "KuPS Kuopio",
-   "st": "post",
-   "hs": 4,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uecl-88348",
-   "lg": "uecl",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "ZSKA Sofia",
-   "a": "Trabzonspor",
-   "st": "post",
-   "hs": 1,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "opendb-uel-87846",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "Crystal Palace FC",
-   "a": "Real Sociedad",
-   "st": "post",
-   "hs": 2,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uel-87847",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "Ferencváros Budapest",
-   "a": "NK Celje",
-   "st": "post",
-   "hs": 0,
-   "as": 0,
-   "res": "D"
-  },
-  {
-   "id": "opendb-uel-87848",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "Juventus Turin",
-   "a": "Omonia Nikosia",
-   "st": "post",
-   "hs": 4,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uel-87849",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "NEC Nijmegen",
-   "a": "Stade Rennes",
-   "st": "post",
-   "hs": 3,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "opendb-uel-87850",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "OFI Kreta",
-   "a": "RSC Anderlecht",
-   "st": "post",
-   "hs": 1,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "opendb-uel-87851",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "Olympique Lyon",
-   "a": "Lillestrøm SK",
-   "st": "post",
-   "hs": 0,
-   "as": 0,
-   "res": "D"
-  },
-  {
-   "id": "opendb-uel-87852",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "SC União Torreense",
-   "a": "Celtic Glasgow",
-   "st": "post",
-   "hs": 1,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "opendb-uel-87845",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "Sparta Prag",
-   "a": "AZ Alkmaar",
-   "st": "post",
-   "hs": 2,
-   "as": 4,
-   "res": "A"
-  },
-  {
-   "id": "opendb-uel-87853",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "Sunderland AFC",
-   "a": "Jagiellonia Bialystok",
-   "st": "post",
-   "hs": 1,
-   "as": 1,
-   "res": "D"
-  },
-  {
-   "id": "opendb-uel-87754",
-   "lg": "uel",
-   "date": "2026-11-26",
-   "t": "21:00",
-   "h": "TSG Hoffenheim",
-   "a": "SK Puntigamer Sturm Graz",
-   "st": "post",
-   "hs": 3,
-   "as": 1,
-   "res": "H"
-  },
   {
    "id": "opendb-dfb_pokal-88755",
    "lg": "dfb_pokal",
@@ -755,10 +323,10 @@
    "t": "16:30",
    "h": "FK Kairat",
    "a": "Universitatea Craiova",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "opendb-uecl-88359",
@@ -767,10 +335,10 @@
    "t": "18:45",
    "h": "Brann",
    "a": "Sporting Braga",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "opendb-uecl-88354",
@@ -779,10 +347,10 @@
    "t": "18:45",
    "h": "FC Getafe",
    "a": "Inter Club d'Escaldes",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "opendb-uecl-88353",
@@ -791,10 +359,10 @@
    "t": "18:45",
    "h": "FC Iberia 1999 Tiflis",
    "a": "Roter Stern Belgrad",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "opendb-uecl-88352",
@@ -803,10 +371,10 @@
    "t": "18:45",
    "h": "FC Kopenhagen",
    "a": "FC Lugano",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "opendb-uecl-88355",
@@ -815,10 +383,10 @@
    "t": "18:45",
    "h": "KuPS Kuopio",
    "a": "ZSKA Sofia",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "opendb-uecl-88356",
@@ -827,10 +395,10 @@
    "t": "18:45",
    "h": "Lincoln Red Imps",
    "a": "FC Midtjylland",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "opendb-uecl-88357",
@@ -839,10 +407,10 @@
    "t": "18:45",
    "h": "Riga FC",
    "a": "Atalanta Bergamo",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 6,
+   "res": "A"
   },
   {
    "id": "opendb-uecl-88358",
@@ -851,10 +419,10 @@
    "t": "18:45",
    "h": "SC Freiburg",
    "a": "Panathinaikos FC",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "opendb-uecl-88360",
@@ -863,10 +431,10 @@
    "t": "18:45",
    "h": "Trabzonspor",
    "a": "FK Jablonec",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "opendb-uel-87854",
@@ -875,10 +443,10 @@
    "t": "18:45",
    "h": "AZ Alkmaar",
    "a": "SK Puntigamer Sturm Graz",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "opendb-uel-87855",
@@ -887,10 +455,10 @@
    "t": "18:45",
    "h": "FC Ararat-Armenia",
    "a": "NEC Nijmegen",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "opendb-uel-87856",
@@ -899,10 +467,10 @@
    "t": "18:45",
    "h": "Hapoel Beer Scheva",
    "a": "Juventus Turin",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 5,
+   "res": "A"
   },
   {
    "id": "opendb-uel-87857",
@@ -911,10 +479,10 @@
    "t": "18:45",
    "h": "Jagiellonia Bialystok",
    "a": "Crystal Palace FC",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "opendb-uel-87858",
@@ -923,10 +491,10 @@
    "t": "18:45",
    "h": "Olympique Marseille",
    "a": "Celta Vigo",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "opendb-uel-87859",
@@ -935,10 +503,10 @@
    "t": "18:45",
    "h": "Omonia Nikosia",
    "a": "Celtic Glasgow",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "opendb-uel-87755",
@@ -947,10 +515,10 @@
    "t": "18:45",
    "h": "RSC Anderlecht",
    "a": "TSG Hoffenheim",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "opendb-uel-87860",
@@ -959,10 +527,10 @@
    "t": "18:45",
    "h": "Stade Rennes",
    "a": "Dinamo Zagreb",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "opendb-uecl-88361",
@@ -971,10 +539,10 @@
    "t": "21:00",
    "h": "AGF Aarhus",
    "a": "FC Twente Enschede",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "opendb-uecl-88362",
@@ -983,10 +551,10 @@
    "t": "21:00",
    "h": "Brighton & Hove Albion F.C.",
    "a": "AS Monaco",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "opendb-uecl-88363",
@@ -995,10 +563,10 @@
    "t": "21:00",
    "h": "FC Thun",
    "a": "KAA Gent",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "opendb-uecl-88365",
@@ -1007,10 +575,10 @@
    "t": "21:00",
    "h": "Hajduk Split",
    "a": "FC Nordsjaelland",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "opendb-uecl-88364",
@@ -1019,10 +587,10 @@
    "t": "21:00",
    "h": "Heart of Midlothian FC",
    "a": "Borac Banja Luka",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "opendb-uecl-88367",
@@ -1031,10 +599,10 @@
    "t": "21:00",
    "h": "KF Egnatia",
    "a": "FK Kauno Žalgiris",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "opendb-uecl-88368",
@@ -1043,10 +611,10 @@
    "t": "21:00",
    "h": "Mjällby AIF",
    "a": "Paphos FC",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "opendb-uecl-88366",
@@ -1055,10 +623,10 @@
    "t": "21:00",
    "h": "VV Sint-Truiden",
    "a": "Ajax Amsterdam",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "opendb-uel-87861",
@@ -1067,10 +635,10 @@
    "t": "21:00",
    "h": "AC Mailand",
    "a": "Sunderland AFC",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "opendb-uel-87862",
@@ -1079,10 +647,10 @@
    "t": "21:00",
    "h": "AFC Bournemouth",
    "a": "Viktoria Pilsen",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "opendb-uel-87756",
@@ -1091,10 +659,10 @@
    "t": "21:00",
    "h": "Bayer 04 Leverkusen",
    "a": "Besiktas Istanbul",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "opendb-uel-87869",
@@ -1103,10 +671,10 @@
    "t": "21:00",
    "h": "Benfica Lissabon",
    "a": "OFI Kreta",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 6,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "opendb-uel-87863",
@@ -1115,10 +683,10 @@
    "t": "21:00",
    "h": "FC Red Bull Salzburg",
    "a": "Sparta Prag",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "opendb-uel-87864",
@@ -1127,10 +695,10 @@
    "t": "21:00",
    "h": "Lech Poznan",
    "a": "Ferencváros Budapest",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "opendb-uel-87867",
@@ -1139,10 +707,10 @@
    "t": "21:00",
    "h": "Levski Sofia",
    "a": "Lillestrøm SK",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 3,
+   "res": "D"
   },
   {
    "id": "opendb-uel-87865",
@@ -1151,10 +719,10 @@
    "t": "21:00",
    "h": "NK Celje",
    "a": "Olympiakos Piräus",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "opendb-uel-87866",
@@ -1163,10 +731,10 @@
    "t": "21:00",
    "h": "Olympique Lyon",
    "a": "Union Saint-Gilloise",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "opendb-uel-87868",
@@ -1175,10 +743,10 @@
    "t": "21:00",
    "h": "Real Sociedad",
    "a": "SC União Torreense",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "opendb-uecl-88369",
