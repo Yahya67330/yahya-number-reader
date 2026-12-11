@@ -1,283 +1,7 @@
 {
- "updated": "2026-12-11T05:47:38.570Z",
+ "updated": "2026-12-11T23:18:11.148Z",
  "tz": "Europe/Paris",
  "matches": [
-  {
-   "id": "superlig-401888241",
-   "lg": "superlig",
-   "date": "2026-11-27",
-   "t": "18:00",
-   "h": "Alanyaspor",
-   "a": "Konyaspor",
-   "st": "post",
-   "hs": 1,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "superlig-401888240",
-   "lg": "superlig",
-   "date": "2026-11-27",
-   "t": "18:00",
-   "h": "Caykur Rizespor",
-   "a": "Kasimpasa",
-   "st": "post",
-   "hs": 3,
-   "as": 2,
-   "res": "H"
-  },
-  {
-   "id": "bundesliga2-401885045",
-   "lg": "bundesliga2",
-   "date": "2026-11-27",
-   "t": "18:30",
-   "h": "Bochum",
-   "a": "Darmstadt",
-   "st": "post",
-   "hs": 2,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "bundesliga2-401885047",
-   "lg": "bundesliga2",
-   "date": "2026-11-27",
-   "t": "18:30",
-   "h": "Heidenheim",
-   "a": "1. FC Nürnberg",
-   "st": "post",
-   "hs": 3,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "nhl-401892795",
-   "lg": "nhl",
-   "date": "2026-11-27",
-   "t": "19:00",
-   "h": "Bruins",
-   "a": "Maple Leafs",
-   "st": "post",
-   "hs": 1,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "nhl-401892796",
-   "lg": "nhl",
-   "date": "2026-11-27",
-   "t": "19:00",
-   "h": "Devils",
-   "a": "Flames",
-   "st": "post",
-   "hs": 5,
-   "as": 3,
-   "res": "H"
-  },
-  {
-   "id": "nhl-401892797",
-   "lg": "nhl",
-   "date": "2026-11-27",
-   "t": "19:00",
-   "h": "Predators",
-   "a": "Mammoth",
-   "st": "post",
-   "hs": 5,
-   "as": 6,
-   "res": "A"
-  },
-  {
-   "id": "nhl-401892798",
-   "lg": "nhl",
-   "date": "2026-11-27",
-   "t": "20:00",
-   "h": "Blues",
-   "a": "Stars",
-   "st": "post",
-   "hs": 5,
-   "as": 3,
-   "res": "H"
-  },
-  {
-   "id": "bundesliga-401884720",
-   "lg": "bundesliga",
-   "date": "2026-11-27",
-   "t": "20:30",
-   "h": "Bremen",
-   "a": "Gladbach",
-   "st": "post",
-   "hs": 3,
-   "as": 3,
-   "res": "D"
-  },
-  {
-   "id": "laliga2-401883102",
-   "lg": "laliga2",
-   "date": "2026-11-27",
-   "t": "20:30",
-   "h": "Leganés",
-   "a": "CD Sabadell",
-   "st": "post",
-   "hs": 0,
-   "as": 0,
-   "res": "D"
-  },
-  {
-   "id": "ligue1-401876392",
-   "lg": "ligue1",
-   "date": "2026-11-27",
-   "t": "20:45",
-   "h": "Brest",
-   "a": "Paris FC",
-   "st": "post",
-   "hs": 1,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "seriea-401875004",
-   "lg": "seriea",
-   "date": "2026-11-27",
-   "t": "20:45",
-   "h": "Venezia",
-   "a": "Bologna",
-   "st": "post",
-   "hs": 0,
-   "as": 0,
-   "res": "D"
-  },
-  {
-   "id": "championship-401880129",
-   "lg": "championship",
-   "date": "2026-11-27",
-   "t": "21:00",
-   "h": "Southampton",
-   "a": "Boro",
-   "st": "post",
-   "hs": 2,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "laliga-401882791",
-   "lg": "laliga",
-   "date": "2026-11-27",
-   "t": "21:00",
-   "h": "Levante",
-   "a": "Racing",
-   "st": "post",
-   "hs": 1,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "nhl-401892802",
-   "lg": "nhl",
-   "date": "2026-11-27",
-   "t": "21:00",
-   "h": "Blue Jackets",
-   "a": "Red Wings",
-   "st": "post",
-   "hs": 0,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "nhl-401892801",
-   "lg": "nhl",
-   "date": "2026-11-27",
-   "t": "21:00",
-   "h": "Capitals",
-   "a": "Panthers",
-   "st": "post",
-   "hs": 2,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "nhl-401892800",
-   "lg": "nhl",
-   "date": "2026-11-27",
-   "t": "21:00",
-   "h": "Flyers",
-   "a": "Canucks",
-   "st": "post",
-   "hs": 5,
-   "as": 2,
-   "res": "H"
-  },
-  {
-   "id": "nhl-401892799",
-   "lg": "nhl",
-   "date": "2026-11-27",
-   "t": "21:00",
-   "h": "Lightning",
-   "a": "Senators",
-   "st": "post",
-   "hs": 2,
-   "as": 6,
-   "res": "A"
-  },
-  {
-   "id": "pl-401879225",
-   "lg": "pl",
-   "date": "2026-11-27",
-   "t": "21:00",
-   "h": "Nottm Forest",
-   "a": "Chelsea",
-   "st": "post",
-   "hs": 3,
-   "as": 2,
-   "res": "H"
-  },
-  {
-   "id": "nhl-401892804",
-   "lg": "nhl",
-   "date": "2026-11-27",
-   "t": "22:00",
-   "h": "Ducks",
-   "a": "Kings",
-   "st": "post",
-   "hs": 3,
-   "as": 5,
-   "res": "A"
-  },
-  {
-   "id": "nhl-401892805",
-   "lg": "nhl",
-   "date": "2026-11-27",
-   "t": "22:00",
-   "h": "Sharks",
-   "a": "Golden Knights",
-   "st": "post",
-   "hs": 4,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "nhl-401892803",
-   "lg": "nhl",
-   "date": "2026-11-27",
-   "t": "22:00",
-   "h": "Wild",
-   "a": "Avalanche",
-   "st": "post",
-   "hs": 3,
-   "as": 4,
-   "res": "A"
-  },
-  {
-   "id": "nhl-401892806",
-   "lg": "nhl",
-   "date": "2026-11-27",
-   "t": "23:30",
-   "h": "Blackhawks",
-   "a": "Rangers",
-   "st": "post",
-   "hs": 2,
-   "as": 1,
-   "res": "H"
-  },
   {
    "id": "nba-401909326",
    "lg": "nba",
@@ -7900,10 +7624,10 @@
    "t": "04:30",
    "h": "Clippers",
    "a": "Rockets",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 113,
+   "as": 127,
+   "res": "A"
   },
   {
    "id": "fivb-29605",
@@ -7912,10 +7636,10 @@
    "t": "17:30",
    "h": "#VolleyWrocław",
    "a": "BKS ZGO Bielsko-Biała",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "TAURON Liga Kobiet 2026/2027"
   },
   {
@@ -7925,10 +7649,10 @@
    "t": "18:00",
    "h": "Çorum FK",
    "a": "Amed SFK",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "vbw-401933352",
@@ -7937,10 +7661,10 @@
    "t": "18:00",
    "h": "Wisconsin",
    "a": "Indiana",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "bundesliga2-401885025",
@@ -7949,10 +7673,10 @@
    "t": "18:30",
    "h": "Bielefeld",
    "a": "Kaiserslautern",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "bundesliga2-401885024",
@@ -7961,10 +7685,10 @@
    "t": "18:30",
    "h": "Magdeburg",
    "a": "1. FC Nürnberg",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "ligue2-401876673",
@@ -7973,10 +7697,10 @@
    "t": "20:00",
    "h": "Boulogne",
    "a": "Rodez Aveyron",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "ligue2-401876672",
@@ -7985,10 +7709,10 @@
    "t": "20:00",
    "h": "Guingamp",
    "a": "Dijon FCO",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "ligue2-401876669",
@@ -7997,10 +7721,10 @@
    "t": "20:00",
    "h": "Nancy",
    "a": "Clermont Foot",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "ligue2-401876668",
@@ -8009,10 +7733,10 @@
    "t": "20:00",
    "h": "Nantes",
    "a": "Annecy",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "ligue2-401876671",
@@ -8021,10 +7745,22 @@
    "t": "20:00",
    "h": "Stade Laval",
    "a": "Dunkerque",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 4,
+   "res": "A"
+  },
+  {
+   "id": "vbw-401933353",
+   "lg": "vbw",
+   "date": "2026-12-11",
+   "t": "20:14",
+   "h": "Kentucky",
+   "a": "Purdue",
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "bundesliga-401884704",
@@ -8033,10 +7769,10 @@
    "t": "20:30",
    "h": "Hamburg",
    "a": "Schalke",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "laliga2-401883094",
@@ -8045,22 +7781,10 @@
    "t": "20:30",
    "h": "Almería",
    "a": "Albacete",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
-  },
-  {
-   "id": "vbw-401933353",
-   "lg": "vbw",
-   "date": "2026-12-11",
-   "t": "20:30",
-   "h": "Kentucky",
-   "a": "Purdue",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 3,
+   "res": "D"
   },
   {
    "id": "ligue1-401876375",
@@ -8069,10 +7793,10 @@
    "t": "20:45",
    "h": "Auxerre",
    "a": "Toulouse",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "seriea-401874775",
@@ -8081,10 +7805,10 @@
    "t": "20:45",
    "h": "Udinese",
    "a": "Frosinone",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "championship-401880099",
@@ -8093,10 +7817,10 @@
    "t": "21:00",
    "h": "Bolton",
    "a": "Wrexham",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "laliga-401882773",
@@ -8105,10 +7829,10 @@
    "t": "21:00",
    "h": "Elche",
    "a": "Sevilla",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "rccup-604258",
@@ -8117,10 +7841,10 @@
    "t": "21:00",
    "h": "Glasgow Warriors",
    "a": "Pau",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 43,
+   "as": 12,
+   "res": "H"
   },
   {
    "id": "rccup-604259",
@@ -8129,10 +7853,10 @@
    "t": "21:00",
    "h": "Stade Francais Paris",
    "a": "Northampton Saints",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 31,
+   "as": 38,
+   "res": "A"
   },
   {
    "id": "vbw-401933354",

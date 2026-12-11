@@ -1,4 +1,4 @@
-{"updated":"2026-12-11T05:47:38.633Z","m":[
+{"updated":"2026-12-11T23:18:11.222Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -43072,8 +43072,21 @@
 ["2026-12-10","vbiw","VakifBank SK (TUR)","SESI Volei Bauru (BRA)",3,0],
 ["2026-12-10","vbw","Louisville","Tennessee",3,2],
 ["2026-12-10","vbw","SMU","Arizona St",3,2],
+["2026-12-11","bundesliga2","Bielefeld","Kaiserslautern",2,2],
+["2026-12-11","bundesliga2","Magdeburg","1. FC Nürnberg",1,1],
+["2026-12-11","bundesliga","Hamburg","Schalke",1,3],
+["2026-12-11","championship","Bolton","Wrexham",1,0],
+["2026-12-11","laliga2","Almería","Albacete",3,3],
+["2026-12-11","laliga","Elche","Sevilla",0,0],
+["2026-12-11","ligue1","Auxerre","Toulouse",1,1],
+["2026-12-11","ligue2","Boulogne","Rodez Aveyron",3,2],
+["2026-12-11","ligue2","Guingamp","Dijon FCO",0,1],
+["2026-12-11","ligue2","Nancy","Clermont Foot",1,1],
+["2026-12-11","ligue2","Nantes","Annecy",2,2],
+["2026-12-11","ligue2","Stade Laval","Dunkerque",2,4],
 ["2026-12-11","nba","76ers","Pistons",93,110],
 ["2026-12-11","nba","Bucks","Raptors",119,130],
+["2026-12-11","nba","Clippers","Rockets",113,127],
 ["2026-12-11","nba","Heat","Cavaliers",139,89],
 ["2026-12-11","nba","Hornets","Knicks",103,114],
 ["2026-12-11","nba","Kings","Timberwolves",109,106],
@@ -43096,7 +43109,14 @@
 ["2026-12-11","nhl","Panthers","Penguins",2,0],
 ["2026-12-11","nhl","Sabres","Oilers",1,3],
 ["2026-12-11","nhl","Senators","Golden Knights",5,2],
+["2026-12-11","rccup","Glasgow Warriors","Pau",43,12],
+["2026-12-11","rccup","Stade Francais Paris","Northampton Saints",31,38],
+["2026-12-11","seriea","Udinese","Frosinone",2,3],
+["2026-12-11","superlig","Çorum FK","Amed SFK",0,4],
+["2026-12-11","vbiw","#VolleyWrocław","BKS ZGO Bielsko-Biała",3,2],
 ["2026-12-11","vbiw","Osasco São Cristóvão Saúde (BRA)","NEC Red Rockets Kawasaki (JPN)",3,1],
 ["2026-12-11","vbw","Florida","BYU",3,0],
-["2026-12-11","vbw","Pitt","Kansas",3,0]
+["2026-12-11","vbw","Kentucky","Purdue",3,0],
+["2026-12-11","vbw","Pitt","Kansas",3,0],
+["2026-12-11","vbw","Wisconsin","Indiana",3,0]
 ]}
