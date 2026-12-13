@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T05:55:26.164Z",
+ "updated": "2026-12-13T21:21:31.611Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8302,10 +8302,10 @@
    "t": "11:30",
    "h": "Kocaelispor",
    "a": "Genclerbirli",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "seriea-401875007",
@@ -8314,10 +8314,10 @@
    "t": "12:30",
    "h": "Lazio",
    "a": "AS Roma",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "bundesliga2-401885028",
@@ -8326,10 +8326,10 @@
    "t": "13:30",
    "h": "Bochum",
    "a": "Heidenheim",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "bundesliga2-401885022",
@@ -8338,10 +8338,10 @@
    "t": "13:30",
    "h": "Greuther Furth",
    "a": "Wolfsburg",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "bundesliga2-401885021",
@@ -8350,10 +8350,10 @@
    "t": "13:30",
    "h": "Osnabruck",
    "a": "St. Pauli",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "laliga2-401883091",
@@ -8362,10 +8362,10 @@
    "t": "14:00",
    "h": "Eibar",
    "a": "Gijón",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "laliga-401882776",
@@ -8374,10 +8374,10 @@
    "t": "14:00",
    "h": "Atlético",
    "a": "Valencia",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "rccup-604267",
@@ -8386,10 +8386,10 @@
    "t": "14:00",
    "h": "Exeter Chiefs",
    "a": "Connacht",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 19,
+   "as": 28,
+   "res": "A"
   },
   {
    "id": "rchal-604325",
@@ -8398,10 +8398,10 @@
    "t": "14:00",
    "h": "Cheetahs",
    "a": "Dragons",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 26,
+   "as": 29,
+   "res": "A"
   },
   {
    "id": "rchal-604324",
@@ -8410,10 +8410,10 @@
    "t": "14:00",
    "h": "Vannes",
    "a": "Edinburgh",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 22,
+   "as": 20,
+   "res": "H"
   },
   {
    "id": "superlig-401888225",
@@ -8422,10 +8422,10 @@
    "t": "14:00",
    "h": "Caykur Rizespor",
    "a": "Istanbul BB",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "superlig-401888224",
@@ -8434,10 +8434,10 @@
    "t": "14:00",
    "h": "Goztepe",
    "a": "Konyaspor",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "championship-401880096",
@@ -8446,10 +8446,10 @@
    "t": "15:00",
    "h": "Lincoln City",
    "a": "Norwich City",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "ligue1-401876372",
@@ -8458,10 +8458,10 @@
    "t": "15:00",
    "h": "Lorient",
    "a": "Lille",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "pl-401878746",
@@ -8470,10 +8470,10 @@
    "t": "15:00",
    "h": "Arsenal",
    "a": "Bournemouth",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "pl-401878745",
@@ -8482,10 +8482,10 @@
    "t": "15:00",
    "h": "Brighton",
    "a": "Everton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "pl-401878741",
@@ -8494,10 +8494,10 @@
    "t": "15:00",
    "h": "Sunderland",
    "a": "Nottm Forest",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "seriea-401874766",
@@ -8506,10 +8506,10 @@
    "t": "15:00",
    "h": "Inter Milan",
    "a": "Torino",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 3,
+   "res": "D"
   },
   {
    "id": "fivb-30486",
@@ -8518,10 +8518,10 @@
    "t": "15:00",
    "h": "Ślepsk Malow Suwałki",
    "a": "Asseco Resovia Rzeszów",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A",
    "comp": "TAURON Liga 2026/2027"
   },
   {
@@ -8531,10 +8531,10 @@
    "t": "15:30",
    "h": "Mainz",
    "a": "Freiburg",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "fivb-30051",
@@ -8543,10 +8543,10 @@
    "t": "16:00",
    "h": "Rana Verona",
    "a": "Pallavolo Padova",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
@@ -8556,10 +8556,10 @@
    "t": "16:15",
    "h": "Granada",
    "a": "Girona",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "laliga-401882774",
@@ -8568,10 +8568,10 @@
    "t": "16:15",
    "h": "Deportivo",
    "a": "Athletic",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "rccup-604268",
@@ -8580,10 +8580,10 @@
    "t": "16:15",
    "h": "Bordeaux Begles",
    "a": "Stormers",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 31,
+   "as": 17,
+   "res": "H"
   },
   {
    "id": "rchal-604326",
@@ -8592,10 +8592,10 @@
    "t": "16:15",
    "h": "Perpignan",
    "a": "Zebre",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 54,
+   "as": 19,
+   "res": "H"
   },
   {
    "id": "superlig-401888223",
@@ -8604,10 +8604,10 @@
    "t": "17:00",
    "h": "Fenerbahce",
    "a": "Trabzonspor",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "fivb-30053",
@@ -8616,10 +8616,10 @@
    "t": "17:00",
    "h": "Valsa Group Modena",
    "a": "Tinet Prata di Pordenone",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
@@ -8629,10 +8629,10 @@
    "t": "17:15",
    "h": "Rennes",
    "a": "Monaco",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "bundesliga-401884707",
@@ -8641,10 +8641,10 @@
    "t": "17:30",
    "h": "Hoffenheim",
    "a": "Bayern",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "pl-401879208",
@@ -8653,10 +8653,10 @@
    "t": "17:30",
    "h": "Coventry",
    "a": "Aston Villa",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 6,
+   "res": "A"
   },
   {
    "id": "seriea-401874761",
@@ -8665,10 +8665,10 @@
    "t": "18:00",
    "h": "Parma",
    "a": "Fiorentina",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "fivb-30054",
@@ -8677,10 +8677,10 @@
    "t": "18:00",
    "h": "Allianz Milano",
    "a": "Gas Sales Bluenergy Piacenza",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
@@ -8690,10 +8690,10 @@
    "t": "18:00",
    "h": "Cisterna Volley",
    "a": "Acqua Sant'Anna Cuneo",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
@@ -8703,10 +8703,10 @@
    "t": "18:00",
    "h": "Energa Trefl Gdańsk",
    "a": "ZAKSA Kędzierzyn-Koźle",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "TAURON Liga 2026/2027"
   },
   {
@@ -8716,10 +8716,10 @@
    "t": "18:30",
    "h": "Córdoba",
    "a": "Castellón",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "laliga2-401883088",
@@ -8728,10 +8728,10 @@
    "t": "18:30",
    "h": "Mallorca",
    "a": "Burgos",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "laliga-401882768",
@@ -8740,10 +8740,10 @@
    "t": "18:30",
    "h": "Real Sociedad",
    "a": "Getafe",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "rccup-604269",
@@ -8752,10 +8752,10 @@
    "t": "18:30",
    "h": "Racing 92",
    "a": "Gloucester Rugby",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 52,
+   "as": 24,
+   "res": "H"
   },
   {
    "id": "nfl-401873119",
@@ -8764,10 +8764,10 @@
    "t": "19:00",
    "h": "Bengals",
    "a": "Chiefs",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 30,
+   "as": 20,
+   "res": "H"
   },
   {
    "id": "nfl-401873110",
@@ -8776,10 +8776,10 @@
    "t": "19:00",
    "h": "Browns",
    "a": "Falcons",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 27,
+   "as": 13,
+   "res": "H"
   },
   {
    "id": "nfl-401873113",
@@ -8788,10 +8788,10 @@
    "t": "19:00",
    "h": "Commanders",
    "a": "Texans",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 22,
+   "as": 19,
+   "res": "H"
   },
   {
    "id": "nfl-401873111",
@@ -8800,10 +8800,10 @@
    "t": "19:00",
    "h": "Dolphins",
    "a": "Bears",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 23,
+   "as": 29,
+   "res": "A"
   },
   {
    "id": "nfl-401873114",
@@ -8812,10 +8812,10 @@
    "t": "19:00",
    "h": "Eagles",
    "a": "Colts",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 27,
+   "res": "A"
   },
   {
    "id": "nfl-401873112",
@@ -8824,7 +8824,7 @@
    "t": "19:00",
    "h": "Jets",
    "a": "Broncos",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8836,10 +8836,10 @@
    "t": "19:00",
    "h": "Lions",
    "a": "Titans",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 31,
+   "as": 24,
+   "res": "H"
   },
   {
    "id": "nfl-401873115",
@@ -8848,10 +8848,10 @@
    "t": "19:00",
    "h": "Panthers",
    "a": "Saints",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 52,
+   "as": 35,
+   "res": "H"
   },
   {
    "id": "nfl-401873116",
@@ -8860,7 +8860,7 @@
    "t": "19:00",
    "h": "Ravens",
    "a": "Buccaneers",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8872,10 +8872,10 @@
    "t": "19:00",
    "h": "Hurricanes",
    "a": "Bruins",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "fivb-30052",
@@ -8884,10 +8884,10 @@
    "t": "19:00",
    "h": "Itas Trentino",
    "a": "Vero Volley Monza",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
@@ -8897,10 +8897,10 @@
    "t": "19:00",
    "h": "Kentucky",
    "a": "Wisconsin",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "bundesliga-401884702",
@@ -8909,10 +8909,10 @@
    "t": "19:30",
    "h": "Bremen",
    "a": "Leverkusen",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "pl-401879207",
@@ -8921,10 +8921,10 @@
    "t": "20:00",
    "h": "C Palace",
    "a": "Man Utd",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "fivb-29145",
@@ -8933,10 +8933,10 @@
    "t": "20:00",
    "h": "SESI Volei Bauru (BRA)",
    "a": "Osasco São Cristóvão Saúde (BRA)",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "FIVB Volleyball Women's Club World Championship 2026"
   },
   {
@@ -8946,10 +8946,10 @@
    "t": "20:30",
    "h": "NEONET Norwid Częstochowa",
    "a": "BOGDANKA LUK Lublin",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "TAURON Liga 2026/2027"
   },
   {
@@ -8959,7 +8959,7 @@
    "t": "20:45",
    "h": "Lyon",
    "a": "Marseille",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8971,7 +8971,7 @@
    "t": "20:45",
    "h": "Napoli",
    "a": "Milan",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8983,7 +8983,7 @@
    "t": "21:00",
    "h": "Valladolid",
    "a": "Tenerife",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8995,7 +8995,7 @@
    "t": "21:00",
    "h": "Real Madrid",
    "a": "Osasuna",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9007,7 +9007,7 @@
    "t": "21:00",
    "h": "Nets",
    "a": "Celtics",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9019,7 +9019,7 @@
    "t": "21:30",
    "h": "Thunder",
    "a": "Raptors",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9031,7 +9031,7 @@
    "t": "21:30",
    "h": "Nebraska",
    "a": "Penn State",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9043,7 +9043,7 @@
    "t": "22:05",
    "h": "Raiders",
    "a": "Chargers",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9115,7 +9115,7 @@
    "t": "00:00",
    "h": "Eczacıbaşı Peron Istanbul (TUR)",
    "a": "VakifBank SK (TUR)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -9262,7 +9262,7 @@
    "t": "20:30",
    "h": "Stilon Gorzów",
    "a": "GKS Katowice",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
