@@ -1,4 +1,4 @@
-{"updated":"2026-12-16T17:03:20.738Z","m":[
+{"updated":"2026-12-16T23:57:56.811Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -43322,6 +43322,14 @@
 ["2026-12-15","vbim","Jakarta Bhayangkara (INA)","Al Ahly SC (EGY)",3,2],
 ["2026-12-15","vbim","Sir Sicoma Monini Perugia (ITA)","Sada Cruzeiro (BRA)",3,0],
 ["2026-12-15","vbim","Vôlei Renata (BRA)","Ziraat Bankkart (TUR)",1,3],
+["2026-12-16","copa_del_rey","Arosa","Atlético",0,5],
+["2026-12-16","copa_del_rey","Castellón","Albacete",3,1],
+["2026-12-16","copa_del_rey","Girona","Alavés",0,3],
+["2026-12-16","copa_del_rey","Mirandés","Deportivo",1,2],
+["2026-12-16","copa_del_rey","Rayo Majadahonda","Osasuna",2,1],
+["2026-12-16","copa_del_rey","Reus FCR","Real Sociedad",1,2],
+["2026-12-16","copa_del_rey","Sant Andreu","Valencia",1,2],
+["2026-12-16","coppa_italia","Napoli","Fiorentina",1,1],
 ["2026-12-16","nba","Cavaliers","Spurs",113,117],
 ["2026-12-16","nba","Trail Blazers","Nuggets",111,120],
 ["2026-12-16","nhl","Blue Jackets","Hurricanes",2,8],
@@ -43335,5 +43343,8 @@
 ["2026-12-16","nhl","Sabres","Flames",4,3],
 ["2026-12-16","nhl","Stars","Capitals",1,3],
 ["2026-12-16","nhl","Wild","Maple Leafs",3,2],
+["2026-12-16","vbim","Aluron CMC Warta Zawiercie (POL)","Ziraat Bankkart (TUR)",3,0],
+["2026-12-16","vbim","Jakarta Bhayangkara (INA)","Sada Cruzeiro (BRA)",0,3],
+["2026-12-16","vbim","Sir Sicoma Monini Perugia (ITA)","Al Ahly SC (EGY)",3,0],
 ["2026-12-16","vbim","Vôlei Renata (BRA)","Foolad Sirjan Iranian (IRI)",1,3]
 ]}

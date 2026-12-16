@@ -2,56 +2,8 @@
  "source": "OpenLigaDB (https://www.openligadb.de)",
  "license": "ODbL 1.0",
  "licenseUrl": "https://www.openligadb.de/lizenz",
- "updated": "2026-12-16T05:52:34.717Z",
+ "updated": "2026-12-16T23:57:34.635Z",
  "matches": [
-  {
-   "id": "opendb-dfb_pokal-88754",
-   "lg": "dfb_pokal",
-   "date": "2026-12-02",
-   "t": "18:00",
-   "h": "1. FC Kaiserslautern",
-   "a": "SC Freiburg",
-   "st": "post",
-   "hs": 1,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "opendb-dfb_pokal-88751",
-   "lg": "dfb_pokal",
-   "date": "2026-12-02",
-   "t": "18:00",
-   "h": "Bayer 04 Leverkusen",
-   "a": "RB Leipzig",
-   "st": "post",
-   "hs": 3,
-   "as": 3,
-   "res": "D"
-  },
-  {
-   "id": "opendb-dfb_pokal-88749",
-   "lg": "dfb_pokal",
-   "date": "2026-12-02",
-   "t": "20:45",
-   "h": "Eintracht Frankfurt",
-   "a": "Borussia Dortmund",
-   "st": "post",
-   "hs": 5,
-   "as": 2,
-   "res": "H"
-  },
-  {
-   "id": "opendb-dfb_pokal-88756",
-   "lg": "dfb_pokal",
-   "date": "2026-12-02",
-   "t": "20:45",
-   "h": "VfL Bochum",
-   "a": "FC Augsburg",
-   "st": "post",
-   "hs": 1,
-   "as": 2,
-   "res": "A"
-  },
   {
    "id": "opendb-ucl-87479",
    "lg": "ucl",
