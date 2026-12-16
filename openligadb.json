@@ -2,56 +2,8 @@
  "source": "OpenLigaDB (https://www.openligadb.de)",
  "license": "ODbL 1.0",
  "licenseUrl": "https://www.openligadb.de/lizenz",
- "updated": "2026-12-11T05:47:13.900Z",
+ "updated": "2026-12-16T05:52:34.717Z",
  "matches": [
-  {
-   "id": "opendb-dfb_pokal-88755",
-   "lg": "dfb_pokal",
-   "date": "2026-12-01",
-   "t": "18:00",
-   "h": "Holstein Kiel",
-   "a": "1. FC Köln",
-   "st": "post",
-   "hs": 5,
-   "as": 2,
-   "res": "H"
-  },
-  {
-   "id": "opendb-dfb_pokal-88750",
-   "lg": "dfb_pokal",
-   "date": "2026-12-01",
-   "t": "18:00",
-   "h": "VfB Stuttgart",
-   "a": "Dynamo Dresden",
-   "st": "post",
-   "hs": 2,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "opendb-dfb_pokal-88753",
-   "lg": "dfb_pokal",
-   "date": "2026-12-01",
-   "t": "20:45",
-   "h": "Borussia Mönchengladbach",
-   "a": "SV Darmstadt 98",
-   "st": "post",
-   "hs": 1,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "opendb-dfb_pokal-88752",
-   "lg": "dfb_pokal",
-   "date": "2026-12-01",
-   "t": "20:45",
-   "h": "FC Bayern München",
-   "a": "Hertha BSC",
-   "st": "post",
-   "hs": 6,
-   "as": 1,
-   "res": "H"
-  },
   {
    "id": "opendb-dfb_pokal-88754",
    "lg": "dfb_pokal",

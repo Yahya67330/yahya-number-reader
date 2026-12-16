@@ -1,4 +1,4 @@
-{"updated":"2026-12-15T11:58:15.776Z","m":[
+{"updated":"2026-12-16T05:52:50.343Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -43296,6 +43296,12 @@
 ["2026-12-14","vbiw","Eczacıbaşı Peron Istanbul (TUR)","VakifBank SK (TUR)",0,3],
 ["2026-12-14","vbiw","ITA TOOLS  STAL Mielec","Sokół & Hagric Mogilno",2,3],
 ["2026-12-14","vbiw","LOTTO Chemik Police","Metalkas Pałac Bydgoszcz",1,3],
+["2026-12-15","copa_del_rey","Antequera CF","Villarreal",1,1],
+["2026-12-15","copa_del_rey","Europa","Málaga",1,0],
+["2026-12-15","copa_del_rey","FC Cartagena","Sevilla",1,1],
+["2026-12-15","copa_del_rey","Real Zaragoza","Barcelona",0,3],
+["2026-12-15","copa_del_rey","Zamora CF","Betis",0,3],
+["2026-12-15","coppa_italia","Bologna","Palermo",1,1],
 ["2026-12-15","nba","Bulls","Heat",120,125],
 ["2026-12-15","nba","Celtics","Wizards",134,103],
 ["2026-12-15","nba","Grizzlies","Warriors",135,129],
@@ -43311,5 +43317,21 @@
 ["2026-12-15","nhl","Avalanche","Mammoth",2,3],
 ["2026-12-15","nhl","Canadiens","Oilers",4,1],
 ["2026-12-15","nhl","Flyers","Panthers",4,3],
-["2026-12-15","nhl","Sharks","Canucks",5,2]
+["2026-12-15","nhl","Sharks","Canucks",5,2],
+["2026-12-15","vbim","Aluron CMC Warta Zawiercie (POL)","Foolad Sirjan Iranian (IRI)",3,0],
+["2026-12-15","vbim","Jakarta Bhayangkara (INA)","Al Ahly SC (EGY)",3,2],
+["2026-12-15","vbim","Sir Sicoma Monini Perugia (ITA)","Sada Cruzeiro (BRA)",3,0],
+["2026-12-15","vbim","Vôlei Renata (BRA)","Ziraat Bankkart (TUR)",1,3],
+["2026-12-16","nba","Cavaliers","Spurs",113,117],
+["2026-12-16","nhl","Blue Jackets","Hurricanes",2,8],
+["2026-12-16","nhl","Blues","Jets",1,2],
+["2026-12-16","nhl","Bruins","Panthers",4,3],
+["2026-12-16","nhl","Devils","Rangers",2,3],
+["2026-12-16","nhl","Mammoth","Islanders",2,3],
+["2026-12-16","nhl","Penguins","Lightning",6,2],
+["2026-12-16","nhl","Predators","Kraken",2,8],
+["2026-12-16","nhl","Red Wings","Kings",3,0],
+["2026-12-16","nhl","Sabres","Flames",4,3],
+["2026-12-16","nhl","Stars","Capitals",1,3],
+["2026-12-16","nhl","Wild","Maple Leafs",3,2]
 ]}

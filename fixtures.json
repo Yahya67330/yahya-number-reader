@@ -1,343 +1,7 @@
 {
- "updated": "2026-12-15T11:58:15.714Z",
+ "updated": "2026-12-16T05:52:50.279Z",
  "tz": "Europe/Paris",
  "matches": [
-  {
-   "id": "nba-401910061",
-   "lg": "nba",
-   "date": "2026-12-01",
-   "t": "01:00",
-   "h": "Hornets",
-   "a": "Wizards",
-   "st": "post",
-   "hs": 115,
-   "as": 103,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910062",
-   "lg": "nba",
-   "date": "2026-12-01",
-   "t": "01:00",
-   "h": "Pistons",
-   "a": "Nuggets",
-   "st": "post",
-   "hs": 112,
-   "as": 99,
-   "res": "H"
-  },
-  {
-   "id": "nhl-401892827",
-   "lg": "nhl",
-   "date": "2026-12-01",
-   "t": "01:00",
-   "h": "Penguins",
-   "a": "Blue Jackets",
-   "st": "post",
-   "hs": 3,
-   "as": 5,
-   "res": "A"
-  },
-  {
-   "id": "nhl-401892826",
-   "lg": "nhl",
-   "date": "2026-12-01",
-   "t": "01:00",
-   "h": "Rangers",
-   "a": "Hurricanes",
-   "st": "post",
-   "hs": 0,
-   "as": 5,
-   "res": "A"
-  },
-  {
-   "id": "nba-401910063",
-   "lg": "nba",
-   "date": "2026-12-01",
-   "t": "01:30",
-   "h": "Nets",
-   "a": "Thunder",
-   "st": "post",
-   "hs": 101,
-   "as": 109,
-   "res": "A"
-  },
-  {
-   "id": "nba-401910064",
-   "lg": "nba",
-   "date": "2026-12-01",
-   "t": "01:30",
-   "h": "Rockets",
-   "a": "Lakers",
-   "st": "post",
-   "hs": 110,
-   "as": 105,
-   "res": "H"
-  },
-  {
-   "id": "nhl-401892829",
-   "lg": "nhl",
-   "date": "2026-12-01",
-   "t": "01:30",
-   "h": "Jets",
-   "a": "Blackhawks",
-   "st": "post",
-   "hs": 2,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "nhl-401892828",
-   "lg": "nhl",
-   "date": "2026-12-01",
-   "t": "01:30",
-   "h": "Maple Leafs",
-   "a": "Flyers",
-   "st": "post",
-   "hs": 3,
-   "as": 2,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910066",
-   "lg": "nba",
-   "date": "2026-12-01",
-   "t": "02:00",
-   "h": "Bucks",
-   "a": "Spurs",
-   "st": "post",
-   "hs": 132,
-   "as": 125,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910065",
-   "lg": "nba",
-   "date": "2026-12-01",
-   "t": "02:00",
-   "h": "Mavericks",
-   "a": "Celtics",
-   "st": "post",
-   "hs": 101,
-   "as": 125,
-   "res": "A"
-  },
-  {
-   "id": "nhl-401892830",
-   "lg": "nhl",
-   "date": "2026-12-01",
-   "t": "03:30",
-   "h": "Mammoth",
-   "a": "Canadiens",
-   "st": "post",
-   "hs": 1,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910067",
-   "lg": "nba",
-   "date": "2026-12-01",
-   "t": "04:00",
-   "h": "Kings",
-   "a": "Pelicans",
-   "st": "post",
-   "hs": 105,
-   "as": 113,
-   "res": "A"
-  },
-  {
-   "id": "dfb_pokal-401932919",
-   "lg": "dfb_pokal",
-   "date": "2026-12-01",
-   "t": "18:00",
-   "h": "Holstein Kiel",
-   "a": "Cologne",
-   "st": "post",
-   "hs": 5,
-   "as": 2,
-   "res": "H"
-  },
-  {
-   "id": "dfb_pokal-401932937",
-   "lg": "dfb_pokal",
-   "date": "2026-12-01",
-   "t": "18:00",
-   "h": "Stuttgart",
-   "a": "D Dresden",
-   "st": "post",
-   "hs": 2,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "copa_del_rey-401936411",
-   "lg": "copa_del_rey",
-   "date": "2026-12-01",
-   "t": "19:00",
-   "h": "Antequera CF",
-   "a": "Levante",
-   "st": "post",
-   "hs": 2,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "copa_del_rey-401936401",
-   "lg": "copa_del_rey",
-   "date": "2026-12-01",
-   "t": "19:00",
-   "h": "Reus FCR",
-   "a": "Racing",
-   "st": "post",
-   "hs": 3,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "copa_del_rey-401936417",
-   "lg": "copa_del_rey",
-   "date": "2026-12-01",
-   "t": "19:30",
-   "h": "Huesca",
-   "a": "Girona",
-   "st": "post",
-   "hs": 2,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "copa_del_rey-401936424",
-   "lg": "copa_del_rey",
-   "date": "2026-12-01",
-   "t": "20:00",
-   "h": "Albacete",
-   "a": "Las Palmas",
-   "st": "post",
-   "hs": 2,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "copa_del_rey-401936422",
-   "lg": "copa_del_rey",
-   "date": "2026-12-01",
-   "t": "20:00",
-   "h": "Ponferradina",
-   "a": "FC Andorra",
-   "st": "post",
-   "hs": 1,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "dfb_pokal-401932935",
-   "lg": "dfb_pokal",
-   "date": "2026-12-01",
-   "t": "20:45",
-   "h": "Bayern",
-   "a": "Hertha",
-   "st": "post",
-   "hs": 6,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "dfb_pokal-401932915",
-   "lg": "dfb_pokal",
-   "date": "2026-12-01",
-   "t": "20:45",
-   "h": "Gladbach",
-   "a": "Darmstadt",
-   "st": "post",
-   "hs": 1,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "copa_del_rey-401936400",
-   "lg": "copa_del_rey",
-   "date": "2026-12-01",
-   "t": "21:00",
-   "h": "Europa",
-   "a": "Rayo",
-   "st": "post",
-   "hs": 4,
-   "as": 4,
-   "res": "D"
-  },
-  {
-   "id": "copa_del_rey-401936406",
-   "lg": "copa_del_rey",
-   "date": "2026-12-01",
-   "t": "21:00",
-   "h": "Extremadura",
-   "a": "Betis",
-   "st": "post",
-   "hs": 1,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "copa_del_rey-401936408",
-   "lg": "copa_del_rey",
-   "date": "2026-12-01",
-   "t": "21:00",
-   "h": "FC Cartagena",
-   "a": "Elche",
-   "st": "post",
-   "hs": 4,
-   "as": 3,
-   "res": "H"
-  },
-  {
-   "id": "copa_del_rey-401936397",
-   "lg": "copa_del_rey",
-   "date": "2026-12-01",
-   "t": "21:00",
-   "h": "Gim. Torrelavega",
-   "a": "Alavés",
-   "st": "post",
-   "hs": 0,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "copa_del_rey-401936399",
-   "lg": "copa_del_rey",
-   "date": "2026-12-01",
-   "t": "21:00",
-   "h": "Numancia",
-   "a": "Athletic",
-   "st": "post",
-   "hs": 0,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "coppa_italia-401912257",
-   "lg": "coppa_italia",
-   "date": "2026-12-01",
-   "t": "21:00",
-   "h": "Inter Milan",
-   "a": "Genoa",
-   "st": "post",
-   "hs": 1,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "pl-401879221",
-   "lg": "pl",
-   "date": "2026-12-01",
-   "t": "21:00",
-   "h": "Coventry",
-   "a": "Ipswich",
-   "st": "post",
-   "hs": 2,
-   "as": 0,
-   "res": "H"
-  },
   {
    "id": "nba-401910069",
    "lg": "nba",
@@ -8591,10 +8255,10 @@
    "t": "16:00",
    "h": "Vôlei Renata (BRA)",
    "a": "Ziraat Bankkart (TUR)",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A",
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
@@ -8604,10 +8268,10 @@
    "t": "17:00",
    "h": "Jakarta Bhayangkara (INA)",
    "a": "Al Ahly SC (EGY)",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
@@ -8617,10 +8281,10 @@
    "t": "19:00",
    "h": "Europa",
    "a": "Málaga",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "copa_del_rey-401938071",
@@ -8629,10 +8293,10 @@
    "t": "19:00",
    "h": "Zamora CF",
    "a": "Betis",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "fivb-29195",
@@ -8641,10 +8305,10 @@
    "t": "19:30",
    "h": "Aluron CMC Warta Zawiercie (POL)",
    "a": "Foolad Sirjan Iranian (IRI)",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
@@ -8654,10 +8318,10 @@
    "t": "20:30",
    "h": "Sir Sicoma Monini Perugia (ITA)",
    "a": "Sada Cruzeiro (BRA)",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
@@ -8667,10 +8331,10 @@
    "t": "21:00",
    "h": "Antequera CF",
    "a": "Villarreal",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "copa_del_rey-401938072",
@@ -8679,10 +8343,10 @@
    "t": "21:00",
    "h": "FC Cartagena",
    "a": "Sevilla",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "copa_del_rey-401938080",
@@ -8691,10 +8355,10 @@
    "t": "21:00",
    "h": "Real Zaragoza",
    "a": "Barcelona",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "coppa_italia-401912258",
@@ -8703,10 +8367,10 @@
    "t": "21:00",
    "h": "Bologna",
    "a": "Palermo",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "nhl-401892936",
@@ -8715,10 +8379,10 @@
    "t": "01:00",
    "h": "Blue Jackets",
    "a": "Hurricanes",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 8,
+   "res": "A"
   },
   {
    "id": "nhl-401892931",
@@ -8727,10 +8391,10 @@
    "t": "01:00",
    "h": "Bruins",
    "a": "Panthers",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 3,
+   "res": "H"
   },
   {
    "id": "nhl-401892934",
@@ -8739,10 +8403,10 @@
    "t": "01:00",
    "h": "Devils",
    "a": "Rangers",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "nhl-401892935",
@@ -8751,10 +8415,10 @@
    "t": "01:00",
    "h": "Penguins",
    "a": "Lightning",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 6,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "nhl-401892932",
@@ -8763,10 +8427,10 @@
    "t": "01:00",
    "h": "Sabres",
    "a": "Flames",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 3,
+   "res": "H"
   },
   {
    "id": "nhl-401892933",
@@ -8775,10 +8439,10 @@
    "t": "01:30",
    "h": "Red Wings",
    "a": "Kings",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "nba-401910115",
@@ -8787,10 +8451,10 @@
    "t": "02:00",
    "h": "Cavaliers",
    "a": "Spurs",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 113,
+   "as": 117,
+   "res": "A"
   },
   {
    "id": "nhl-401892937",
@@ -8799,10 +8463,10 @@
    "t": "02:00",
    "h": "Blues",
    "a": "Jets",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "nhl-401892938",
@@ -8811,10 +8475,10 @@
    "t": "02:00",
    "h": "Predators",
    "a": "Kraken",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 8,
+   "res": "A"
   },
   {
    "id": "nhl-401892939",
@@ -8823,10 +8487,10 @@
    "t": "02:00",
    "h": "Wild",
    "a": "Maple Leafs",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "nhl-401892940",
@@ -8835,10 +8499,10 @@
    "t": "03:00",
    "h": "Mammoth",
    "a": "Islanders",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "nhl-401892941",
@@ -8847,10 +8511,10 @@
    "t": "03:30",
    "h": "Stars",
    "a": "Capitals",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "nba-401910116",
@@ -8859,7 +8523,7 @@
    "t": "05:00",
    "h": "Trail Blazers",
    "a": "Nuggets",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -12864,6 +12528,174 @@
    "as": null,
    "res": null,
    "comp": "TAURON Liga 2026/2027"
+  },
+  {
+   "id": "nba-401910169",
+   "lg": "nba",
+   "date": "2026-12-23",
+   "t": "01:00",
+   "h": "Wizards",
+   "a": "Raptors",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892987",
+   "lg": "nhl",
+   "date": "2026-12-23",
+   "t": "01:00",
+   "h": "Blue Jackets",
+   "a": "Canadiens",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892984",
+   "lg": "nhl",
+   "date": "2026-12-23",
+   "t": "01:00",
+   "h": "Islanders",
+   "a": "Bruins",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892983",
+   "lg": "nhl",
+   "date": "2026-12-23",
+   "t": "01:00",
+   "h": "Lightning",
+   "a": "Blues",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892986",
+   "lg": "nhl",
+   "date": "2026-12-23",
+   "t": "01:00",
+   "h": "Penguins",
+   "a": "Sabres",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892985",
+   "lg": "nhl",
+   "date": "2026-12-23",
+   "t": "01:00",
+   "h": "Rangers",
+   "a": "Devils",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892988",
+   "lg": "nhl",
+   "date": "2026-12-23",
+   "t": "01:00",
+   "h": "Red Wings",
+   "a": "Maple Leafs",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nba-401910170",
+   "lg": "nba",
+   "date": "2026-12-23",
+   "t": "02:00",
+   "h": "Thunder",
+   "a": "Pistons",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892989",
+   "lg": "nhl",
+   "date": "2026-12-23",
+   "t": "02:00",
+   "h": "Predators",
+   "a": "Jets",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892990",
+   "lg": "nhl",
+   "date": "2026-12-23",
+   "t": "02:00",
+   "h": "Stars",
+   "a": "Flames",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892991",
+   "lg": "nhl",
+   "date": "2026-12-23",
+   "t": "02:00",
+   "h": "Wild",
+   "a": "Kings",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892993",
+   "lg": "nhl",
+   "date": "2026-12-23",
+   "t": "03:30",
+   "h": "Ducks",
+   "a": "Golden Knights",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nhl-401892992",
+   "lg": "nhl",
+   "date": "2026-12-23",
+   "t": "03:40",
+   "h": "Kraken",
+   "a": "Sharks",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
+   "id": "nba-401910171",
+   "lg": "nba",
+   "date": "2026-12-23",
+   "t": "04:30",
+   "h": "Warriors",
+   "a": "Mavericks",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
   },
   {
    "id": "fivb-30228",
