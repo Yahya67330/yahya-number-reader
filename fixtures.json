@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T05:52:50.279Z",
+ "updated": "2026-12-16T17:03:20.663Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8523,10 +8523,10 @@
    "t": "05:00",
    "h": "Trail Blazers",
    "a": "Nuggets",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 111,
+   "as": 120,
+   "res": "A"
   },
   {
    "id": "fivb-29197",
@@ -8535,10 +8535,10 @@
    "t": "16:00",
    "h": "Vôlei Renata (BRA)",
    "a": "Foolad Sirjan Iranian (IRI)",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A",
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
@@ -8548,7 +8548,7 @@
    "t": "17:00",
    "h": "Jakarta Bhayangkara (INA)",
    "a": "Sada Cruzeiro (BRA)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -8597,7 +8597,7 @@
    "t": "19:30",
    "h": "Aluron CMC Warta Zawiercie (POL)",
    "a": "Ziraat Bankkart (TUR)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -8610,7 +8610,7 @@
    "t": "20:30",
    "h": "Sir Sicoma Monini Perugia (ITA)",
    "a": "Al Ahly SC (EGY)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
