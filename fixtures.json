@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T05:40:21.422Z",
+ "updated": "2026-12-17T12:51:36.849Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8347,10 +8347,10 @@
    "t": "04:00",
    "h": "Golden Knights",
    "a": "Sharks",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "fivb-29827",
@@ -8372,7 +8372,7 @@
    "t": "16:00",
    "h": "Ziraat Bankkart (TUR)",
    "a": "Foolad Sirjan Iranian (IRI)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -8422,7 +8422,7 @@
    "t": "19:30",
    "h": "Aluron CMC Warta Zawiercie (POL)",
    "a": "Vôlei Renata (BRA)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -8882,10 +8882,10 @@
    "t": "10:35",
    "h": "Victorina Himeji",
    "a": "Gunma Green Wings",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A",
    "comp": "Women's Japan League 2026/2027"
   },
   {
