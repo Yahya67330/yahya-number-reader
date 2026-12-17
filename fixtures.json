@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T12:51:36.849Z",
+ "updated": "2026-12-17T19:41:18.543Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8372,10 +8372,10 @@
    "t": "16:00",
    "h": "Ziraat Bankkart (TUR)",
    "a": "Foolad Sirjan Iranian (IRI)",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
@@ -8385,10 +8385,10 @@
    "t": "17:00",
    "h": "Al Ahly SC (EGY)",
    "a": "Sada Cruzeiro (BRA)",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
@@ -8398,7 +8398,7 @@
    "t": "19:00",
    "h": "Cádiz",
    "a": "Gijón",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8410,7 +8410,7 @@
    "t": "19:00",
    "h": "FC Andorra",
    "a": "Tenerife",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8435,7 +8435,7 @@
    "t": "20:30",
    "h": "Energa Indykpol AZS Olsztyn",
    "a": "Podziemia Kredowe ChKS Chełm",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -8448,7 +8448,7 @@
    "t": "20:30",
    "h": "Sir Sicoma Monini Perugia (ITA)",
    "a": "Jakarta Bhayangkara (INA)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
