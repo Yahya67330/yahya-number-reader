@@ -1,4 +1,4 @@
-{"updated":"2026-12-16T23:57:56.811Z","m":[
+{"updated":"2026-12-17T05:40:21.478Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -43346,5 +43346,21 @@
 ["2026-12-16","vbim","Aluron CMC Warta Zawiercie (POL)","Ziraat Bankkart (TUR)",3,0],
 ["2026-12-16","vbim","Jakarta Bhayangkara (INA)","Sada Cruzeiro (BRA)",0,3],
 ["2026-12-16","vbim","Sir Sicoma Monini Perugia (ITA)","Al Ahly SC (EGY)",3,0],
-["2026-12-16","vbim","Vôlei Renata (BRA)","Foolad Sirjan Iranian (IRI)",1,3]
+["2026-12-16","vbim","Vôlei Renata (BRA)","Foolad Sirjan Iranian (IRI)",1,3],
+["2026-12-17","nba","Bulls","Jazz",131,96],
+["2026-12-17","nba","Celtics","Wizards",119,114],
+["2026-12-17","nba","Grizzlies","Heat",113,106],
+["2026-12-17","nba","Hornets","Clippers",109,86],
+["2026-12-17","nba","Magic","Cavaliers",112,130],
+["2026-12-17","nba","Nets","Mavericks",118,124],
+["2026-12-17","nba","Pacers","Warriors",129,106],
+["2026-12-17","nba","Pelicans","Knicks",113,114],
+["2026-12-17","nba","Pistons","Suns",108,120],
+["2026-12-17","nba","Raptors","Spurs",93,106],
+["2026-12-17","nba","Rockets","Bucks",122,111],
+["2026-12-17","nba","Thunder","Kings",113,102],
+["2026-12-17","nba","Timberwolves","Lakers",118,121],
+["2026-12-17","nhl","Avalanche","Islanders",5,3],
+["2026-12-17","nhl","Ducks","Canucks",4,2],
+["2026-12-17","nhl","Flyers","Rangers",4,2]
 ]}
