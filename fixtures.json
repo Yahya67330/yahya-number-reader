@@ -1,271 +1,7 @@
 {
- "updated": "2026-12-17T19:41:18.543Z",
+ "updated": "2026-12-18T00:27:16.866Z",
  "tz": "Europe/Paris",
  "matches": [
-  {
-   "id": "nba-401910077",
-   "lg": "nba",
-   "date": "2026-12-03",
-   "t": "01:00",
-   "h": "76ers",
-   "a": "Nuggets",
-   "st": "post",
-   "hs": 119,
-   "as": 103,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910076",
-   "lg": "nba",
-   "date": "2026-12-03",
-   "t": "01:00",
-   "h": "Pistons",
-   "a": "Grizzlies",
-   "st": "post",
-   "hs": 97,
-   "as": 89,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910078",
-   "lg": "nba",
-   "date": "2026-12-03",
-   "t": "01:30",
-   "h": "Celtics",
-   "a": "Hornets",
-   "st": "post",
-   "hs": 105,
-   "as": 99,
-   "res": "H"
-  },
-  {
-   "id": "nhl-401892840",
-   "lg": "nhl",
-   "date": "2026-12-03",
-   "t": "01:30",
-   "h": "Canadiens",
-   "a": "Lightning",
-   "st": "post",
-   "hs": 1,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "nba-401910080",
-   "lg": "nba",
-   "date": "2026-12-03",
-   "t": "02:00",
-   "h": "Bucks",
-   "a": "Knicks",
-   "st": "post",
-   "hs": 114,
-   "as": 103,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910085",
-   "lg": "nba",
-   "date": "2026-12-03",
-   "t": "02:00",
-   "h": "Hawks",
-   "a": "Pacers",
-   "st": "post",
-   "hs": 119,
-   "as": 127,
-   "res": "A"
-  },
-  {
-   "id": "nba-401910079",
-   "lg": "nba",
-   "date": "2026-12-03",
-   "t": "02:00",
-   "h": "Mavericks",
-   "a": "Magic",
-   "st": "post",
-   "hs": 96,
-   "as": 104,
-   "res": "A"
-  },
-  {
-   "id": "nba-401910081",
-   "lg": "nba",
-   "date": "2026-12-03",
-   "t": "02:00",
-   "h": "Pelicans",
-   "a": "Lakers",
-   "st": "post",
-   "hs": 123,
-   "as": 129,
-   "res": "A"
-  },
-  {
-   "id": "nba-401910088",
-   "lg": "nba",
-   "date": "2026-12-03",
-   "t": "02:00",
-   "h": "Spurs",
-   "a": "Raptors",
-   "st": "post",
-   "hs": 120,
-   "as": 109,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910082",
-   "lg": "nba",
-   "date": "2026-12-03",
-   "t": "02:00",
-   "h": "Thunder",
-   "a": "Nets",
-   "st": "post",
-   "hs": 111,
-   "as": 119,
-   "res": "A"
-  },
-  {
-   "id": "nhl-401892841",
-   "lg": "nhl",
-   "date": "2026-12-03",
-   "t": "02:00",
-   "h": "Blues",
-   "a": "Penguins",
-   "st": "post",
-   "hs": 2,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "nba-401910083",
-   "lg": "nba",
-   "date": "2026-12-03",
-   "t": "03:00",
-   "h": "Suns",
-   "a": "Kings",
-   "st": "post",
-   "hs": 116,
-   "as": 101,
-   "res": "H"
-  },
-  {
-   "id": "nhl-401892842",
-   "lg": "nhl",
-   "date": "2026-12-03",
-   "t": "03:30",
-   "h": "Mammoth",
-   "a": "Jets",
-   "st": "post",
-   "hs": 6,
-   "as": 5,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910084",
-   "lg": "nba",
-   "date": "2026-12-03",
-   "t": "04:30",
-   "h": "Clippers",
-   "a": "Timberwolves",
-   "st": "post",
-   "hs": 122,
-   "as": 124,
-   "res": "A"
-  },
-  {
-   "id": "copa_del_rey-401936409",
-   "lg": "copa_del_rey",
-   "date": "2026-12-03",
-   "t": "19:00",
-   "h": "Atl Paso",
-   "a": "Sevilla",
-   "st": "post",
-   "hs": 1,
-   "as": 8,
-   "res": "A"
-  },
-  {
-   "id": "copa_del_rey-401936420",
-   "lg": "copa_del_rey",
-   "date": "2026-12-03",
-   "t": "19:00",
-   "h": "Real Ávila",
-   "a": "Getafe",
-   "st": "post",
-   "hs": 1,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "copa_del_rey-401936418",
-   "lg": "copa_del_rey",
-   "date": "2026-12-03",
-   "t": "21:00",
-   "h": "Amorebieta",
-   "a": "Osasuna",
-   "st": "post",
-   "hs": 0,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "copa_del_rey-401936407",
-   "lg": "copa_del_rey",
-   "date": "2026-12-03",
-   "t": "21:00",
-   "h": "Coria",
-   "a": "Málaga",
-   "st": "post",
-   "hs": 0,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "copa_del_rey-401936410",
-   "lg": "copa_del_rey",
-   "date": "2026-12-03",
-   "t": "21:00",
-   "h": "Real Jaen CF",
-   "a": "Valencia",
-   "st": "post",
-   "hs": 0,
-   "as": 2,
-   "res": "A"
-  },
-  {
-   "id": "copa_del_rey-401936419",
-   "lg": "copa_del_rey",
-   "date": "2026-12-03",
-   "t": "21:00",
-   "h": "Real Zaragoza",
-   "a": "Burgos",
-   "st": "post",
-   "hs": 5,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "coppa_italia-401912261",
-   "lg": "coppa_italia",
-   "date": "2026-12-03",
-   "t": "21:00",
-   "h": "Juventus",
-   "a": "Sassuolo",
-   "st": "post",
-   "hs": 2,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "pl-401878749",
-   "lg": "pl",
-   "date": "2026-12-03",
-   "t": "21:00",
-   "h": "Spurs",
-   "a": "Fulham",
-   "st": "post",
-   "hs": 1,
-   "as": 1,
-   "res": "D"
-  },
   {
    "id": "nhl-401892848",
    "lg": "nhl",
@@ -8398,10 +8134,10 @@
    "t": "19:00",
    "h": "Cádiz",
    "a": "Gijón",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401938073",
@@ -8410,10 +8146,10 @@
    "t": "19:00",
    "h": "FC Andorra",
    "a": "Tenerife",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "fivb-29203",
@@ -8422,10 +8158,10 @@
    "t": "19:30",
    "h": "Aluron CMC Warta Zawiercie (POL)",
    "a": "Vôlei Renata (BRA)",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
@@ -8435,10 +8171,10 @@
    "t": "20:30",
    "h": "Energa Indykpol AZS Olsztyn",
    "a": "Podziemia Kredowe ChKS Chełm",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "TAURON Liga 2026/2027"
   },
   {
@@ -8448,10 +8184,10 @@
    "t": "20:30",
    "h": "Sir Sicoma Monini Perugia (ITA)",
    "a": "Jakarta Bhayangkara (INA)",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
@@ -8461,10 +8197,10 @@
    "t": "21:00",
    "h": "Granada",
    "a": "Athletic",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 6,
+   "res": "A"
   },
   {
    "id": "copa_del_rey-401938083",
@@ -8473,10 +8209,10 @@
    "t": "21:00",
    "h": "Real Ávila",
    "a": "Real Madrid",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "uecl-401915731",
@@ -8485,10 +8221,10 @@
    "t": "21:00",
    "h": "Ajax",
    "a": "Getafe",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "uecl-401915626",
@@ -8497,10 +8233,10 @@
    "t": "21:00",
    "h": "Atalanta",
    "a": "Mjällby",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "uecl-401915623",
@@ -8509,10 +8245,10 @@
    "t": "21:00",
    "h": "Borac",
    "a": "Riga FC",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 6,
+   "res": "A"
   },
   {
    "id": "uecl-401915614",
@@ -8521,10 +8257,10 @@
    "t": "21:00",
    "h": "Braga",
    "a": "Egnatia",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "uecl-401915613",
@@ -8533,10 +8269,10 @@
    "t": "21:00",
    "h": "Craiova",
    "a": "København",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "uecl-401915615",
@@ -8545,10 +8281,10 @@
    "t": "21:00",
    "h": "CSKA Sofia",
    "a": "FC Thun",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "uecl-401915625",
@@ -8557,10 +8293,10 @@
    "t": "21:00",
    "h": "FC Lugano",
    "a": "Sint-Truidense",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "uecl-401915624",
@@ -8569,10 +8305,10 @@
    "t": "21:00",
    "h": "FC Twente",
    "a": "Kairat Almaty",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "uecl-401915619",
@@ -8581,10 +8317,10 @@
    "t": "21:00",
    "h": "Inter D'Escaldes",
    "a": "AGF",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "uecl-401915621",
@@ -8593,10 +8329,10 @@
    "t": "21:00",
    "h": "Jablonec",
    "a": "Iberia 1999",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "uecl-401915618",
@@ -8605,10 +8341,10 @@
    "t": "21:00",
    "h": "KAA Gent",
    "a": "SK Brann",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "uecl-401915620",
@@ -8617,10 +8353,10 @@
    "t": "21:00",
    "h": "Kauno Zalgiris",
    "a": "Freiburg",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "uecl-401915730",
@@ -8629,10 +8365,10 @@
    "t": "21:00",
    "h": "Midtjylland",
    "a": "Hajduk Split",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "uecl-401915627",
@@ -8641,10 +8377,10 @@
    "t": "21:00",
    "h": "Monaco",
    "a": "Red Imps",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 6,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "uecl-401915729",
@@ -8653,10 +8389,10 @@
    "t": "21:00",
    "h": "Nordsjælland",
    "a": "KuPS Kuopio",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "uecl-401915617",
@@ -8665,10 +8401,10 @@
    "t": "21:00",
    "h": "Pafos",
    "a": "Hearts",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "uecl-401915616",
@@ -8677,10 +8413,10 @@
    "t": "21:00",
    "h": "Panathinaikos",
    "a": "Brighton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "uecl-401915622",
@@ -8689,10 +8425,10 @@
    "t": "21:00",
    "h": "Red Star",
    "a": "Trabzonspor",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "vbw-401933361",
@@ -8701,7 +8437,7 @@
    "t": "00:30",
    "h": "Louisville",
    "a": "Penn State",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8713,7 +8449,7 @@
    "t": "01:00",
    "h": "76ers",
    "a": "Mavericks",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8725,7 +8461,7 @@
    "t": "01:00",
    "h": "Pacers",
    "a": "Trail Blazers",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8737,7 +8473,7 @@
    "t": "01:00",
    "h": "Blue Jackets",
    "a": "Kraken",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8749,7 +8485,7 @@
    "t": "01:00",
    "h": "Bruins",
    "a": "Blues",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8761,7 +8497,7 @@
    "t": "01:00",
    "h": "Capitals",
    "a": "Red Wings",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8773,7 +8509,7 @@
    "t": "01:00",
    "h": "Lightning",
    "a": "Flames",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8785,7 +8521,7 @@
    "t": "01:00",
    "h": "Penguins",
    "a": "Kings",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8895,7 +8631,7 @@
    "t": "17:30",
    "h": "Stilon Gorzów",
    "a": "Ślepsk Malow Suwałki",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -9780,6 +9516,19 @@
    "res": null
   },
   {
+   "id": "fivb-29205",
+   "lg": "vbim",
+   "date": "2026-12-19",
+   "t": "15:00",
+   "h": "Aluron CMC Warta Zawiercie (POL)",
+   "a": "Al Ahly SC (EGY)",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null,
+   "comp": "FIVB Volleyball Men's Club World Championship 2026"
+  },
+  {
    "id": "fivb-30494",
    "lg": "vbim",
    "date": "2026-12-19",
@@ -10320,6 +10069,19 @@
    "hs": null,
    "as": null,
    "res": null
+  },
+  {
+   "id": "fivb-29206",
+   "lg": "vbim",
+   "date": "2026-12-19",
+   "t": "18:30",
+   "h": "Sir Sicoma Monini Perugia (ITA)",
+   "a": "Foolad Sirjan Iranian (IRI)",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null,
+   "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
    "id": "nhl-401892962",
@@ -12350,6 +12112,18 @@
    "res": null
   },
   {
+   "id": "nfl-401873140",
+   "lg": "nfl",
+   "date": "2026-12-25",
+   "t": "02:15",
+   "h": "Eagles",
+   "a": "Texans",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null
+  },
+  {
    "id": "fivb-30228",
    "lg": "vbim",
    "date": "2026-12-26",
@@ -12829,6 +12603,19 @@
    "as": null,
    "res": null,
    "comp": "TAURON Liga 2026/2027"
+  },
+  {
+   "id": "fivb-29618",
+   "lg": "vbiw",
+   "date": "2027-01-01",
+   "t": "17:30",
+   "h": "BKS ZGO Bielsko-Biała",
+   "a": "UNI Opole",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null,
+   "comp": "TAURON Liga Kobiet 2026/2027"
   }
  ]
 }
