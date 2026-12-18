@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:40:13.162Z",
+ "updated": "2026-12-18T21:52:52.681Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8631,10 +8631,10 @@
    "t": "17:30",
    "h": "Stilon Gorzów",
    "a": "Ślepsk Malow Suwałki",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "TAURON Liga 2026/2027"
   },
   {
@@ -8644,10 +8644,10 @@
    "t": "18:00",
    "h": "Nice",
    "a": "Toulouse",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "coupe_de_france-401937562",
@@ -8656,10 +8656,10 @@
    "t": "18:00",
    "h": "Nimes",
    "a": "Cannes",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "coupe_de_france-401937597",
@@ -8668,10 +8668,10 @@
    "t": "18:00",
    "h": "Reims",
    "a": "Rouen",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "superlig-401888363",
@@ -8680,10 +8680,10 @@
    "t": "18:00",
    "h": "Amed SFK",
    "a": "Goztepe",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "superlig-401888219",
@@ -8692,10 +8692,10 @@
    "t": "18:00",
    "h": "Kasimpasa",
    "a": "Fenerbahce",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "bundesliga2-401885015",
@@ -8704,10 +8704,10 @@
    "t": "18:30",
    "h": "1. FC Nürnberg",
    "a": "Osnabruck",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "bundesliga2-401885012",
@@ -8716,10 +8716,10 @@
    "t": "18:30",
    "h": "Cottbus",
    "a": "Holstein Kiel",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "seriea-401875016",
@@ -8728,10 +8728,10 @@
    "t": "18:30",
    "h": "Frosinone",
    "a": "Lazio",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 6,
+   "res": "A"
   },
   {
    "id": "nhl-401891810",
@@ -8740,10 +8740,10 @@
    "t": "19:00",
    "h": "Senators",
    "a": "Blackhawks",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 5,
+   "res": "A"
   },
   {
    "id": "bundesliga-401884700",
@@ -8752,10 +8752,10 @@
    "t": "20:30",
    "h": "Bayern",
    "a": "Bremen",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "fivb-29612",
@@ -8764,10 +8764,10 @@
    "t": "20:30",
    "h": "MOYA Radomka Radom",
    "a": "Sokół & Hagric Mogilno",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A",
    "comp": "TAURON Liga Kobiet 2026/2027"
   },
   {
@@ -8777,10 +8777,10 @@
    "t": "20:45",
    "h": "Bayonne",
    "a": "Angers",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "coupe_de_france-401937571",
@@ -8789,10 +8789,10 @@
    "t": "20:45",
    "h": "Clermont Foot",
    "a": "Red Star FC ",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 6,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "coupe_de_france-401937581",
@@ -8801,10 +8801,10 @@
    "t": "20:45",
    "h": "Oberlauterbach",
    "a": "Strasbourg",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 8,
+   "res": "A"
   },
   {
    "id": "coupe_de_france-401937579",
@@ -8813,10 +8813,10 @@
    "t": "20:45",
    "h": "Stade Bordelais",
    "a": "Lorient",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 5,
+   "res": "A"
   },
   {
    "id": "coupe_de_france-401937593",
@@ -8825,10 +8825,10 @@
    "t": "20:45",
    "h": "Versailles",
    "a": "Nantes",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "rprem-604644",
@@ -8837,10 +8837,10 @@
    "t": "20:45",
    "h": "Newcastle Falcons",
    "a": "Bath Rugby",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 17,
+   "as": 77,
+   "res": "A"
   },
   {
    "id": "rurc-604081",
@@ -8849,10 +8849,10 @@
    "t": "20:45",
    "h": "Munster",
    "a": "Scarlets",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 10,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "rurc-604080",
@@ -8861,10 +8861,10 @@
    "t": "20:45",
    "h": "Ulster",
    "a": "Ospreys",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 50,
+   "as": 14,
+   "res": "H"
   },
   {
    "id": "seriea-401874996",
@@ -8873,10 +8873,10 @@
    "t": "20:45",
    "h": "Lecce",
    "a": "Inter Milan",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 5,
+   "res": "A"
   },
   {
    "id": "championship-401880078",
@@ -8885,7 +8885,7 @@
    "t": "21:00",
    "h": "West Brom",
    "a": "Sheffield Utd",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8897,7 +8897,7 @@
    "t": "21:00",
    "h": "Pontarlier",
    "a": "St. Étienne",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -10149,7 +10149,7 @@
    "lg": "coupe_de_france",
    "date": "2026-12-19",
    "t": "21:00",
-   "h": "St-Pierre",
+   "h": "SP Milizac",
    "a": "PSG",
    "st": "pre",
    "hs": null,
