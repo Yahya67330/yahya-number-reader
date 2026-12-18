@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T09:26:13.696Z",
+ "updated": "2026-12-18T17:40:13.162Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8644,7 +8644,7 @@
    "t": "18:00",
    "h": "Nice",
    "a": "Toulouse",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8656,7 +8656,7 @@
    "t": "18:00",
    "h": "Nimes",
    "a": "Cannes",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8668,7 +8668,7 @@
    "t": "18:00",
    "h": "Reims",
    "a": "Rouen",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8680,7 +8680,7 @@
    "t": "18:00",
    "h": "Amed SFK",
    "a": "Goztepe",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8692,7 +8692,7 @@
    "t": "18:00",
    "h": "Kasimpasa",
    "a": "Fenerbahce",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8704,7 +8704,7 @@
    "t": "18:30",
    "h": "1. FC Nürnberg",
    "a": "Osnabruck",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8716,7 +8716,7 @@
    "t": "18:30",
    "h": "Cottbus",
    "a": "Holstein Kiel",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8728,7 +8728,7 @@
    "t": "18:30",
    "h": "Frosinone",
    "a": "Lazio",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9241,10 +9241,10 @@
    "t": "06:05",
    "h": "NEC Red Rockets Kawasaki",
    "a": "Astemo Rivale Ibaraki",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -9267,10 +9267,10 @@
    "t": "07:35",
    "h": "Victorina Himeji",
    "a": "Gunma Green Wings",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
