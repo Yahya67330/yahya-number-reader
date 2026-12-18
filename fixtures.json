@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T00:27:16.866Z",
+ "updated": "2026-12-18T09:26:13.696Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8437,10 +8437,10 @@
    "t": "00:30",
    "h": "Louisville",
    "a": "Penn State",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "nba-401910131",
@@ -8449,10 +8449,10 @@
    "t": "01:00",
    "h": "76ers",
    "a": "Mavericks",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 111,
+   "as": 108,
+   "res": "H"
   },
   {
    "id": "nba-401910130",
@@ -8461,10 +8461,10 @@
    "t": "01:00",
    "h": "Pacers",
    "a": "Trail Blazers",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 100,
+   "as": 108,
+   "res": "A"
   },
   {
    "id": "nhl-401892951",
@@ -8473,10 +8473,10 @@
    "t": "01:00",
    "h": "Blue Jackets",
    "a": "Kraken",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 3,
+   "res": "H"
   },
   {
    "id": "nhl-401892946",
@@ -8485,10 +8485,10 @@
    "t": "01:00",
    "h": "Bruins",
    "a": "Blues",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 5,
+   "res": "A"
   },
   {
    "id": "nhl-401892950",
@@ -8497,10 +8497,10 @@
    "t": "01:00",
    "h": "Capitals",
    "a": "Red Wings",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "nhl-401892947",
@@ -8509,10 +8509,10 @@
    "t": "01:00",
    "h": "Lightning",
    "a": "Flames",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 3,
+   "res": "H"
   },
   {
    "id": "nhl-401892949",
@@ -8521,10 +8521,10 @@
    "t": "01:00",
    "h": "Penguins",
    "a": "Kings",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "nhl-401892948",
@@ -8533,10 +8533,10 @@
    "t": "01:30",
    "h": "Devils",
    "a": "Maple Leafs",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "nhl-401892952",
@@ -8545,10 +8545,10 @@
    "t": "02:00",
    "h": "Oilers",
    "a": "Stars",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "nfl-401873124",
@@ -8557,10 +8557,10 @@
    "t": "02:15",
    "h": "Chargers",
    "a": "49ers",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 21,
+   "as": 31,
+   "res": "A"
   },
   {
    "id": "nba-401910132",
@@ -8569,10 +8569,10 @@
    "t": "03:00",
    "h": "Nuggets",
    "a": "Hawks",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 115,
+   "as": 122,
+   "res": "A"
   },
   {
    "id": "nhl-401892953",
@@ -8581,10 +8581,10 @@
    "t": "03:00",
    "h": "Mammoth",
    "a": "Hurricanes",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "vbw-401933360",
@@ -8593,10 +8593,10 @@
    "t": "03:00",
    "h": "Pitt",
    "a": "Wisconsin",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "fivb-29834",
@@ -9241,7 +9241,7 @@
    "t": "06:05",
    "h": "NEC Red Rockets Kawasaki",
    "a": "Astemo Rivale Ibaraki",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -9267,7 +9267,7 @@
    "t": "07:35",
    "h": "Victorina Himeji",
    "a": "Gunma Green Wings",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -11236,8 +11236,8 @@
    "lg": "vbw",
    "date": "2026-12-20",
    "t": "21:30",
-   "h": "TBD",
-   "a": "TBD",
+   "h": "Pitt",
+   "a": "Louisville",
    "st": "pre",
    "hs": null,
    "as": null,
