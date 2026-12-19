@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T16:56:11.889Z",
+ "updated": "2026-12-19T21:11:03.216Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8681,10 +8681,10 @@
    "t": "05:35",
    "h": "VOREAS HOKKAIDO",
    "a": "HOKKAIDO YELLOW STARS",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -9210,10 +9210,10 @@
    "t": "16:00",
    "h": "Norwich City",
    "a": "Wolves",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "championship-401880081",
@@ -9258,10 +9258,10 @@
    "t": "16:00",
    "h": "Leeds",
    "a": "Fulham",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "pl-401879199",
@@ -9270,10 +9270,10 @@
    "t": "16:00",
    "h": "Man City",
    "a": "Hull",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "rprem-604645",
@@ -9294,10 +9294,10 @@
    "t": "16:00",
    "h": "Cardiff Blues",
    "a": "Dragons",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 26,
+   "as": 15,
+   "res": "H"
   },
   {
    "id": "rprem-604646",
@@ -9306,10 +9306,10 @@
    "t": "16:05",
    "h": "Leicester Tigers",
    "a": "Sale Sharks",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 24,
+   "as": 31,
+   "res": "A"
   },
   {
    "id": "laliga2-401883083",
@@ -9318,10 +9318,10 @@
    "t": "16:15",
    "h": "Ceuta",
    "a": "Eibar",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "laliga-401882757",
@@ -9330,10 +9330,10 @@
    "t": "16:15",
    "h": "Valencia",
    "a": "Espanyol",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "rtop14-604438",
@@ -9342,10 +9342,10 @@
    "t": "16:35",
    "h": "Bayonne",
    "a": "Perpignan",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 68,
+   "as": 27,
+   "res": "H"
   },
   {
    "id": "rtop14-604440",
@@ -9354,10 +9354,10 @@
    "t": "16:35",
    "h": "Clermont Auvergne",
    "a": "Montpellier Herault",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 20,
+   "as": 16,
+   "res": "H"
   },
   {
    "id": "rtop14-604441",
@@ -9366,10 +9366,10 @@
    "t": "16:35",
    "h": "La Rochelle",
    "a": "Castres Olympique",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 12,
+   "as": 25,
+   "res": "A"
   },
   {
    "id": "rtop14-604444",
@@ -9378,10 +9378,10 @@
    "t": "16:35",
    "h": "Racing 92",
    "a": "Vannes",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 44,
+   "as": 34,
+   "res": "H"
   },
   {
    "id": "superlig-401888216",
@@ -9390,10 +9390,10 @@
    "t": "17:00",
    "h": "Galatasaray",
    "a": "Alanyaspor",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "rurc-604085",
@@ -9402,10 +9402,10 @@
    "t": "17:30",
    "h": "Sharks",
    "a": "Bulls",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 14,
+   "as": 23,
+   "res": "A"
   },
   {
    "id": "coupe_de_france-401937572",
@@ -9414,10 +9414,10 @@
    "t": "18:00",
    "h": "Chateaubrian",
    "a": "Brest",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "coupe_de_france-401937564",
@@ -9426,10 +9426,10 @@
    "t": "18:00",
    "h": "Cosnoise",
    "a": "Auxerre",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "coupe_de_france-401937560",
@@ -9438,10 +9438,10 @@
    "t": "18:00",
    "h": "Jarez",
    "a": "Troyes",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 7,
+   "res": "A"
   },
   {
    "id": "coupe_de_france-401937576",
@@ -9450,10 +9450,10 @@
    "t": "18:00",
    "h": "Lannion",
    "a": "Le Mans",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "coupe_de_france-401937582",
@@ -9462,10 +9462,10 @@
    "t": "18:00",
    "h": "Racing CF",
    "a": "Le Havre AC",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "nhl-401892961",
@@ -9474,10 +9474,10 @@
    "t": "18:00",
    "h": "Devils",
    "a": "Bruins",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 5,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "seriea-401875044",
@@ -9486,10 +9486,10 @@
    "t": "18:00",
    "h": "Milan",
    "a": "Como",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "fivb-30495",
@@ -9498,10 +9498,10 @@
    "t": "18:00",
    "h": "PGE GiEK SKRA Bełchatów",
    "a": "NEONET Norwid Częstochowa",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "TAURON Liga 2026/2027"
   },
   {
@@ -9511,10 +9511,10 @@
    "t": "18:30",
    "h": "RB Leipzig",
    "a": "Dortmund",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "laliga2-401883084",
@@ -9523,10 +9523,10 @@
    "t": "18:30",
    "h": "Burgos",
    "a": "Girona",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "laliga2-401882285",
@@ -9535,10 +9535,10 @@
    "t": "18:30",
    "h": "Real Sociedad II",
    "a": "Córdoba",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "laliga-401882760",
@@ -9547,10 +9547,10 @@
    "t": "18:30",
    "h": "Osasuna",
    "a": "Villarreal",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "pl-401879200",
@@ -9559,10 +9559,10 @@
    "t": "18:30",
    "h": "Liverpool",
    "a": "Spurs",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "rprem-604647",
@@ -9571,10 +9571,10 @@
    "t": "18:30",
    "h": "Northampton Saints",
    "a": "Exeter Chiefs",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 19,
+   "as": 19,
+   "res": "D"
   },
   {
    "id": "rurc-604086",
@@ -9583,10 +9583,10 @@
    "t": "18:30",
    "h": "Leinster",
    "a": "Glasgow Warriors",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 39,
+   "as": 14,
+   "res": "H"
   },
   {
    "id": "fivb-29206",
@@ -9595,10 +9595,10 @@
    "t": "18:30",
    "h": "Sir Sicoma Monini Perugia (ITA)",
    "a": "Foolad Sirjan Iranian (IRI)",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
@@ -9608,10 +9608,10 @@
    "t": "19:00",
    "h": "Panthers",
    "a": "Flames",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "bundesliga2-401885014",
@@ -9620,7 +9620,7 @@
    "t": "20:30",
    "h": "Bochum",
    "a": "Magdeburg",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9632,7 +9632,7 @@
    "t": "20:30",
    "h": "GKS Katowice",
    "a": "ZAKSA Kędzierzyn-Koźle",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -9645,7 +9645,7 @@
    "t": "20:45",
    "h": "Connacht",
    "a": "Edinburgh",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9657,7 +9657,7 @@
    "t": "20:45",
    "h": "AS Roma",
    "a": "Juventus",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9669,7 +9669,7 @@
    "t": "21:00",
    "h": "SP Milizac",
    "a": "PSG",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9681,7 +9681,7 @@
    "t": "21:00",
    "h": "Almería",
    "a": "Valladolid",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9693,7 +9693,7 @@
    "t": "21:00",
    "h": "Barcelona",
    "a": "Real Sociedad",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9705,7 +9705,7 @@
    "t": "21:00",
    "h": "Stade Francais Paris",
    "a": "Stade Toulousain",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9717,7 +9717,7 @@
    "t": "21:30",
    "h": "Oilers",
    "a": "Mammoth",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -10118,6 +10118,19 @@
    "res": null
   },
   {
+   "id": "fivb-29207",
+   "lg": "vbim",
+   "date": "2026-12-20",
+   "t": "14:30",
+   "h": "Al Ahly SC (EGY)",
+   "a": "Foolad Sirjan Iranian (IRI)",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null,
+   "comp": "FIVB Volleyball Men's Club World Championship 2026"
+  },
+  {
    "id": "coupe_de_france-401937566",
    "lg": "coupe_de_france",
    "date": "2026-12-20",
@@ -10418,6 +10431,19 @@
    "hs": null,
    "as": null,
    "res": null
+  },
+  {
+   "id": "fivb-29208",
+   "lg": "vbim",
+   "date": "2026-12-20",
+   "t": "18:00",
+   "h": "Aluron CMC Warta Zawiercie (POL)",
+   "a": "Sir Sicoma Monini Perugia (ITA)",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null,
+   "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
    "id": "fivb-30497",
