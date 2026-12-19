@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T11:54:04.387Z",
+ "updated": "2026-12-19T16:56:11.889Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8811,10 +8811,10 @@
    "t": "11:30",
    "h": "Konyaspor",
    "a": "Eyupspor",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "fivb-29611",
@@ -8823,10 +8823,10 @@
    "t": "12:00",
    "h": "ITA TOOLS  STAL Mielec",
    "a": "#VolleyWrocław",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A",
    "comp": "TAURON Liga Kobiet 2026/2027"
   },
   {
@@ -8836,10 +8836,10 @@
    "t": "13:00",
    "h": "Karlsruher",
    "a": "D Dresden",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "bundesliga2-401885019",
@@ -8848,10 +8848,10 @@
    "t": "13:00",
    "h": "St. Pauli",
    "a": "Hertha",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "bundesliga2-401885020",
@@ -8860,10 +8860,10 @@
    "t": "13:00",
    "h": "Wolfsburg",
    "a": "Bielefeld",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "coupe_de_france-401937598",
@@ -8872,10 +8872,10 @@
    "t": "13:00",
    "h": "Les Ulis",
    "a": "St-Ouen L'Au",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "championship-401880088",
@@ -8884,10 +8884,10 @@
    "t": "13:30",
    "h": "Birmingham",
    "a": "West Ham",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "championship-401880087",
@@ -8896,10 +8896,10 @@
    "t": "13:30",
    "h": "Bristol City",
    "a": "Cardiff",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "championship-401880083",
@@ -8908,10 +8908,10 @@
    "t": "13:30",
    "h": "Millwall",
    "a": "Charlton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "championship-401880080",
@@ -8920,10 +8920,10 @@
    "t": "13:30",
    "h": "Swansea",
    "a": "Preston",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "championship-401880079",
@@ -8932,10 +8932,10 @@
    "t": "13:30",
    "h": "Watford",
    "a": "Bolton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "pl-401879203",
@@ -8944,10 +8944,10 @@
    "t": "13:30",
    "h": "Brentford",
    "a": "Newcastle",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "laliga2-401883082",
@@ -8956,10 +8956,10 @@
    "t": "14:00",
    "h": "CD Sabadell",
    "a": "Las Palmas",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "laliga-401882758",
@@ -8968,10 +8968,10 @@
    "t": "14:00",
    "h": "Sevilla",
    "a": "Racing",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "superlig-401888218",
@@ -8980,10 +8980,10 @@
    "t": "14:00",
    "h": "Istanbul BB",
    "a": "Erzurum",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "rtop14-604442",
@@ -8992,10 +8992,10 @@
    "t": "14:30",
    "h": "Lyon",
    "a": "Toulon",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 28,
+   "as": 15,
+   "res": "H"
   },
   {
    "id": "rurc-604082",
@@ -9004,10 +9004,10 @@
    "t": "14:30",
    "h": "Zebre",
    "a": "Benetton Treviso",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 17,
+   "as": 21,
+   "res": "A"
   },
   {
    "id": "rurc-604083",
@@ -9016,10 +9016,10 @@
    "t": "15:00",
    "h": "Stormers",
    "a": "Lions",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 57,
+   "as": 15,
+   "res": "H"
   },
   {
    "id": "seriea-401874973",
@@ -9028,10 +9028,10 @@
    "t": "15:00",
    "h": "Sassuolo",
    "a": "Parma",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "fivb-29205",
@@ -9040,10 +9040,10 @@
    "t": "15:00",
    "h": "Aluron CMC Warta Zawiercie (POL)",
    "a": "Al Ahly SC (EGY)",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
@@ -9053,10 +9053,10 @@
    "t": "15:00",
    "h": "BOGDANKA LUK Lublin",
    "a": "PGE Projekt Warszawa",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "TAURON Liga 2026/2027"
   },
   {
@@ -9066,10 +9066,10 @@
    "t": "15:30",
    "h": "Augsburg",
    "a": "Paderborn",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "bundesliga-401884692",
@@ -9078,10 +9078,10 @@
    "t": "15:30",
    "h": "Elversberg",
    "a": "Hamburg",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "bundesliga-401884698",
@@ -9090,10 +9090,10 @@
    "t": "15:30",
    "h": "Leverkusen",
    "a": "Frankfurt",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "bundesliga-401884695",
@@ -9102,10 +9102,10 @@
    "t": "15:30",
    "h": "Mainz",
    "a": "Cologne",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "coupe_de_france-401937595",
@@ -9114,10 +9114,10 @@
    "t": "15:30",
    "h": "FC Chambly",
    "a": "Epinal",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "coupe_de_france-401937575",
@@ -9126,10 +9126,10 @@
    "t": "15:30",
    "h": "Limonest",
    "a": "Annecy",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "coupe_de_france-401937561",
@@ -9138,10 +9138,10 @@
    "t": "15:30",
    "h": "Montpellier",
    "a": "La Tamponnaise",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "coupe_de_france-401937567",
@@ -9150,10 +9150,10 @@
    "t": "15:30",
    "h": "Saint-PH",
    "a": "Orléans",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "coupe_de_france-401937594",
@@ -9162,10 +9162,10 @@
    "t": "15:30",
    "h": "Thaon",
    "a": "US Quevilly",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "championship-401880084",
@@ -9174,10 +9174,10 @@
    "t": "16:00",
    "h": "Boro",
    "a": "Portsmouth",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "championship-401880086",
@@ -9186,10 +9186,10 @@
    "t": "16:00",
    "h": "Burnley",
    "a": "Stoke",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 3,
+   "res": "D"
   },
   {
    "id": "championship-401880085",
@@ -9198,10 +9198,10 @@
    "t": "16:00",
    "h": "Derby",
    "a": "Lincoln City",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "championship-401880082",
@@ -9210,7 +9210,7 @@
    "t": "16:00",
    "h": "Norwich City",
    "a": "Wolves",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9222,10 +9222,10 @@
    "t": "16:00",
    "h": "Southampton",
    "a": "Blackburn",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "championship-401880077",
@@ -9234,10 +9234,10 @@
    "t": "16:00",
    "h": "Wrexham",
    "a": "QPR",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "pl-401878740",
@@ -9246,10 +9246,10 @@
    "t": "16:00",
    "h": "Bournemouth",
    "a": "Coventry",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "pl-401879201",
@@ -9258,7 +9258,7 @@
    "t": "16:00",
    "h": "Leeds",
    "a": "Fulham",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9270,7 +9270,7 @@
    "t": "16:00",
    "h": "Man City",
    "a": "Hull",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9282,10 +9282,10 @@
    "t": "16:00",
    "h": "Gloucester Rugby",
    "a": "Saracens",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 24,
+   "as": 37,
+   "res": "A"
   },
   {
    "id": "rurc-604084",
@@ -9294,7 +9294,7 @@
    "t": "16:00",
    "h": "Cardiff Blues",
    "a": "Dragons",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9306,7 +9306,7 @@
    "t": "16:05",
    "h": "Leicester Tigers",
    "a": "Sale Sharks",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9318,7 +9318,7 @@
    "t": "16:15",
    "h": "Ceuta",
    "a": "Eibar",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9330,7 +9330,7 @@
    "t": "16:15",
    "h": "Valencia",
    "a": "Espanyol",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9342,7 +9342,7 @@
    "t": "16:35",
    "h": "Bayonne",
    "a": "Perpignan",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9354,7 +9354,7 @@
    "t": "16:35",
    "h": "Clermont Auvergne",
    "a": "Montpellier Herault",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9366,7 +9366,7 @@
    "t": "16:35",
    "h": "La Rochelle",
    "a": "Castres Olympique",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9378,7 +9378,7 @@
    "t": "16:35",
    "h": "Racing 92",
    "a": "Vannes",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9390,7 +9390,7 @@
    "t": "17:00",
    "h": "Galatasaray",
    "a": "Alanyaspor",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9498,7 +9498,7 @@
    "t": "18:00",
    "h": "PGE GiEK SKRA Bełchatów",
    "a": "NEONET Norwid Częstochowa",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -9595,7 +9595,7 @@
    "t": "18:30",
    "h": "Sir Sicoma Monini Perugia (ITA)",
    "a": "Foolad Sirjan Iranian (IRI)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
