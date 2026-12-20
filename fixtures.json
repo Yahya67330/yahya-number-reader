@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T04:47:55.428Z",
+ "updated": "2026-12-20T12:00:26.167Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8417,10 +8417,10 @@
    "t": "04:00",
    "h": "Canucks",
    "a": "Sharks",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "fivb-30220",
@@ -8429,10 +8429,10 @@
    "t": "05:05",
    "h": "VC NAGANO TRIDENTS",
    "a": "NIPPON STEEL SAKAI BLAZERS",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -8442,10 +8442,10 @@
    "t": "05:05",
    "h": "VOREAS HOKKAIDO",
    "a": "HOKKAIDO YELLOW STARS",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -8455,10 +8455,10 @@
    "t": "05:05",
    "h": "Denso Airybees",
    "a": "Kurobe Aqua Fairies Toyama",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -8468,10 +8468,10 @@
    "t": "05:05",
    "h": "Saga Hisamitsu Springs",
    "a": "Saitama Ageo Medics",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -8481,10 +8481,10 @@
    "t": "05:05",
    "h": "Toray Arrows Shiga",
    "a": "PFU Blue Cats Ishikawa Kahoku",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -8494,10 +8494,10 @@
    "t": "06:05",
    "h": "FRAGOLAD KAGOSHIMA",
    "a": "TORAY ARROWS SHIZUOKA",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -8507,10 +8507,10 @@
    "t": "06:05",
    "h": "JTEKT STINGS AICHI",
    "a": "WOLFDOGS NAGOYA",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -8520,10 +8520,10 @@
    "t": "06:05",
    "h": "Tokyo Great Bears",
    "a": "SUNTORY SUNBIRDS OSAKA",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -8533,10 +8533,10 @@
    "t": "06:05",
    "h": "Aranmare Akita Shonai",
    "a": "Aleeza Aichi",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -8546,10 +8546,10 @@
    "t": "06:05",
    "h": "Okayama Seagulls",
    "a": "Osaka Marvelous",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -8559,10 +8559,10 @@
    "t": "10:05",
    "h": "OSAKA BLUTEON",
    "a": "HIROSHIMA THUNDERS",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -8572,7 +8572,7 @@
    "t": "11:30",
    "h": "Genclerbirli",
    "a": "Çorum FK",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8584,7 +8584,7 @@
    "t": "12:30",
    "h": "Fiorentina",
    "a": "Bologna",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8680,7 +8680,7 @@
    "t": "14:30",
    "h": "Al Ahly SC (EGY)",
    "a": "Foolad Sirjan Iranian (IRI)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -8995,7 +8995,7 @@
    "t": "18:00",
    "h": "Aluron CMC Warta Zawiercie (POL)",
    "a": "Sir Sicoma Monini Perugia (ITA)",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,

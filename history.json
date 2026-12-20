@@ -1,4 +1,4 @@
-{"updated":"2026-12-20T04:47:55.496Z","m":[
+{"updated":"2026-12-20T12:00:26.244Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -43546,8 +43546,20 @@
 ["2026-12-20","nba","Nuggets","Lakers",106,114],
 ["2026-12-20","nfl","Bills","Bears",34,28],
 ["2026-12-20","nhl","Blue Jackets","Kings",6,5],
+["2026-12-20","nhl","Canucks","Sharks",1,2],
 ["2026-12-20","nhl","Capitals","Blues",2,5],
 ["2026-12-20","nhl","Jets","Stars",4,2],
 ["2026-12-20","nhl","Maple Leafs","Lightning",1,5],
-["2026-12-20","nhl","Wild","Canadiens",3,4]
+["2026-12-20","nhl","Wild","Canadiens",3,4],
+["2026-12-20","vbim","FRAGOLAD KAGOSHIMA","TORAY ARROWS SHIZUOKA",0,3],
+["2026-12-20","vbim","JTEKT STINGS AICHI","WOLFDOGS NAGOYA",3,0],
+["2026-12-20","vbim","OSAKA BLUTEON","HIROSHIMA THUNDERS",3,0],
+["2026-12-20","vbim","Tokyo Great Bears","SUNTORY SUNBIRDS OSAKA",3,0],
+["2026-12-20","vbim","VC NAGANO TRIDENTS","NIPPON STEEL SAKAI BLAZERS",0,3],
+["2026-12-20","vbim","VOREAS HOKKAIDO","HOKKAIDO YELLOW STARS",3,0],
+["2026-12-20","vbiw","Aranmare Akita Shonai","Aleeza Aichi",0,3],
+["2026-12-20","vbiw","Denso Airybees","Kurobe Aqua Fairies Toyama",3,1],
+["2026-12-20","vbiw","Okayama Seagulls","Osaka Marvelous",1,3],
+["2026-12-20","vbiw","Saga Hisamitsu Springs","Saitama Ageo Medics",3,1],
+["2026-12-20","vbiw","Toray Arrows Shiga","PFU Blue Cats Ishikawa Kahoku",3,2]
 ]}
