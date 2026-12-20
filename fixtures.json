@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T12:00:26.167Z",
+ "updated": "2026-12-20T17:13:30.943Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8572,10 +8572,10 @@
    "t": "11:30",
    "h": "Genclerbirli",
    "a": "Çorum FK",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "seriea-401874836",
@@ -8584,10 +8584,10 @@
    "t": "12:30",
    "h": "Fiorentina",
    "a": "Bologna",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "bundesliga2-401885016",
@@ -8596,10 +8596,10 @@
    "t": "13:30",
    "h": "Darmstadt",
    "a": "Greuther Furth",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "bundesliga2-401885017",
@@ -8608,10 +8608,10 @@
    "t": "13:30",
    "h": "Hannover",
    "a": "Kaiserslautern",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "bundesliga2-401885018",
@@ -8620,10 +8620,10 @@
    "t": "13:30",
    "h": "Heidenheim",
    "a": "E Braunschweig",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "laliga2-401882287",
@@ -8632,10 +8632,10 @@
    "t": "14:00",
    "h": "Albacete",
    "a": "Mallorca",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "laliga-401882759",
@@ -8644,22 +8644,22 @@
    "t": "14:00",
    "h": "Rayo",
    "a": "Málaga",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "nhl-401891811",
    "lg": "nhl",
    "date": "2026-12-20",
    "t": "14:00",
-   "h": "Senators",
-   "a": "Blackhawks",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "h": "Blackhawks",
+   "a": "Senators",
+   "st": "post",
+   "hs": 2,
+   "as": 5,
+   "res": "A"
   },
   {
    "id": "superlig-401888214",
@@ -8668,10 +8668,10 @@
    "t": "14:00",
    "h": "Samsunspor",
    "a": "Gaziantep",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "fivb-29207",
@@ -8680,10 +8680,10 @@
    "t": "14:30",
    "h": "Al Ahly SC (EGY)",
    "a": "Foolad Sirjan Iranian (IRI)",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A",
    "comp": "FIVB Volleyball Men's Club World Championship 2026"
   },
   {
@@ -8693,10 +8693,10 @@
    "t": "14:45",
    "h": "Castanet",
    "a": "Marseille",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 5,
+   "res": "A"
   },
   {
    "id": "coupe_de_france-401937584",
@@ -8705,10 +8705,10 @@
    "t": "14:45",
    "h": "Lyon",
    "a": "Nancy",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "coupe_de_france-401937599",
@@ -8717,10 +8717,10 @@
    "t": "14:45",
    "h": "Paris FC",
    "a": "Sochaux",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "coupe_de_france-401937568",
@@ -8729,10 +8729,10 @@
    "t": "14:45",
    "h": "Sablé FC",
    "a": "Rennes",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 6,
+   "res": "A"
   },
   {
    "id": "coupe_de_france-401937596",
@@ -8741,10 +8741,10 @@
    "t": "14:45",
    "h": "Valenciennes",
    "a": "Lille",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "pl-401878739",
@@ -8753,10 +8753,10 @@
    "t": "15:00",
    "h": "Brighton",
    "a": "Ipswich",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "pl-401879198",
@@ -8765,10 +8765,10 @@
    "t": "15:00",
    "h": "Nottm Forest",
    "a": "Everton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "pl-401878738",
@@ -8777,10 +8777,10 @@
    "t": "15:00",
    "h": "Sunderland",
    "a": "C Palace",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "seriea-401874785",
@@ -8789,10 +8789,10 @@
    "t": "15:00",
    "h": "Torino",
    "a": "Cagliari",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "seriea-401875118",
@@ -8801,10 +8801,10 @@
    "t": "15:00",
    "h": "Venezia",
    "a": "Monza",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "fivb-29608",
@@ -8813,10 +8813,10 @@
    "t": "15:00",
    "h": "PGE Budowlani Łódź",
    "a": "NETLAND MKS Kalisz",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "TAURON Liga Kobiet 2026/2027"
   },
   {
@@ -8826,10 +8826,10 @@
    "t": "15:30",
    "h": "Freiburg",
    "a": "Stuttgart",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "rprem-604648",
@@ -8838,10 +8838,10 @@
    "t": "16:00",
    "h": "Bristol Rugby",
    "a": "Harlequins",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 27,
+   "as": 15,
+   "res": "H"
   },
   {
    "id": "fivb-30058",
@@ -8850,10 +8850,10 @@
    "t": "16:00",
    "h": "Itas Trentino",
    "a": "Acqua Sant'Anna Cuneo",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
@@ -8863,10 +8863,10 @@
    "t": "16:15",
    "h": "Tenerife",
    "a": "Real Oviedo",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "laliga-401882764",
@@ -8875,10 +8875,10 @@
    "t": "16:15",
    "h": "Celta Vigo",
    "a": "Atlético",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "superlig-401888215",
@@ -8887,7 +8887,7 @@
    "t": "17:00",
    "h": "Besiktas",
    "a": "Caykur Rizespor",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8899,7 +8899,7 @@
    "t": "17:30",
    "h": "Union Berlin",
    "a": "Hoffenheim",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8911,7 +8911,7 @@
    "t": "17:30",
    "h": "Bressuire",
    "a": "Anglet Genets",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8923,7 +8923,7 @@
    "t": "17:30",
    "h": "FC Fleury 91",
    "a": "Concarneau",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8935,7 +8935,7 @@
    "t": "17:30",
    "h": "Riviera",
    "a": "Monaco",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8947,7 +8947,7 @@
    "t": "17:30",
    "h": "Saint-Omer",
    "a": "Racing Besan",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8959,7 +8959,7 @@
    "t": "17:30",
    "h": "US Marseille",
    "a": "Bourg-Peronnas",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8971,7 +8971,7 @@
    "t": "17:30",
    "h": "Arsenal",
    "a": "Man Utd",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -8983,7 +8983,7 @@
    "t": "18:00",
    "h": "Genoa",
    "a": "Udinese",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -9008,7 +9008,7 @@
    "t": "18:00",
    "h": "Asseco Resovia Rzeszów",
    "a": "Jastrzębie Barkom",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -9021,7 +9021,7 @@
    "t": "18:00",
    "h": "Gas Sales Bluenergy Piacenza",
    "a": "Tinet Prata di Pordenone",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -9034,7 +9034,7 @@
    "t": "18:00",
    "h": "Rana Verona",
    "a": "Cisterna Volley",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -9047,7 +9047,7 @@
    "t": "18:00",
    "h": "Valsa Group Modena",
    "a": "Allianz Milano",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
