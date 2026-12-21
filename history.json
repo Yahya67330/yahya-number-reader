@@ -1,4 +1,4 @@
-{"updated":"2026-12-21T14:57:07.519Z","m":[
+{"updated":"2026-12-21T22:32:07.760Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -43631,6 +43631,8 @@
 ["2026-12-20","vbiw","Saga Hisamitsu Springs","Saitama Ageo Medics",3,1],
 ["2026-12-20","vbiw","Toray Arrows Shiga","PFU Blue Cats Ishikawa Kahoku",3,2],
 ["2026-12-20","vbw","Pitt","Louisville",3,1],
+["2026-12-21","laliga2","Celta Fortuna","Eldense",1,3],
+["2026-12-21","laliga","Athletic","Betis",2,1],
 ["2026-12-21","nba","Bucks","Warriors",101,116],
 ["2026-12-21","nba","Cavaliers","Jazz",119,115],
 ["2026-12-21","nba","Celtics","Pistons",118,115],
@@ -43642,6 +43644,11 @@
 ["2026-12-21","nhl","Avalanche","Kraken",5,4],
 ["2026-12-21","nhl","Devils","Predators",2,3],
 ["2026-12-21","nhl","Islanders","Rangers",4,3],
+["2026-12-21","nhl","Maple Leafs","Capitals",0,3],
 ["2026-12-21","nhl","Oilers","Ducks",3,2],
-["2026-12-21","nhl","Sabres","Kings",5,2]
+["2026-12-21","nhl","Sabres","Kings",5,2],
+["2026-12-21","pl","Chelsea","Aston Villa",0,2],
+["2026-12-21","superlig","Trabzonspor","Kocaelispor",0,1],
+["2026-12-21","vbiw","BKS ZGO Bielsko-Biała","Metalkas Pałac Bydgoszcz",3,2],
+["2026-12-21","vbiw","KS DevelopRes Rzeszów","ŁKS Commercecon Łódź",0,3]
 ]}

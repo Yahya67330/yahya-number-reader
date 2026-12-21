@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T14:57:07.455Z",
+ "updated": "2026-12-21T22:32:07.681Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8539,10 +8539,10 @@
    "t": "17:30",
    "h": "BKS ZGO Bielsko-Biała",
    "a": "Metalkas Pałac Bydgoszcz",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "TAURON Liga Kobiet 2026/2027"
   },
   {
@@ -8552,10 +8552,10 @@
    "t": "18:00",
    "h": "Trabzonspor",
    "a": "Kocaelispor",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "nhl-401892978",
@@ -8564,10 +8564,10 @@
    "t": "20:00",
    "h": "Maple Leafs",
    "a": "Capitals",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "laliga2-401883300",
@@ -8576,10 +8576,10 @@
    "t": "20:30",
    "h": "Celta Fortuna",
    "a": "Eldense",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "fivb-29613",
@@ -8588,10 +8588,10 @@
    "t": "20:30",
    "h": "KS DevelopRes Rzeszów",
    "a": "ŁKS Commercecon Łódź",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "TAURON Liga Kobiet 2026/2027"
   },
   {
@@ -8601,10 +8601,10 @@
    "t": "21:00",
    "h": "Athletic",
    "a": "Betis",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "pl-401879202",
@@ -8613,10 +8613,10 @@
    "t": "21:00",
    "h": "Chelsea",
    "a": "Aston Villa",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "nba-401910160",
