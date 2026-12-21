@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T05:21:22.808Z",
+ "updated": "2026-12-21T14:57:07.455Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8527,10 +8527,10 @@
    "t": "04:00",
    "h": "Clippers",
    "a": "Pacers",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 124,
+   "as": 132,
+   "res": "A"
   },
   {
    "id": "fivb-29610",
