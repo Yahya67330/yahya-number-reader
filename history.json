@@ -1,4 +1,4 @@
-{"updated":"2026-12-21T22:32:07.760Z","m":[
+{"updated":"2026-12-22T06:35:15.607Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -43650,5 +43650,20 @@
 ["2026-12-21","pl","Chelsea","Aston Villa",0,2],
 ["2026-12-21","superlig","Trabzonspor","Kocaelispor",0,1],
 ["2026-12-21","vbiw","BKS ZGO Bielsko-Biała","Metalkas Pałac Bydgoszcz",3,2],
-["2026-12-21","vbiw","KS DevelopRes Rzeszów","ŁKS Commercecon Łódź",0,3]
+["2026-12-21","vbiw","KS DevelopRes Rzeszów","ŁKS Commercecon Łódź",0,3],
+["2026-12-22","nba","Cavaliers","Knicks",107,100],
+["2026-12-22","nba","Clippers","Nuggets",88,126],
+["2026-12-22","nba","Heat","Bulls",128,122],
+["2026-12-22","nba","Hornets","76ers",107,96],
+["2026-12-22","nba","Lakers","Pacers",109,108],
+["2026-12-22","nba","Magic","Kings",136,103],
+["2026-12-22","nba","Nets","Trail Blazers",112,95],
+["2026-12-22","nba","Pelicans","Grizzlies",90,102],
+["2026-12-22","nba","Spurs","Bucks",118,103],
+["2026-12-22","nba","Timberwolves","Suns",113,119],
+["2026-12-22","nfl","Chiefs","Patriots",20,23],
+["2026-12-22","nhl","Canucks","Mammoth",5,1],
+["2026-12-22","nhl","Flyers","Blue Jackets",3,4],
+["2026-12-22","nhl","Golden Knights","Hurricanes",4,1],
+["2026-12-22","nhl","Panthers","Blues",5,7]
 ]}
