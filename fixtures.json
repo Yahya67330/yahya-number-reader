@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T05:50:45.098Z",
+ "updated": "2026-12-23T13:36:05.181Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -8368,10 +8368,10 @@
    "t": "04:30",
    "h": "Warriors",
    "a": "Mavericks",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 118,
+   "as": 128,
+   "res": "A"
   },
   {
    "id": "nba-401910172",
