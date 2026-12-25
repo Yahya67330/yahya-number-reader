@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:17:01.115Z",
+ "updated": "2026-12-25T18:39:58.724Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -7602,7 +7602,7 @@
    "t": "18:00",
    "h": "Knicks",
    "a": "Spurs",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -7614,7 +7614,7 @@
    "t": "19:00",
    "h": "Bears",
    "a": "Packers",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
