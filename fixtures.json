@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T09:45:45.788Z",
+ "updated": "2026-12-26T17:37:44.411Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -7132,10 +7132,10 @@
    "t": "05:05",
    "h": "SUNTORY SUNBIRDS OSAKA",
    "a": "FRAGOLAD KAGOSHIMA",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -7210,10 +7210,10 @@
    "t": "06:05",
    "h": "Tokyo Great Bears",
    "a": "OSAKA BLUTEON",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -7223,10 +7223,10 @@
    "t": "06:05",
    "h": "TORAY ARROWS SHIZUOKA",
    "a": "HOKKAIDO YELLOW STARS",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -7236,10 +7236,10 @@
    "t": "06:05",
    "h": "VC NAGANO TRIDENTS",
    "a": "VOREAS HOKKAIDO",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -7275,10 +7275,10 @@
    "t": "06:35",
    "h": "WOLFDOGS NAGOYA",
    "a": "HIROSHIMA THUNDERS",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -7288,10 +7288,10 @@
    "t": "07:05",
    "h": "NIPPON STEEL SAKAI BLAZERS",
    "a": "JTEKT STINGS AICHI",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -7301,10 +7301,10 @@
    "t": "13:30",
    "h": "Bolton",
    "a": "Burnley",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "championship-401879681",
@@ -7313,10 +7313,10 @@
    "t": "13:30",
    "h": "Sheffield Utd",
    "a": "Boro",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "pl-401878737",
@@ -7325,10 +7325,10 @@
    "t": "13:30",
    "h": "Aston Villa",
    "a": "Leeds",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "fivb-30503",
@@ -7337,10 +7337,10 @@
    "t": "15:00",
    "h": "Energa Trefl Gdańsk",
    "a": "Energa Indykpol AZS Olsztyn",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "TAURON Liga 2026/2027"
   },
   {
@@ -7350,10 +7350,10 @@
    "t": "16:00",
    "h": "Blackburn",
    "a": "Birmingham",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "championship-401880074",
@@ -7362,10 +7362,10 @@
    "t": "16:00",
    "h": "Cardiff",
    "a": "Millwall",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "championship-401880073",
@@ -7374,10 +7374,10 @@
    "t": "16:00",
    "h": "Charlton",
    "a": "Southampton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "championship-401880072",
@@ -7386,10 +7386,10 @@
    "t": "16:00",
    "h": "Lincoln City",
    "a": "West Brom",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "championship-401880071",
@@ -7398,10 +7398,10 @@
    "t": "16:00",
    "h": "Portsmouth",
    "a": "Watford",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 4,
+   "res": "D"
   },
   {
    "id": "championship-401880070",
@@ -7410,10 +7410,10 @@
    "t": "16:00",
    "h": "Preston",
    "a": "Derby",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "championship-401880069",
@@ -7422,10 +7422,10 @@
    "t": "16:00",
    "h": "QPR",
    "a": "Bristol City",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "championship-401879680",
@@ -7434,10 +7434,10 @@
    "t": "16:00",
    "h": "Stoke",
    "a": "Wrexham",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "championship-401879679",
@@ -7446,10 +7446,10 @@
    "t": "16:00",
    "h": "West Ham",
    "a": "Norwich City",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "championship-401879678",
@@ -7458,10 +7458,10 @@
    "t": "16:00",
    "h": "Wolves",
    "a": "Swansea",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "pl-401879197",
@@ -7470,10 +7470,10 @@
    "t": "16:00",
    "h": "Everton",
    "a": "Sunderland",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "pl-401878734",
@@ -7482,10 +7482,10 @@
    "t": "16:00",
    "h": "Fulham",
    "a": "Brighton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "pl-401879196",
@@ -7494,10 +7494,10 @@
    "t": "16:00",
    "h": "Ipswich",
    "a": "Brentford",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "pl-401878731",
@@ -7506,10 +7506,10 @@
    "t": "16:00",
    "h": "Spurs",
    "a": "Bournemouth",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "rurc-604088",
@@ -7518,10 +7518,10 @@
    "t": "16:00",
    "h": "Dragons",
    "a": "Cardiff Blues",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 22,
+   "as": 19,
+   "res": "H"
   },
   {
    "id": "rprem-604649",
@@ -7530,10 +7530,10 @@
    "t": "16:05",
    "h": "Bristol Rugby",
    "a": "Newcastle Falcons",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 36,
+   "as": 14,
+   "res": "H"
   },
   {
    "id": "fivb-30067",
@@ -7542,7 +7542,7 @@
    "t": "17:00",
    "h": "Tinet Prata di Pordenone",
    "a": "Pallavolo Padova",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -7555,7 +7555,7 @@
    "t": "18:00",
    "h": "Acqua Sant'Anna Cuneo",
    "a": "Valsa Group Modena",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -7568,7 +7568,7 @@
    "t": "18:00",
    "h": "BOGDANKA LUK Lublin",
    "a": "Aluron CMC Warta Zawiercie",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -7581,7 +7581,7 @@
    "t": "18:00",
    "h": "Cisterna Volley",
    "a": "Sir Susa Scai Perugia",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -7594,7 +7594,7 @@
    "t": "18:30",
    "h": "Hull",
    "a": "Liverpool",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -7606,7 +7606,7 @@
    "t": "18:30",
    "h": "Sale Sharks",
    "a": "Gloucester Rugby",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -7618,7 +7618,7 @@
    "t": "18:30",
    "h": "Ospreys",
    "a": "Scarlets",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -7630,7 +7630,7 @@
    "t": "18:30",
    "h": "Cucine Lube Civitanova",
    "a": "Rana Verona",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -7655,7 +7655,7 @@
    "t": "19:00",
    "h": "Gas Sales Bluenergy Piacenza",
    "a": "Itas Trentino",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -10335,19 +10335,6 @@
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
-   "id": "fivb-30069",
-   "lg": "vbim",
-   "date": "2027-01-03",
-   "t": "18:00",
-   "h": "Itas Trentino",
-   "a": "Rana Verona",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
-   "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
-  },
-  {
    "id": "fivb-30512",
    "lg": "vbim",
    "date": "2027-01-03",
@@ -10367,6 +10354,19 @@
    "t": "18:00",
    "h": "Vero Volley Monza",
    "a": "Tinet Prata di Pordenone",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null,
+   "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
+  },
+  {
+   "id": "fivb-30069",
+   "lg": "vbim",
+   "date": "2027-01-03",
+   "t": "18:30",
+   "h": "Itas Trentino",
+   "a": "Rana Verona",
    "st": "pre",
    "hs": null,
    "as": null,
