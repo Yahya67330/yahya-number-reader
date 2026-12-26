@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T01:04:57.160Z",
+ "updated": "2026-12-26T09:45:45.788Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -7096,10 +7096,10 @@
    "t": "02:00",
    "h": "Timberwolves",
    "a": "Thunder",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 107,
+   "as": 114,
+   "res": "A"
   },
   {
    "id": "nfl-401873143",
@@ -7108,10 +7108,10 @@
    "t": "02:15",
    "h": "Seahawks",
    "a": "Rams",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 20,
+   "as": 13,
+   "res": "H"
   },
   {
    "id": "nba-401909101",
@@ -7120,10 +7120,10 @@
    "t": "04:30",
    "h": "Warriors",
    "a": "Nuggets",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 108,
+   "as": 116,
+   "res": "A"
   },
   {
    "id": "fivb-30228",
@@ -7145,10 +7145,10 @@
    "t": "05:05",
    "h": "Gunma Green Wings",
    "a": "NEC Red Rockets Kawasaki",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -7158,10 +7158,10 @@
    "t": "05:05",
    "h": "Osaka Marvelous",
    "a": "Aleeza Aichi",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -7171,10 +7171,10 @@
    "t": "05:05",
    "h": "PFU Blue Cats Ishikawa Kahoku",
    "a": "Denso Airybees",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -7184,10 +7184,10 @@
    "t": "05:05",
    "h": "Saitama Ageo Medics",
    "a": "Aranmare Akita Shonai",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -7197,10 +7197,10 @@
    "t": "05:05",
    "h": "Toray Arrows Shiga",
    "a": "Saga Hisamitsu Springs",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -7249,10 +7249,10 @@
    "t": "06:05",
    "h": "Astemo Rivale Ibaraki",
    "a": "Okayama Seagulls",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -7262,10 +7262,10 @@
    "t": "06:05",
    "h": "Victorina Himeji",
    "a": "Kurobe Aqua Fairies Toyama",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -8963,6 +8963,19 @@
    "res": null
   },
   {
+   "id": "fivb-30836",
+   "lg": "vbim",
+   "date": "2026-12-29",
+   "t": "20:45",
+   "h": "Gas Sales Bluenergy Piacenza",
+   "a": "Valsa Group Modena",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null,
+   "comp": "Men Coppa Italia 2026/2027"
+  },
+  {
    "id": "championship-401879677",
    "lg": "championship",
    "date": "2026-12-29",
@@ -9239,6 +9252,19 @@
    "res": null
   },
   {
+   "id": "fivb-30835",
+   "lg": "vbim",
+   "date": "2026-12-30",
+   "t": "20:00",
+   "h": "Sir Susa Scai Perugia",
+   "a": "Vero Volley Monza",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null,
+   "comp": "Men Coppa Italia 2026/2027"
+  },
+  {
    "id": "pl-401879193",
    "lg": "pl",
    "date": "2026-12-30",
@@ -9297,6 +9323,32 @@
    "hs": null,
    "as": null,
    "res": null
+  },
+  {
+   "id": "fivb-30837",
+   "lg": "vbim",
+   "date": "2026-12-30",
+   "t": "20:30",
+   "h": "Cucine Lube Civitanova",
+   "a": "Cisterna Volley",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null,
+   "comp": "Men Coppa Italia 2026/2027"
+  },
+  {
+   "id": "fivb-30838",
+   "lg": "vbim",
+   "date": "2026-12-30",
+   "t": "20:30",
+   "h": "Itas Trentino",
+   "a": "Rana Verona",
+   "st": "pre",
+   "hs": null,
+   "as": null,
+   "res": null,
+   "comp": "Men Coppa Italia 2026/2027"
   },
   {
    "id": "pl-401879194",

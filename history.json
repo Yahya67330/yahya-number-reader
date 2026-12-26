@@ -1,4 +1,4 @@
-{"updated":"2026-12-26T01:04:57.223Z","m":[
+{"updated":"2026-12-26T09:45:45.867Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -43702,5 +43702,15 @@
 ["2026-12-25","nba","Lakers","76ers",104,126],
 ["2026-12-25","nfl","Bears","Packers",21,19],
 ["2026-12-25","nfl","Broncos","Bills",20,24],
-["2026-12-25","nfl","Eagles","Texans",13,17]
+["2026-12-25","nfl","Eagles","Texans",13,17],
+["2026-12-26","nba","Timberwolves","Thunder",107,114],
+["2026-12-26","nba","Warriors","Nuggets",108,116],
+["2026-12-26","nfl","Seahawks","Rams",20,13],
+["2026-12-26","vbiw","Astemo Rivale Ibaraki","Okayama Seagulls",3,0],
+["2026-12-26","vbiw","Gunma Green Wings","NEC Red Rockets Kawasaki",3,0],
+["2026-12-26","vbiw","Osaka Marvelous","Aleeza Aichi",3,2],
+["2026-12-26","vbiw","PFU Blue Cats Ishikawa Kahoku","Denso Airybees",1,3],
+["2026-12-26","vbiw","Saitama Ageo Medics","Aranmare Akita Shonai",1,3],
+["2026-12-26","vbiw","Toray Arrows Shiga","Saga Hisamitsu Springs",3,1],
+["2026-12-26","vbiw","Victorina Himeji","Kurobe Aqua Fairies Toyama",3,0]
 ]}
