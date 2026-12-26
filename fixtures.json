@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:37:44.411Z",
+ "updated": "2026-12-26T21:42:00.148Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -7542,10 +7542,10 @@
    "t": "17:00",
    "h": "Tinet Prata di Pordenone",
    "a": "Pallavolo Padova",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
@@ -7555,10 +7555,10 @@
    "t": "18:00",
    "h": "Acqua Sant'Anna Cuneo",
    "a": "Valsa Group Modena",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A",
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
@@ -7568,10 +7568,10 @@
    "t": "18:00",
    "h": "BOGDANKA LUK Lublin",
    "a": "Aluron CMC Warta Zawiercie",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A",
    "comp": "TAURON Liga 2026/2027"
   },
   {
@@ -7581,10 +7581,10 @@
    "t": "18:00",
    "h": "Cisterna Volley",
    "a": "Sir Susa Scai Perugia",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
@@ -7594,10 +7594,10 @@
    "t": "18:30",
    "h": "Hull",
    "a": "Liverpool",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "rprem-604651",
@@ -7606,10 +7606,10 @@
    "t": "18:30",
    "h": "Sale Sharks",
    "a": "Gloucester Rugby",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 26,
+   "as": 29,
+   "res": "A"
   },
   {
    "id": "rurc-604089",
@@ -7618,10 +7618,10 @@
    "t": "18:30",
    "h": "Ospreys",
    "a": "Scarlets",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 45,
+   "as": 20,
+   "res": "H"
   },
   {
    "id": "fivb-30063",
@@ -7630,10 +7630,10 @@
    "t": "18:30",
    "h": "Cucine Lube Civitanova",
    "a": "Rana Verona",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
@@ -7643,10 +7643,10 @@
    "t": "19:00",
    "h": "Wizards",
    "a": "Trail Blazers",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 123,
+   "as": 113,
+   "res": "H"
   },
   {
    "id": "fivb-30062",
@@ -7655,10 +7655,10 @@
    "t": "19:00",
    "h": "Gas Sales Bluenergy Piacenza",
    "a": "Itas Trentino",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
@@ -7668,10 +7668,10 @@
    "t": "20:30",
    "h": "PGE Projekt Warszawa",
    "a": "Asseco Resovia Rzeszów",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "TAURON Liga 2026/2027"
   },
   {
@@ -7681,7 +7681,7 @@
    "t": "21:00",
    "h": "Newcastle",
    "a": "Man City",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -7693,7 +7693,7 @@
    "t": "21:30",
    "h": "Hawks",
    "a": "Hornets",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -7705,7 +7705,7 @@
    "t": "22:30",
    "h": "Colts",
    "a": "Bengals",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
