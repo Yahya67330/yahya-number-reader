@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T05:31:02.494Z",
+ "updated": "2026-12-27T13:01:46.971Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -6993,10 +6993,10 @@
    "t": "04:00",
    "h": "Flames",
    "a": "Canucks",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "nhl-401893003",
@@ -7005,10 +7005,10 @@
    "t": "04:00",
    "h": "Kings",
    "a": "Mammoth",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "nhl-401893004",
@@ -7017,10 +7017,10 @@
    "t": "04:00",
    "h": "Sharks",
    "a": "Golden Knights",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 3,
+   "res": "H"
   },
   {
    "id": "nba-401910194",
@@ -7029,10 +7029,10 @@
    "t": "04:30",
    "h": "Clippers",
    "a": "Grizzlies",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 100,
+   "as": 122,
+   "res": "A"
   },
   {
    "id": "fivb-30235",
@@ -7041,10 +7041,10 @@
    "t": "05:05",
    "h": "NIPPON STEEL SAKAI BLAZERS",
    "a": "JTEKT STINGS AICHI",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -7054,10 +7054,10 @@
    "t": "05:05",
    "h": "SUNTORY SUNBIRDS OSAKA",
    "a": "FRAGOLAD KAGOSHIMA",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -7067,10 +7067,10 @@
    "t": "05:05",
    "h": "VC NAGANO TRIDENTS",
    "a": "VOREAS HOKKAIDO",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -7080,10 +7080,10 @@
    "t": "05:05",
    "h": "Gunma Green Wings",
    "a": "NEC Red Rockets Kawasaki",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 2,
+   "as": 3,
+   "res": "A",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -7093,10 +7093,10 @@
    "t": "05:05",
    "h": "Osaka Marvelous",
    "a": "Aleeza Aichi",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -7106,10 +7106,10 @@
    "t": "05:05",
    "h": "PFU Blue Cats Ishikawa Kahoku",
    "a": "Denso Airybees",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -7119,10 +7119,10 @@
    "t": "05:05",
    "h": "Saitama Ageo Medics",
    "a": "Aranmare Akita Shonai",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -7145,10 +7145,10 @@
    "t": "05:35",
    "h": "WOLFDOGS NAGOYA",
    "a": "HIROSHIMA THUNDERS",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -7158,10 +7158,10 @@
    "t": "06:05",
    "h": "Tokyo Great Bears",
    "a": "OSAKA BLUTEON",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -7171,10 +7171,10 @@
    "t": "06:05",
    "h": "TORAY ARROWS SHIZUOKA",
    "a": "HOKKAIDO YELLOW STARS",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Men's Japan League 2026/2027"
   },
   {
@@ -7184,10 +7184,10 @@
    "t": "06:05",
    "h": "Astemo Rivale Ibaraki",
    "a": "Okayama Seagulls",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -7197,10 +7197,10 @@
    "t": "06:05",
    "h": "Victorina Himeji",
    "a": "Kurobe Aqua Fairies Toyama",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -7210,7 +7210,7 @@
    "t": "14:00",
    "h": "Pau",
    "a": "Clermont Auvergne",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null

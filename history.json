@@ -1,4 +1,4 @@
-{"updated":"2026-12-27T05:31:02.564Z","m":[
+{"updated":"2026-12-27T13:01:47.025Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -43755,6 +43755,7 @@
 ["2026-12-26","vbiw","Toray Arrows Shiga","Saga Hisamitsu Springs",3,1],
 ["2026-12-26","vbiw","Victorina Himeji","Kurobe Aqua Fairies Toyama",3,0],
 ["2026-12-27","nba","Bulls","Pistons",106,115],
+["2026-12-27","nba","Clippers","Grizzlies",100,122],
 ["2026-12-27","nba","Magic","Raptors",94,84],
 ["2026-12-27","nba","Mavericks","Suns",117,109],
 ["2026-12-27","nba","Nets","Pelicans",113,110],
@@ -43762,9 +43763,24 @@
 ["2026-12-27","nhl","Bruins","Islanders",5,2],
 ["2026-12-27","nhl","Canadiens","Maple Leafs",3,2],
 ["2026-12-27","nhl","Capitals","Blue Jackets",6,4],
+["2026-12-27","nhl","Flames","Canucks",2,1],
 ["2026-12-27","nhl","Hurricanes","Penguins",8,2],
+["2026-12-27","nhl","Kings","Mammoth",4,0],
 ["2026-12-27","nhl","Panthers","Lightning",4,1],
 ["2026-12-27","nhl","Predators","Red Wings",3,1],
 ["2026-12-27","nhl","Sabres","Devils",5,1],
-["2026-12-27","nhl","Wild","Jets",2,3]
+["2026-12-27","nhl","Sharks","Golden Knights",4,3],
+["2026-12-27","nhl","Wild","Jets",2,3],
+["2026-12-27","vbim","NIPPON STEEL SAKAI BLAZERS","JTEKT STINGS AICHI",2,3],
+["2026-12-27","vbim","SUNTORY SUNBIRDS OSAKA","FRAGOLAD KAGOSHIMA",3,1],
+["2026-12-27","vbim","Tokyo Great Bears","OSAKA BLUTEON",0,3],
+["2026-12-27","vbim","TORAY ARROWS SHIZUOKA","HOKKAIDO YELLOW STARS",3,0],
+["2026-12-27","vbim","VC NAGANO TRIDENTS","VOREAS HOKKAIDO",3,0],
+["2026-12-27","vbim","WOLFDOGS NAGOYA","HIROSHIMA THUNDERS",3,1],
+["2026-12-27","vbiw","Astemo Rivale Ibaraki","Okayama Seagulls",3,0],
+["2026-12-27","vbiw","Gunma Green Wings","NEC Red Rockets Kawasaki",2,3],
+["2026-12-27","vbiw","Osaka Marvelous","Aleeza Aichi",3,2],
+["2026-12-27","vbiw","PFU Blue Cats Ishikawa Kahoku","Denso Airybees",3,0],
+["2026-12-27","vbiw","Saitama Ageo Medics","Aranmare Akita Shonai",3,0],
+["2026-12-27","vbiw","Victorina Himeji","Kurobe Aqua Fairies Toyama",3,1]
 ]}
