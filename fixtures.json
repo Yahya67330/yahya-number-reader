@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:01:46.971Z",
+ "updated": "2026-12-27T19:39:01.328Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -7132,10 +7132,10 @@
    "t": "05:05",
    "h": "Toray Arrows Shiga",
    "a": "Saga Hisamitsu Springs",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A",
    "comp": "Women's Japan League 2026/2027"
   },
   {
@@ -7210,10 +7210,10 @@
    "t": "14:00",
    "h": "Pau",
    "a": "Clermont Auvergne",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 30,
+   "as": 26,
+   "res": "H"
   },
   {
    "id": "rurc-604090",
@@ -7222,10 +7222,10 @@
    "t": "14:30",
    "h": "Benetton Treviso",
    "a": "Zebre",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 31,
+   "as": 14,
+   "res": "H"
   },
   {
    "id": "pl-401878736",
@@ -7234,10 +7234,10 @@
    "t": "15:00",
    "h": "Coventry",
    "a": "Chelsea",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "fivb-30501",
@@ -7246,10 +7246,10 @@
    "t": "15:00",
    "h": "NEONET Norwid Częstochowa",
    "a": "Stilon Gorzów",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H",
    "comp": "TAURON Liga 2026/2027"
   },
   {
@@ -7259,10 +7259,10 @@
    "t": "16:00",
    "h": "Castres Olympique",
    "a": "Bordeaux Begles",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 17,
+   "as": 45,
+   "res": "A"
   },
   {
    "id": "rtop14-604448",
@@ -7271,10 +7271,10 @@
    "t": "16:00",
    "h": "Montpellier Herault",
    "a": "Bayonne",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 27,
+   "as": 13,
+   "res": "H"
   },
   {
    "id": "rtop14-604445",
@@ -7283,10 +7283,10 @@
    "t": "16:00",
    "h": "Perpignan",
    "a": "Lyon",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 17,
+   "as": 15,
+   "res": "H"
   },
   {
    "id": "rtop14-604446",
@@ -7295,10 +7295,10 @@
    "t": "16:00",
    "h": "Vannes",
    "a": "La Rochelle",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 32,
+   "as": 30,
+   "res": "H"
   },
   {
    "id": "rurc-604091",
@@ -7307,10 +7307,10 @@
    "t": "16:00",
    "h": "Edinburgh",
    "a": "Glasgow Warriors",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 17,
+   "as": 22,
+   "res": "A"
   },
   {
    "id": "rprem-604652",
@@ -7319,10 +7319,10 @@
    "t": "16:05",
    "h": "Exeter Chiefs",
    "a": "Saracens",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 20,
+   "as": 19,
+   "res": "H"
   },
   {
    "id": "pl-401879195",
@@ -7331,10 +7331,10 @@
    "t": "17:30",
    "h": "Man Utd",
    "a": "Nottm Forest",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "fivb-30064",
@@ -7343,10 +7343,10 @@
    "t": "18:00",
    "h": "Allianz Milano",
    "a": "Vero Volley Monza",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Lega Pallavolo Serie A Maschile 2026/2027"
   },
   {
@@ -7356,10 +7356,10 @@
    "t": "18:00",
    "h": "GKS Katowice",
    "a": "Jastrzębie Barkom",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H",
    "comp": "TAURON Liga 2026/2027"
   },
   {
@@ -7369,10 +7369,10 @@
    "t": "18:05",
    "h": "Racing 92",
    "a": "Stade Francais Paris",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 37,
+   "as": 39,
+   "res": "A"
   },
   {
    "id": "rprem-604650",
@@ -7381,10 +7381,10 @@
    "t": "18:30",
    "h": "Bath Rugby",
    "a": "Leicester Tigers",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 12,
+   "as": 27,
+   "res": "A"
   },
   {
    "id": "rurc-604092",
@@ -7393,10 +7393,10 @@
    "t": "18:30",
    "h": "Ulster",
    "a": "Connacht",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 34,
+   "as": 12,
+   "res": "H"
   },
   {
    "id": "nfl-401873150",
@@ -7405,7 +7405,7 @@
    "t": "19:00",
    "h": "Dolphins",
    "a": "Chargers",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -7417,7 +7417,7 @@
    "t": "19:00",
    "h": "Falcons",
    "a": "Buccaneers",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -7429,7 +7429,7 @@
    "t": "19:00",
    "h": "Jets",
    "a": "Patriots",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -7441,7 +7441,7 @@
    "t": "19:00",
    "h": "Ravens",
    "a": "Browns",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -7453,7 +7453,7 @@
    "t": "19:00",
    "h": "Saints",
    "a": "Cardinals",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -7465,7 +7465,7 @@
    "t": "19:00",
    "h": "Steelers",
    "a": "Panthers",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -7477,7 +7477,7 @@
    "t": "20:00",
    "h": "C Palace",
    "a": "Arsenal",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
