@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T11:12:40.642Z",
+ "updated": "2026-12-28T22:20:03.802Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -6759,10 +6759,10 @@
    "t": "18:00",
    "h": "Harlequins",
    "a": "Northampton Saints",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 35,
+   "as": 40,
+   "res": "A"
   },
   {
    "id": "nhl-401893012",
@@ -6771,10 +6771,10 @@
    "t": "20:00",
    "h": "Wild",
    "a": "Golden Knights",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 3,
+   "res": "H"
   },
   {
    "id": "nhl-401893015",
