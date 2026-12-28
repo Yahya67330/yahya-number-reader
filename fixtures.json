@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T00:56:57.229Z",
+ "updated": "2026-12-28T11:12:40.642Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -6555,10 +6555,10 @@
    "t": "00:00",
    "h": "Cavaliers",
    "a": "Wizards",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 123,
+   "as": 104,
+   "res": "H"
   },
   {
    "id": "nba-401910197",
@@ -6567,10 +6567,10 @@
    "t": "00:00",
    "h": "Heat",
    "a": "Hornets",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 123,
+   "as": 129,
+   "res": "A"
   },
   {
    "id": "nba-401910200",
@@ -6579,10 +6579,10 @@
    "t": "00:00",
    "h": "Kings",
    "a": "Jazz",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 117,
+   "as": 122,
+   "res": "A"
   },
   {
    "id": "nba-401910198",
@@ -6591,10 +6591,10 @@
    "t": "00:00",
    "h": "Knicks",
    "a": "Nets",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 115,
+   "as": 106,
+   "res": "H"
   },
   {
    "id": "nba-401910199",
@@ -6603,10 +6603,10 @@
    "t": "00:00",
    "h": "Magic",
    "a": "Bucks",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 113,
+   "as": 92,
+   "res": "H"
   },
   {
    "id": "nhl-401893006",
@@ -6615,10 +6615,10 @@
    "t": "00:00",
    "h": "Blue Jackets",
    "a": "Oilers",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "nba-401910201",
@@ -6627,10 +6627,10 @@
    "t": "01:00",
    "h": "Pistons",
    "a": "Trail Blazers",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 104,
+   "as": 97,
+   "res": "H"
   },
   {
    "id": "nba-401910202",
@@ -6639,10 +6639,10 @@
    "t": "01:00",
    "h": "Spurs",
    "a": "Hawks",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 132,
+   "as": 96,
+   "res": "H"
   },
   {
    "id": "nhl-401893008",
@@ -6651,10 +6651,10 @@
    "t": "01:00",
    "h": "Canadiens",
    "a": "Stars",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "nhl-401893009",
@@ -6663,10 +6663,10 @@
    "t": "01:00",
    "h": "Devils",
    "a": "Bruins",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "nhl-401893010",
@@ -6675,10 +6675,10 @@
    "t": "01:00",
    "h": "Islanders",
    "a": "Senators",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "nba-401910203",
@@ -6687,10 +6687,10 @@
    "t": "02:00",
    "h": "Nuggets",
    "a": "Pacers",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 125,
+   "as": 102,
+   "res": "H"
   },
   {
    "id": "nhl-401893011",
@@ -6699,10 +6699,10 @@
    "t": "02:00",
    "h": "Ducks",
    "a": "Avalanche",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 3,
+   "res": "H"
   },
   {
    "id": "nfl-401873154",
@@ -6711,10 +6711,10 @@
    "t": "02:20",
    "h": "Cowboys",
    "a": "Jaguars",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 24,
+   "as": 30,
+   "res": "A"
   },
   {
    "id": "nba-401910204",
@@ -6723,10 +6723,10 @@
    "t": "02:30",
    "h": "Warriors",
    "a": "Timberwolves",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 105,
+   "as": 104,
+   "res": "H"
   },
   {
    "id": "nba-401910205",
@@ -6735,10 +6735,10 @@
    "t": "03:00",
    "h": "Clippers",
    "a": "76ers",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 117,
+   "as": 119,
+   "res": "A"
   },
   {
    "id": "nba-401910206",
@@ -6747,10 +6747,10 @@
    "t": "03:00",
    "h": "Lakers",
    "a": "Grizzlies",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 110,
+   "as": 98,
+   "res": "H"
   },
   {
    "id": "rprem-604653",
