@@ -1,323 +1,7 @@
 {
- "updated": "2026-12-29T06:57:18.320Z",
+ "updated": "2026-12-29T23:27:59.172Z",
  "tz": "Europe/Paris",
  "matches": [
-  {
-   "id": "nba-401910104",
-   "lg": "nba",
-   "date": "2026-12-15",
-   "t": "01:00",
-   "h": "Hornets",
-   "a": "Raptors",
-   "st": "post",
-   "hs": 110,
-   "as": 99,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910106",
-   "lg": "nba",
-   "date": "2026-12-15",
-   "t": "01:00",
-   "h": "Magic",
-   "a": "76ers",
-   "st": "post",
-   "hs": 133,
-   "as": 101,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910105",
-   "lg": "nba",
-   "date": "2026-12-15",
-   "t": "01:00",
-   "h": "Pistons",
-   "a": "Nets",
-   "st": "post",
-   "hs": 106,
-   "as": 108,
-   "res": "A"
-  },
-  {
-   "id": "nhl-401892927",
-   "lg": "nhl",
-   "date": "2026-12-15",
-   "t": "01:00",
-   "h": "Flyers",
-   "a": "Panthers",
-   "st": "post",
-   "hs": 4,
-   "as": 3,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910107",
-   "lg": "nba",
-   "date": "2026-12-15",
-   "t": "01:30",
-   "h": "Celtics",
-   "a": "Wizards",
-   "st": "post",
-   "hs": 134,
-   "as": 103,
-   "res": "H"
-  },
-  {
-   "id": "nhl-401892928",
-   "lg": "nhl",
-   "date": "2026-12-15",
-   "t": "01:30",
-   "h": "Canadiens",
-   "a": "Oilers",
-   "st": "post",
-   "hs": 4,
-   "as": 1,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910108",
-   "lg": "nba",
-   "date": "2026-12-15",
-   "t": "02:00",
-   "h": "Bulls",
-   "a": "Heat",
-   "st": "post",
-   "hs": 120,
-   "as": 125,
-   "res": "A"
-  },
-  {
-   "id": "nba-401910110",
-   "lg": "nba",
-   "date": "2026-12-15",
-   "t": "02:00",
-   "h": "Grizzlies",
-   "a": "Warriors",
-   "st": "post",
-   "hs": 135,
-   "as": 129,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910109",
-   "lg": "nba",
-   "date": "2026-12-15",
-   "t": "02:00",
-   "h": "Mavericks",
-   "a": "Bucks",
-   "st": "post",
-   "hs": 119,
-   "as": 104,
-   "res": "H"
-  },
-  {
-   "id": "nfl-401873123",
-   "lg": "nfl",
-   "date": "2026-12-15",
-   "t": "02:15",
-   "h": "Jaguars",
-   "a": "Steelers",
-   "st": "post",
-   "hs": 27,
-   "as": 9,
-   "res": "H"
-  },
-  {
-   "id": "nba-401910111",
-   "lg": "nba",
-   "date": "2026-12-15",
-   "t": "02:30",
-   "h": "Rockets",
-   "a": "Knicks",
-   "st": "post",
-   "hs": 107,
-   "as": 113,
-   "res": "A"
-  },
-  {
-   "id": "nba-401910113",
-   "lg": "nba",
-   "date": "2026-12-15",
-   "t": "03:00",
-   "h": "Jazz",
-   "a": "Timberwolves",
-   "st": "post",
-   "hs": 115,
-   "as": 119,
-   "res": "A"
-  },
-  {
-   "id": "nba-401910112",
-   "lg": "nba",
-   "date": "2026-12-15",
-   "t": "03:00",
-   "h": "Suns",
-   "a": "Hawks",
-   "st": "post",
-   "hs": 124,
-   "as": 106,
-   "res": "H"
-  },
-  {
-   "id": "nhl-401892929",
-   "lg": "nhl",
-   "date": "2026-12-15",
-   "t": "03:00",
-   "h": "Avalanche",
-   "a": "Mammoth",
-   "st": "post",
-   "hs": 2,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "nba-401910114",
-   "lg": "nba",
-   "date": "2026-12-15",
-   "t": "04:00",
-   "h": "Lakers",
-   "a": "Pelicans",
-   "st": "post",
-   "hs": 111,
-   "as": 103,
-   "res": "H"
-  },
-  {
-   "id": "nhl-401892930",
-   "lg": "nhl",
-   "date": "2026-12-15",
-   "t": "04:00",
-   "h": "Sharks",
-   "a": "Canucks",
-   "st": "post",
-   "hs": 5,
-   "as": 2,
-   "res": "H"
-  },
-  {
-   "id": "fivb-29193",
-   "lg": "vbim",
-   "date": "2026-12-15",
-   "t": "16:00",
-   "h": "Vôlei Renata (BRA)",
-   "a": "Ziraat Bankkart (TUR)",
-   "st": "post",
-   "hs": 1,
-   "as": 3,
-   "res": "A",
-   "comp": "FIVB Volleyball Men's Club World Championship 2026"
-  },
-  {
-   "id": "fivb-29194",
-   "lg": "vbim",
-   "date": "2026-12-15",
-   "t": "17:00",
-   "h": "Jakarta Bhayangkara (INA)",
-   "a": "Al Ahly SC (EGY)",
-   "st": "post",
-   "hs": 3,
-   "as": 2,
-   "res": "H",
-   "comp": "FIVB Volleyball Men's Club World Championship 2026"
-  },
-  {
-   "id": "copa_del_rey-401938086",
-   "lg": "copa_del_rey",
-   "date": "2026-12-15",
-   "t": "19:00",
-   "h": "Europa",
-   "a": "Málaga",
-   "st": "post",
-   "hs": 1,
-   "as": 0,
-   "res": "H"
-  },
-  {
-   "id": "copa_del_rey-401938071",
-   "lg": "copa_del_rey",
-   "date": "2026-12-15",
-   "t": "19:00",
-   "h": "Zamora CF",
-   "a": "Betis",
-   "st": "post",
-   "hs": 0,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "fivb-29195",
-   "lg": "vbim",
-   "date": "2026-12-15",
-   "t": "19:30",
-   "h": "Aluron CMC Warta Zawiercie (POL)",
-   "a": "Foolad Sirjan Iranian (IRI)",
-   "st": "post",
-   "hs": 3,
-   "as": 0,
-   "res": "H",
-   "comp": "FIVB Volleyball Men's Club World Championship 2026"
-  },
-  {
-   "id": "fivb-29196",
-   "lg": "vbim",
-   "date": "2026-12-15",
-   "t": "20:30",
-   "h": "Sir Sicoma Monini Perugia (ITA)",
-   "a": "Sada Cruzeiro (BRA)",
-   "st": "post",
-   "hs": 3,
-   "as": 0,
-   "res": "H",
-   "comp": "FIVB Volleyball Men's Club World Championship 2026"
-  },
-  {
-   "id": "copa_del_rey-401938087",
-   "lg": "copa_del_rey",
-   "date": "2026-12-15",
-   "t": "21:00",
-   "h": "Antequera CF",
-   "a": "Villarreal",
-   "st": "post",
-   "hs": 1,
-   "as": 1,
-   "res": "D"
-  },
-  {
-   "id": "copa_del_rey-401938072",
-   "lg": "copa_del_rey",
-   "date": "2026-12-15",
-   "t": "21:00",
-   "h": "FC Cartagena",
-   "a": "Sevilla",
-   "st": "post",
-   "hs": 1,
-   "as": 1,
-   "res": "D"
-  },
-  {
-   "id": "copa_del_rey-401938080",
-   "lg": "copa_del_rey",
-   "date": "2026-12-15",
-   "t": "21:00",
-   "h": "Real Zaragoza",
-   "a": "Barcelona",
-   "st": "post",
-   "hs": 0,
-   "as": 3,
-   "res": "A"
-  },
-  {
-   "id": "coppa_italia-401912258",
-   "lg": "coppa_italia",
-   "date": "2026-12-15",
-   "t": "21:00",
-   "h": "Bologna",
-   "a": "Palermo",
-   "st": "post",
-   "hs": 1,
-   "as": 1,
-   "res": "D"
-  },
   {
    "id": "nhl-401892936",
    "lg": "nhl",
@@ -6683,10 +6367,10 @@
    "t": "19:00",
    "h": "Wrexham",
    "a": "Blackburn",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "pl-401879190",
@@ -6695,10 +6379,10 @@
    "t": "20:30",
    "h": "Hull",
    "a": "Leeds",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 5,
+   "res": "A"
   },
   {
    "id": "pl-401879186",
@@ -6707,10 +6391,10 @@
    "t": "20:30",
    "h": "Spurs",
    "a": "Brighton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "championship-401879673",
@@ -6719,10 +6403,10 @@
    "t": "20:45",
    "h": "Boro",
    "a": "Bolton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "championship-401879676",
@@ -6731,10 +6415,10 @@
    "t": "20:45",
    "h": "Bristol City",
    "a": "Stoke",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "championship-401879675",
@@ -6743,10 +6427,10 @@
    "t": "20:45",
    "h": "Burnley",
    "a": "Lincoln City",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "championship-401879674",
@@ -6755,10 +6439,10 @@
    "t": "20:45",
    "h": "Derby",
    "a": "Sheffield Utd",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "championship-401879672",
@@ -6767,10 +6451,10 @@
    "t": "20:45",
    "h": "Millwall",
    "a": "Portsmouth",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 4,
+   "as": 2,
+   "res": "H"
   },
   {
    "id": "championship-401879671",
@@ -6779,10 +6463,10 @@
    "t": "20:45",
    "h": "Norwich City",
    "a": "Charlton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "championship-401879669",
@@ -6791,10 +6475,10 @@
    "t": "20:45",
    "h": "Swansea",
    "a": "QPR",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 2,
+   "res": "D"
   },
   {
    "id": "championship-401879668",
@@ -6803,10 +6487,10 @@
    "t": "20:45",
    "h": "Watford",
    "a": "Wolves",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "championship-401879667",
@@ -6815,10 +6499,10 @@
    "t": "20:45",
    "h": "West Brom",
    "a": "Preston",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 6,
+   "res": "A"
   },
   {
    "id": "fivb-30836",
@@ -6827,10 +6511,10 @@
    "t": "20:45",
    "h": "Gas Sales Bluenergy Piacenza",
    "a": "Valsa Group Modena",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 1,
+   "as": 3,
+   "res": "A",
    "comp": "Men Coppa Italia 2026/2027"
   },
   {
@@ -6840,10 +6524,10 @@
    "t": "21:00",
    "h": "Birmingham",
    "a": "Cardiff",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 4,
+   "res": "A"
   },
   {
    "id": "championship-401879670",
@@ -6852,10 +6536,10 @@
    "t": "21:15",
    "h": "Southampton",
    "a": "West Ham",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 3,
+   "res": "A"
   },
   {
    "id": "pl-401879192",
@@ -6864,10 +6548,10 @@
    "t": "21:15",
    "h": "Everton",
    "a": "Man City",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 0,
+   "res": "D"
   },
   {
    "id": "nba-401910211",
