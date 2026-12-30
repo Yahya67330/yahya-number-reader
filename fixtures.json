@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T14:06:01.437Z",
+ "updated": "2026-12-30T21:15:27.270Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -6800,10 +6800,10 @@
    "t": "20:00",
    "h": "Sir Susa Scai Perugia",
    "a": "Vero Volley Monza",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Men Coppa Italia 2026/2027"
   },
   {
@@ -6813,7 +6813,7 @@
    "t": "20:30",
    "h": "C Palace",
    "a": "Bournemouth",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6825,7 +6825,7 @@
    "t": "20:30",
    "h": "Coventry",
    "a": "Brentford",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6837,7 +6837,7 @@
    "t": "20:30",
    "h": "Fulham",
    "a": "Arsenal",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6849,7 +6849,7 @@
    "t": "20:30",
    "h": "Man Utd",
    "a": "Sunderland",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6861,7 +6861,7 @@
    "t": "20:30",
    "h": "Newcastle",
    "a": "Nottm Forest",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6873,10 +6873,10 @@
    "t": "20:30",
    "h": "Cucine Lube Civitanova",
    "a": "Cisterna Volley",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null,
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H",
    "comp": "Men Coppa Italia 2026/2027"
   },
   {
@@ -6886,7 +6886,7 @@
    "t": "20:30",
    "h": "Itas Trentino",
    "a": "Rana Verona",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
@@ -6899,7 +6899,7 @@
    "t": "21:15",
    "h": "Aston Villa",
    "a": "Liverpool",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6911,7 +6911,7 @@
    "t": "21:15",
    "h": "Ipswich",
    "a": "Chelsea",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6923,7 +6923,7 @@
    "t": "22:00",
    "h": "Islanders",
    "a": "Capitals",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
