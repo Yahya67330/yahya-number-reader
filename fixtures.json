@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:02:18.766Z",
+ "updated": "2026-12-30T14:06:01.437Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -6788,10 +6788,10 @@
    "t": "04:30",
    "h": "Lakers",
    "a": "Rockets",
-   "st": "in",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 131,
+   "as": 113,
+   "res": "H"
   },
   {
    "id": "fivb-30835",
