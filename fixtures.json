@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:03:51.490Z",
+ "updated": "2026-12-31T21:20:10.170Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -6751,10 +6751,10 @@
    "t": "19:00",
    "h": "Hornets",
    "a": "Spurs",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 93,
+   "as": 115,
+   "res": "A"
   },
   {
    "id": "nhl-401893038",
@@ -6763,7 +6763,7 @@
    "t": "20:00",
    "h": "Blue Jackets",
    "a": "Capitals",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6775,7 +6775,7 @@
    "t": "20:00",
    "h": "Lightning",
    "a": "Canadiens",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6787,7 +6787,7 @@
    "t": "20:00",
    "h": "Red Wings",
    "a": "Hurricanes",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6799,7 +6799,7 @@
    "t": "20:00",
    "h": "Senators",
    "a": "Penguins",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6811,7 +6811,7 @@
    "t": "21:00",
    "h": "Cavaliers",
    "a": "Clippers",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6823,7 +6823,7 @@
    "t": "21:00",
    "h": "Hawks",
    "a": "Bucks",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6835,7 +6835,7 @@
    "t": "21:00",
    "h": "Pacers",
    "a": "Magic",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6847,7 +6847,7 @@
    "t": "21:00",
    "h": "Golden Knights",
    "a": "Blues",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
@@ -6859,7 +6859,7 @@
    "t": "22:00",
    "h": "Timberwolves",
    "a": "Nuggets",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null
