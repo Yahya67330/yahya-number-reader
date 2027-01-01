@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:37:50.822Z",
+ "updated": "2027-01-01T17:17:20.795Z",
  "tz": "Europe/Paris",
  "matches": [
   {
@@ -6421,10 +6421,10 @@
    "t": "13:30",
    "h": "Millwall",
    "a": "Wolves",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "championship-401879665",
@@ -6433,10 +6433,10 @@
    "t": "16:00",
    "h": "Birmingham",
    "a": "Portsmouth",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "championship-401879661",
@@ -6445,10 +6445,10 @@
    "t": "16:00",
    "h": "Boro",
    "a": "Preston",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 7,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "championship-401879664",
@@ -6457,10 +6457,10 @@
    "t": "16:00",
    "h": "Bristol City",
    "a": "West Ham",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "championship-401879662",
@@ -6469,10 +6469,10 @@
    "t": "16:00",
    "h": "Derby",
    "a": "Blackburn",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 1,
+   "res": "D"
   },
   {
    "id": "championship-401879659",
@@ -6481,10 +6481,10 @@
    "t": "16:00",
    "h": "Norwich City",
    "a": "Lincoln City",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "championship-401879658",
@@ -6493,10 +6493,10 @@
    "t": "16:00",
    "h": "Southampton",
    "a": "Cardiff",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 2,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "championship-401879657",
@@ -6505,10 +6505,10 @@
    "t": "16:00",
    "h": "Swansea",
    "a": "Charlton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 3,
+   "as": 1,
+   "res": "H"
   },
   {
    "id": "championship-401880562",
@@ -6517,10 +6517,10 @@
    "t": "16:00",
    "h": "Watford",
    "a": "QPR",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 0,
+   "as": 1,
+   "res": "A"
   },
   {
    "id": "championship-401880563",
@@ -6529,10 +6529,10 @@
    "t": "16:00",
    "h": "West Brom",
    "a": "Stoke",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 0,
+   "res": "H"
   },
   {
    "id": "championship-401880564",
@@ -6541,10 +6541,10 @@
    "t": "16:00",
    "h": "Wrexham",
    "a": "Bolton",
-   "st": "pre",
-   "hs": null,
-   "as": null,
-   "res": null
+   "st": "post",
+   "hs": 1,
+   "as": 2,
+   "res": "A"
   },
   {
    "id": "fivb-29618",
@@ -6553,7 +6553,7 @@
    "t": "17:30",
    "h": "BKS ZGO Bielsko-Biała",
    "a": "UNI Opole",
-   "st": "pre",
+   "st": "in",
    "hs": null,
    "as": null,
    "res": null,
