@@ -1,4 +1,4 @@
-{"updated":"2027-01-01T17:17:20.885Z","m":[
+{"updated":"2027-01-01T23:29:50.976Z","m":[
 ["2023-12-04","fa_cup","Wimbledon","Ramsgate",5,0],
 ["2023-12-04","laliga2","Villarreal B","Eibar",1,0],
 ["2023-12-04","laliga","Celta Vigo","Cádiz",1,1],
@@ -43914,6 +43914,7 @@
 ["2027-01-01","championship","Birmingham","Portsmouth",2,1],
 ["2027-01-01","championship","Boro","Preston",7,1],
 ["2027-01-01","championship","Bristol City","West Ham",1,2],
+["2027-01-01","championship","Burnley","Sheffield Utd",4,2],
 ["2027-01-01","championship","Derby","Blackburn",1,1],
 ["2027-01-01","championship","Millwall","Wolves",2,0],
 ["2027-01-01","championship","Norwich City","Lincoln City",3,0],
@@ -43927,7 +43928,12 @@
 ["2027-01-01","nba","Suns","Knicks",121,102],
 ["2027-01-01","nba","Thunder","Heat",114,109],
 ["2027-01-01","nfl","Bengals","Ravens",37,30],
+["2027-01-01","nhl","Blackhawks","Bruins",3,2],
 ["2027-01-01","nhl","Flames","Jets",5,2],
 ["2027-01-01","nhl","Mammoth","Avalanche",2,1],
-["2027-01-01","nhl","Stars","Rangers",4,5]
+["2027-01-01","nhl","Predators","Panthers",4,3],
+["2027-01-01","nhl","Stars","Rangers",4,5],
+["2027-01-01","pl","Leeds","Everton",3,1],
+["2027-01-01","rprem","Gloucester Rugby","Bristol Rugby",34,5],
+["2027-01-01","vbiw","BKS ZGO Bielsko-Biała","UNI Opole",1,3]
 ]}
